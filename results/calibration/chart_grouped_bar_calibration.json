@@ -1,0 +1,69 @@
+{
+  "generator": "chart_grouped_bar",
+  "model": "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8",
+  "client": "openai",
+  "n_per_level": 30,
+  "target": {
+    "0": [
+      0.75,
+      1.0
+    ],
+    "1": [
+      0.45,
+      0.8
+    ],
+    "2": [
+      0.2,
+      0.55
+    ]
+  },
+  "accuracy_by_level": {
+    "0": 0.985,
+    "1": 0.955,
+    "2": 0.95625
+  },
+  "accuracy_by_family": {
+    "extremum": {
+      "0": 0.995,
+      "1": 0.985,
+      "2": 0.97
+    },
+    "arithmetic": {
+      "0": 0.985,
+      "1": 0.935,
+      "2": 0.94
+    },
+    "read_value": {
+      "0": 0.965,
+      "1": 0.905,
+      "2": 0.925
+    },
+    "compare_pair": {
+      "0": 0.995,
+      "1": 0.995,
+      "2": 0.99
+    }
+  },
+  "advice": [
+    "level 1 too easy (0.95 > 0.8): push its semantic knobs harder",
+    "level 2 too easy (0.96 > 0.55): push its semantic knobs harder",
+    "family extremum barely changes across levels (0.99, 0.98, 0.97): its difficulty is not driven by the level knobs",
+    "family arithmetic barely changes across levels (0.98, 0.94, 0.94): its difficulty is not driven by the level knobs",
+    "family read_value barely changes across levels (0.96, 0.91, 0.93): its difficulty is not driven by the level knobs",
+    "family compare_pair barely changes across levels (0.99, 0.99, 0.99): its difficulty is not driven by the level knobs"
+  ],
+  "knobs": [
+    "level_difficulty (semantic): ['0', '1', '2']",
+    "orientation (semantic): ['vertical', 'horizontal']",
+    "gridlines (semantic): ['major_and_minor', 'major_only', 'none']",
+    "legend_position (semantic): ['right_outside', 'top_outside']",
+    "theme (nuisance): ['classic', 'minimal', 'ggplot_like', 'dark']",
+    "palette (nuisance): ['tab10', 'okabe_ito', 'dark2']",
+    "font (nuisance): ['Aileron (Pillow default)']",
+    "font_scale (nuisance): [0.9, 1.0, 1.15]",
+    "mark_weight (nuisance): ['thin', 'normal', 'bold']",
+    "canvas_size (nuisance): [[1024, 768], [960, 720], [880, 660]]",
+    "jpeg_quality (nuisance): [None, 90, 75]",
+    "blur_sigma (nuisance): [0.0, 0.3, 0.5]"
+  ]
+}

@@ -1,0 +1,53 @@
+Source: https://huggingface.co/datasets/RyanWW/Super-CLEVR/raw/main/README.md
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+---
+license: mit
+task_categories:
+  - visual-question-answering
+language:
+  - en
+tags:
+  - visual-reasoning
+  - VQA
+  - synthetic
+  - domain-robustness
+  - CLEVR
+pretty_name: Super-CLEVR
+size_categories:
+  - 100K ", ds[0]["answer"])
+```
+
+## Usage
+
+```python
+from huggingface_hub import hf_hub_download
+
+# Download a specific file
+path = hf_hub_download(
+    repo_id="RyanWW/Super-CLEVR",
+    filename="superCLEVR_questions_30k.json",
+    repo_type="dataset",
+)
+```
+
+## Citation
+
+```bibtex
+@inproceedings{li2023super,
+  title={Super-CLEVR: A Virtual Benchmark to Diagnose Domain Robustness in Visual Reasoning},
+  author={Li, Zhuowan and Wang, Xingrui and Stengel-Eskin, Elias and Kortylewski, Adam and Ma, Wufei and Van Durme, Benjamin and Yuille, Alan L},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={14963--14973},
+  year={2023}
+}
+```
+
+## Links
+
+- **Code:** [github.com/Lizw14/Super-CLEVR](https://github.com/Lizw14/Super-CLEVR)
+- **Paper:** [arxiv.org/abs/2212.00259](https://arxiv.org/abs/2212.00259)
+
+## License
+
+This dataset is released under the [MIT License](https://opensource.org/licenses/MIT).

@@ -1,0 +1,36 @@
+# Small-model fine-tune on the H100: base score, full fine-tune of Qwen3-VL-2B-Instruct, score again.
+# The GPU is shared with vLLM: scale vLLM to 0 first, scale it back when this Job completes.
+#   oc -n vtf-models scale deploy/vllm --replicas=0
+#   oc -n vtf-models delete job vtf-finetune --ignore-not-found; oc -n vtf-models apply -f deploy/finetune/job.yaml
+#   oc -n vtf-models scale deploy/vllm --replicas=1      # after the Job finishes
+# Progress: /data/logs/progress_finetune; training curve: /data/ft/qwen3vl-2b-vtf/progress.jsonl
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vtf-finetune
+  namespace: vtf-models
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app: vtf-finetune}
+    spec:
+      restartPolicy: Never
+      enableServiceLinks: false
+      containers:
+        - name: finetune
+          image: vllm/vllm-openai:latest      # already on the node; torch + CUDA + transformers + vllm
+          command: ["bash", "/data/vtf/deploy/finetune/run.sh"]
+          env:
+            - {name: EPOCHS, value: "1"}
+            - {name: LR, value: "1e-5"}
+            - {name: SKIP_BASE, value: "1"}     # base model already scored in /data/ft_eval
+          resources:
+            limits: {nvidia.com/gpu: "1"}
+            requests: {cpu: "8", memory: 64Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - {name: data, persistentVolumeClaim: {claimName: vtf-data}}
+        - {name: shm, emptyDir: {medium: Memory, sizeLimit: 24Gi}}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+runs/*/*.log
+.kube/
+server_details.txt
+.env
+node_modules/
+deck/render/
+demo/build/

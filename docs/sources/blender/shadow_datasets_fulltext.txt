@@ -1,0 +1,536 @@
+Source: https://arxiv.org/pdf/2308.05707
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+Shadow Datasets, New challenging datasets for Causal
+Representation Learning
+Jiageng Zhu1,3 Hanchen Xie2,3 Jianhua Wu2 Jiazhi Li1,3
+Mahyar Khayatkhoei3 Mohamed E. Hussein 3 Wael AbdAlmageed1,2,3
+1 USC Ming Hsieh Department of Electrical and Computer Engineering
+2 USC Thomas Lord Department of Computer Science, Los Angeles USA
+3 USC Information Sciences Institute
+{jiagengz, hanchenx, wamageed}@isi.edu
+Abstract
+Discovering causal relations among semantic factors is an emergent topic in repre-
+sentation learning. Most causal representation learning (CRL) methods are fully
+supervised, which is impractical due to costly labeling. To resolve this restriction,
+weakly supervised CRL methods were introduced. To evaluate CRL performance,
+four existing datasets, Pendulum, Flow, CelebA(BEARD) and CelebA(SMILE),
+are utilized. However, existing CRL datasets are limited to simple graphs with
+few generative factors. Thus we propose two new datasets with a larger number
+of diverse generative factors and more sophisticated causal graphs. In addition,
+current real datasets, CelebA(BEARD) and CelebA(SMILE), the originally pro-
+posed causal graphs are not aligned with the dataset distributions. Thus, we
+propose modifications to them. The Shadow datasets can be downloded through
+https://github.com/Jiagengzhu/Shadow-dataset-for-crl
+1 Introduction
+Utilizing causality to address computer vision problems, such as distribution shifts [12, 22], domain
+adaptation [21] and fairness [27], has become an emerging topic. To overcome this impediment,
+causal representation learning (CRL) [18, 23, 26] has been introduced to simultaneously learn
+semantically meaningful representations, as well as identify the causal relations among these semantic
+representations, from high dimensional raw observations. CausalVAE [23], for example, utilizes a
+linear causal layer in a supervised learning fashion to discover causal structure. However, models
+like CausalVAE that need ground-truth labels during training has limited applicability becasue it is
+considerably expensive to annotate all factors of variations and their causal relationships in large
+scale datasets. To mitigate the limitations of fully supervised learning, DoVAE [26] introduced a
+weak supervision signal by applying the do-operation [17] to an input pair in the latent space to form
+reconstructions that match the original inputs.
+Current standard benchmarks are not sophisticated enough to comprehensively evaluate CRL methods
+because they are either extremely simple or improperly designed. Two synthetic datasets: Pendulum
+[23] and Flow [23], and two real datasets: CelebA(SMILE) [23] and CelebA(BEARD) [23], have
+been used in the literature [23, 26]. However, these four benchmarks contain only a small number
+of generative factors, which can only construct simple causal graphs. Further, we observe that
+the originally proposed ground-truth causal graphs of CelebA(BEARD) and CelebA(SMILE) are
+not properly aligned with their statistical distributions. Motivated by the limitations of existing
+benchmarks, we propose two novel datasets: Shadow-Sunlight and Shadow-Pointlight, which simulate
+the causal relations between (both sun and point-source) light, objects and shadows. Both datasets
+Preprint. Under review.
+arXiv:2308.05707v2  [cs.LG]  11 Aug 2023
+1
+5
+3
+4
+6
+8
+7
+2
+1
+2
+3
+4
+Pendulumangle
+Lightposition
+Shadowlength
+Shadowposition
+1
+2
+3
+4
+Ballsize
+Waterheight
+Hole
+Waterflow
+1
+2
+3
+4
+Gender
+Smile
+Mouthopen
+Eyesopen
+1
+5
+2
+3
+4
+6
+7
+1
+2
+3
+Age
+Gender
+Bald
+Beard4
+Objectshape
+Objectcolor
+Objectscale
+Lightdirection
+Floorcolor
+Lightcolor
+Shadowshape
+Objectshape
+Objectcolor
+Objectscale
+Lightcolor
+Lightposition
+Floorcolor
+BrightestLocation
+Shadowshape
+(a)Pendulum (b)Flow
+(c)CelebA(BEARD) (d)CelebA(SMILE)
+(e)Shadow-sunlight(ours) (f)Shadow-pointlight(ours)
+Figure 1: Datasets: Samples and ground-truth causal graphs of exisiting datasets and proposed new
+datasets. First two rows show existing datasets. In the third row, we provide samples and causal
+graphs of our newly proposed datasets: Shadow-Sunlight and Shadow-Pointlight.
+contain larger numbers of generative factors than existing datasets, which naturally leads to more
+complex causal graphs. Furthermore, to address the aforementioned flaw in CelebA(BEARD) and
+CelebA(SMILE), we also propose curating CelebA(BEARD) to align its statistical distribution with
+the ground-truth causal graph. CelebA(SMILE), on the other hand, assumes that Gender is a cause
+of Eyes open, which may be ethically concerning. Hence, we suggest avoiding CRL evaluations on
+this dataset. To evaluate the performance of CRL methods, we utilize the the metrics proposed by
+[26] (i.e., PosMIC/TIC, and NegMIC/TIC) which measure the correctness/incorrectness of the causal
+relations.
+The contributions of this paper are:
+• Shadow CRL benchmarks, which contain more generative factors than current CRL datasets
+and more sophisticated causal relations
+• Identifying shortcomings of existing real-world datasets, and propose curating
+CelebA(BEARD), and suggest omitting CRL evaluations on CelebA(SMILE)
+• Comprehensive evaluation on both existing datasets and proposed datasets to show the
+bigger challenge brought by new proposed datasets.
+2 Related work
+Representation disentanglement and CRL: Disentangled representation learning assumes that
+latent factors are mutually independent [8], whereas CRL seeks to find the causal relations between
+factor pairs [18]. Variational Autoencoder (VAE) [10] has commonly been used for both tasks,
+which proposes disentangling the representation by minimizing reconstruction loss with Kullback-
+Leibler divergence (DKL) as a regularizer on the latent space. Despite previous attempts of seeking
+disentangled representation via unsupervised VAE-based models [8, 2, 11], supervision is proved to
+be necessary to identify the relations between latent factor pairs [14]. To fulfill such requirement,
+CausalVAE [23] directly uses the generative factor labels and adopts a linear causal discovery layer
+to discover the causal relations. DoVAE [26] relaxes the need for strong supervision by leveraging
+the do-operation [17] to construct the latent representation space. Brehmer et al. [1] propose learning
+the causal representations by first learning disentangled exogenous factors, which requires both
+observational data and interventional data. However, generating perfectly interventional data requires
+full access to the underlying causal mechanism, which can not be guaranteed in real-world scenarios.
+Thus, we will not compare with [1] because in this work, only observational data is taken as input.
+CRL benchmarks: As shown in Figure 1 and Table 1, the standard benchmarks for evaluating CRL
+methods are Pendulum, Flow, CelebA(BEARD) and CelebA(SMILE) [23]. Pendulum and Flow are
+synthetic datasets, while CelebA(BREAD) and CelebA(SMILE) are derivatives of CelebA dataset
+[13]. Each of these datasets contains four causal generative factors. Pendulum focuses on pendulum
+angle, light position, shadow length, and shadow position. Flow focuses on ball size, water height,
+hole, and flow. CelebA(BEARD) focuses on age, gender, bald, and beard. CelebA(SMILE) focuses
+on gender, smile, eyes open, and mouth open. No nuisance factors exist in the two synthetic datasets.
+2
+Table 1: Meta-data comparison between Shadow datsets and existing datasets
+Dataset Resolution Factors of Variation Number of Samples Nuisance Various generative factors Consistent with Causal Graph
+Pendulum [23] 96 × 96 4 7000 ✗ ✓ ✓
+Flow [23] 96 × 96 4 7000 ✗ ✓ ✓
+CelebA(BEARD) [23] 128 × 128 4 202599 ✓ ✗ ✗
+CelebA(SMILE) [23] 128 × 128 4 202599 ✓ ✗ ✗
+Shadow-Sunlight 128 × 128 7 41160 ✓ ✓ ✓
+Shadow-Pointlight 128 × 128 8 41160 ✓ ✓ ✓
+In the two real datasets, the number of nuisance factors (36) is much larger than the number of causal
+generative factors (4). Furthermore, all generative factors in the real datasets are binary in nature.
+Structure learning: Structure learning aims to learn causal graph structure from census data, which
+can roughly be sorted as constraint-based, score-based, and continuous optimization-based methods.
+Constraint-based methods [20, 9] explore the causal relations by testing conditional independence
+between factors. Score-based methods [5, 7, 6] use scoring functions to compare causal graph
+candidates. Continuous optimization-based methods [25, 24, 15] adapt deep neural network (DNN)
+with an optimization objective. NOTEARS [25] learns linear causal relationships through minimizing
+the reconstruction loss with acyclicity constraint h(A) = tr(eA⊙A) − d to enforce the causal graph,
+represented by the adjacency matrix A, to be directed acyclic, where d is the total number of factors.
+GOLEM [16] improves the causal discovery performance by proposing a new loss function that
+directly maximizes the empirical likelihood. DAG-GNN [24] extends NOTEARS by introducing a
+graph neural network in order to estimate non-linear causal relations. Graph Autoencoders (GAE)
+[15] were shown to significantly improve the performance of both DAG-GNN and NOTEARS.
+3 Shadow datasets
+As illustrated in Figure 1, existing datasets, both synthetic and real, are too simple for CRL because
+they have few factors of variations, which cannot be used to construct a complex causal graph. We
+propose two novel datasets: Shadow-Sunlight and Shadow-Pointlight, which contain a larger number
+of factors of variation, which naturally leads to more complex causal graphs, as shown in Section 3.1.
+3.1 Shadow benchmarks
+Existing datasets are too simple because they only contain four generative factors, which cannot
+construct sophisticated causal relations. To address this limitation, inspired by the Pendulum [23], we
+propose two novel datasets: Shadow-Sunlight and Shadow-Pointlight, which contain seven and eight
+factors of variation, respectively, so that more complex causal graphs can be constructed. Further,
+compared with the binary generative factors in CelebA(SMILE) and CelebA(BREAD), the generative
+factors in Shadow datasets are more diverse. A detailed comparison is shown in Table 1.
+Shown in Figure 1, Shadow datasets are generated using Blender [3] with the Cycle rendering engine.
+The proposed datasets simulate the causal relations between light, object, floor, and shadow. In
+Shadow-Sunlight, we set the light source type to be sunlight, which emits parallel light rays. In
+Shadow-Pointlight, we set the light source type to be point light, in which all light rays are emitted
+from a single point. Due to the different attributes of the two types of light sources, the causal
+mechanisms inherent in the two environments are different, which leads to two distinct datasets. The
+object attributes in the Shadow datasets are the cross product of seven different object shapes, seven
+different object colors, and seven different scales. Further, there are six different light colors. In
+Shadow-Sunlight, there are 20 different light directions; and in Shadow-Pointlight, the light directions
+are controlled by 20 different light positions. Since the shadow shape, the floor color, and the
+brightest floor position are effect factors, their values are controlled by object shape, object scale,
+light position/direction, and light color. Object color serves as the nuisance factor, which has no
+causal relation with other factors. Compared with Shadow datasets, Pendulum and Flow datasets do
+not contain any nuisance factors. Contrarily, the number of nuisance factors of the real datasets (36)
+is much larger than the number of causal generative factors (4), which necessitates using ground-truth
+labels to focus on the expected factors during training [4].
+3
+3.2 Generation of Shadow datasets using Blender
+In this section, we describe the scene setting in Blender and how we set the generative values for each
+factor. The overview of the scene in Blender is shown in Figure 2, where the black box (⊠) is the
+camera. For Shadow-Pointlight, the light position is value determined by the center of the light ball.
+For Shadow-Sunlight, since all rays are parallel, we set the direction from the center of light ball to
+the origin of scene to be the value of sunlight direction, the difference of two types of light sources in
+Shadow-Sunlight and Shadow-pointlight can be illustrated in Figure 3. For the scale, we set the basic
+size (Object scale=1), which is determined by the height from the center of object gravity to the floor.
+Other object scales are determined by changing this height.
+Figure 2: Environment scene in Blender.
+3.3 Factors of Variant
+As introduced in Section 3, Shadow-Sunlight and Shadow-Pointlight have seven factors of variant
+and eight factors of variant, respectively. The name of each factor of variant and the number of
+each variant are summarized in Table 2. Shadow datasets contain seven different object shapes:
+Cube, Sphere, Cylinder, Tetrahedron,140 Octahedron, Dodecahedron, and Icosahedron. Objects
+can have one of seven different colors in141 (R,G,B): Red (255,0,0), Orange (255,128,0), Yellow
+(255,255,0), Green (0,255,0), Cyan (0,255,255),142 Blue (0,0,255), and Purple (128,0,255). Each
+object can be assigned one of seven different scales.143 There are six different light colors (R,B,G):
+SkyBlue (128,255,255), Plum (255,128,255), Khaki144 (255,255,128), Lavender (128,128,255),
+Lightgreen (128,255,128), and Coral (255,128,128). In145 Shadow-Sunlight, there are 20 different
+light directions and in Shadow-Pointlight, the light directions146 are controlled by 20 different light
+positions. Since the shadow shape, the floor color, and the147 brightest floor position are effect
+factors, their values are controlled by object shape, object scale,148 light position/direction, and light
+color. To better illustrate each generative factor of variation, we show the traversal of each generative
+factor of Shadow-Sunlight in Figure 4 and each generative factor of Shadow-Pointlight in Figure 5.
+Table 2: Generative factor settings of Shadow-Sunlight and Shadow-Pointlight. Shadow shape, Floor
+color and Brightest floor position are effect factors controlled by cause factors.
+Factors Number of Variants
+Object shape 7
+Object color 7
+Object scale 7
+Light direction / position 20
+Light color 6
+Shadow shape N/A
+Floor color N/A
+Brightest floor position
+(only in pointlight) N/A
+4
+Figure 3: Illustrations of two different light sources in Shadow-Sunlight and Shadow-Pointlight,
+respectively.
+Figure 4: Factors of variation in Shadow-Sunlight. There are 20 different values of Light direction
+factors.
+Figure 5: Factors of variation in Shadow-Pointlight. There are 20 different values of Light position
+factors.
+5
+3.4 Split of training and test
+For both Shadow-Sunlight and Shadow-Pointlight, we split the dataset by taking 90% samples for
+training, which are 36160 samples for training. The remaining 10% samples are used for testing,
+which are 4116 testing samples.
+4 Modifications to real-world benchmarks
+CelebA(BEARD) and CelebA(SMILE) are two real-world datasets for CRL [23]. The originally
+proposed causal graphs are shown in Figure 1(c) and (d). We examine the statistical relations between
+factor pairs in these datasets and discovered inconsistencies between these relations and the originally
+proposed causal graphs. Thus, learning the optimal causal graphs from the original data is ill-posed.
+As illustrated in [17], conditional independence tests can assess the correctness of a causal graph.
+Thus, we utilize the χ2 test to evaluate the correctness of CelebA(BEARD)’s originally proposed
+causal graph [23], which assumes that Age and Gender are mutually independent. Besides, since Bald
+and Beard are colliders of Age and Gender, Age and Gender should be dependent when conditioned
+on Bald or Beard. Further, Bald and Beard should be mutually dependent. By performing conditional
+independence tests on the original CelebA(BEARD), we find that Age and Gender are not mutually
+independent because the p-value for χ2 test is 10−5, which is much smaller than the significance level
+α = 0.01. In a similar way, we find that other conditional independence relations are valid. Thus, we
+randomly remove samples to make Gender and Age statistically independent and create a curated
+CelebA(BEARD) to align the originally proposed causal graph. More details are in Section 3.2. For
+the CelebA(SMILE), we omit the evaluation on it and encourage the research community to do the
+same because of its ethically troubling assumption that gender is a cause of eyes to be opened or not.
+4.1 Conditionally Independent Test on Original Real Datasets and Curate CelebA(BEARD)
+As discussed in Section 4 and proposed by [17], the correctness of a proposed causal graph can be
+justified by testing the conditional independence between two factors. In causality theory, There are
+three types of graph building blocks: chain, fork and immortality (collider). The structures of them
+are illustrated in Figure 6.
+As shown in Figure 6(a) and (b) respectively, Chain and fork share the same set of dependencies.
+In both structures, X1 and X3 are associated, i.e., they are mutually dependent with each other. If
+we condition on X2, (X1|X2) and (X3|X2) become conditional independent with each other, i.e.,
+(X1|X2) ⊥⊥ (X3|X2).
+Figure 6: Three types of causal graph building blocks.
+Different from chain and fork, Collider (immorality) has distinct set of dependencies, where the
+structure of collider is shown in Figure 6(c). X1 and X3 are independent with each other but will
+become conditional dependent if both of them are conditioned on X2, i.e., (X1|X2) ̸⊥⊥ (X3|X2). Be-
+sides, when conditioned on descendants of X2, (X1|de(X2)) and (X3|de(X2)) are also conditionally
+dependent, i.e., (X1|de(X2)) ̸⊥⊥ (X3|de(X2)), where de(X2) stands for descendants of X2.
+By utilizing the property of each basic block, we can determine the conditional independent relations
+between each factor according to the original proposed causal graphs of CelebA(BEARD) and
+CelebA(SMILE) [23], which are shown in Figure 1(c) and (d). Although we discussed in Section 4
+that we suggest omitting the evaluation on CelebA(SMILE), we also test the conditionally independent
+relations in CelebA(SMILE) and observe that data distribution of CelebA(SMILE) is also not
+6
+consistent with the originally proposed causal graph. Discussed in Section 4, we incorporate χ2 test
+to assess the conditional independent relations, where we set the significant level to be α = 0.05.
+The null hypothesis is set as H0: two factors are independent. Contrarily, H1 is: two factors are not
+independent. If the p-value less than the significant level α = 0.05, we reject H0. Since all generative
+factors in CelebA are binary, the degree of freedom is 1. We describe the test for CelebA(BEARD)
+and CelebA(SMILE) test in following paragraphs sequentially.
+Table 3: p-value of χ2 (freedom=1) test between each factor when no condition on original
+CelebA(BEARD). The red number indicates inconsistent relations between two factors with original
+proposed causal graph.
+Age Gender Bald Beard
+Age 10−5 0 0
+Gender 10−5 0 0
+Bald 0 0 0
+Beard 0 0 0
+CelebA(BEARD) conditionally independent tests The originally proposed causal graph of
+CelebA(BEARD) is shown in Figure 1(c), where Bald and Beard are colliders of Age and Gender.
+By utilizing the conditionally independent relations inherent in three basic blocks in causal graph,
+according to the originally proposed causal graph of CelebA(BEARD), the conditionally independent
+relations are summarised as: (1) Age and Gender should be mutually independent with each other,
+(2) Age and Gender become conditionally dependent when conditioned on Bald or Beard, (3) Bald
+and Beard are mutually dependent with each other, (4) Bald and Beard are conditionally independent
+when conditioned on both Age and Beard, (5) Any other remaining relations are dependent relations.
+Results of χ2 tests between two factors when they are not conditioned on any other factors are shown
+in Table 3. Since the p-value between Age and Gender is smaller than significant level α = 0.05,
+which indicates that the Age and Gender are not mutually independent with each other. As shown in
+Table 4, other conditionally independent tests demonstrate the consistency between collider structure
+of original proposed causal graph with data distribution.
+CelebA(SMILE) conditionally independent tests Similar with the test in CelebA(SMILE), accord-
+ing to the originally proposed causal graph of CelebA(SMILE), which is shown in Figure 1(d), the
+corresponding conditionally independent relations are: (1) Gender and Smile are mutually indepen-
+dent, (2) Gender and Mouth open are mutually independent ,(3) Gender and Smile are conditionally
+dependent when conditioned on Eyes open, (4) Gender and Mouth open are conditionally dependent
+when conditioned on Eyes open, (5) any other remaining relations are dependent relations. Results of
+χ2 tests between two factors when there is no condition are shown in Table 5. When conditioned on
+Smile, according to the original proposed CelebA(SMILE) causal graph, the Gender and Mouth open
+should be independent, which is not aligned with the data distribution shown in Table 6.
+Curate CelebA(BEARD) and conditionally independent tests on curate CelebA(BEARD) As
+shown by the conditionally independent tests about the original CelebA(BEARD) dataset, the only
+inconsistent relation is the relation between Gender and Age, where they are supposed to be mutually
+independent according to the causal graph. Thus, to address this issue, we explicitly sample the
+uniform Gender, where a random sample is first chosen, then according to the Gender and Age of that
+sample, we sample another random sample with the same Age but opposite gender. By performing this
+curate, in the curate CelebA(BEARD), we can make Gender and Age to be statistically independent
+with each other, which is consistent with the originally proposed causal graph.
+Table 4: p-value of χ2 (freedom=1) test between Gender and Age when conditioned on different
+factors on original CelebA(BEARD).
+Conditioned on p-value
+Bald 0.0019
+Beard 0.0
+Bald and Beard 0.1519
+7
+Table 5: p-value of χ2 (freedom=1) test between each factor when no condition on original
+CelebA(SMILE). The red number indicates inconsistent relations between two factors with original
+proposed causal graph.
+Gender Smile Eyes open Mouth open
+Gender 3 × 10−5 0.02 0
+Smile 3 × 10−5 0 0
+Eyes open 0.02 0 0
+Mouth open 0 0 0
+Table 6: p-value of χ2 (freedom=1) test between Gender and Mouth open when conditioned on
+different factors on original CelebA(SMILE).
+Conditioned on p-value
+Eyes open 0.0017
+Smile 7 × 10−6
+By applying this curate operation, we explicitly make the Gender and Age to be mutually in-
+dependent with each other. To justify the consistency between the data distribution in curate
+CelebA(BEARD) and the originally proposed causal graph, we conduct the same conditionally
+independent tests on curated CelebA(BEARD). As shown in Table 7 and Table 8, the data distri-
+butions in curated CelebA(BEARD) are aligned with originally proposed causal graph. Thus, the
+curated CelebA(BEARD) can be used to evaluate causal representation learning.
+5 Experimental evaluation
+5.1 Benchmarks
+Datasets: To empirically demonstrate the performance of our method, we conduct experiments on
+the Shadow datasets, discussed in Section 3. Furthermore, we show that our method outperforms
+SOTA methods, i.e., CausalVAE [23] and DoVAE [26], on the standard Pendulum and Flow [23]
+benchmarks. For evaluation on real-world datasets, we include experimental results on the modified
+CelebA(BEARD) as discussed in Section 4. In CelebA(BEARD), since the number of nuisance
+factors (36) is much larger than the number of factors for causal inference (4), the ground-truth
+labels are required to focus on the expected attributes [4]. Thus, experiments are conducted in a
+semi-supervised setting, where the methods are trained with {10%, 20%, 30%, 40%} of labeled data.
+Metrics: As illustrated in [26], mutual information coefficient (MIC) and total information coefficient
+(TIC), used in CausalVAE [23], have fundamental limitations, and PosMIC/TIC and NegMIC/TIC
+[26] can better reveal the correctness of the causal structure, which leads to a more proper assessment
+of CRL.
+To calculate positive metrics, latent effect factors before the causal discovery layer, which is GAE
+in our method, are first set to zero. Then, MIC and TIC between the latent effect factors after the
+causal discovery layer and the ground-truth generative effect factors are calculated to be the final
+score of PosMIC and PosTIC. Higher metrics scores indicate better performance because an effect
+value is expected to be correctly inferred from its causes. In contrast, NegMIC and NegTIC assess
+the falseness of causal effects by firstly setting the latent cause factors before causal discovery layer
+to zero, then the MIC and TIC between the latent cause factors after the causal discovery layer and
+the ground-truth generative cause factors is calculated to be the final score. Since causal relations
+should only propagate from causes to effects [17], the lower scores of Neg metrics indicate better
+Table 7: p-value of χ2 (freedom=1) test between each factor when no condition on curated
+CelebA(BEARD).
+Age Gender Bald Beard
+Age 0.5 0 0
+Gender 0.5 0 0
+Bald 0 0 0
+Beard 0 0 0
+8
+Table 8: p-value of χ2 (freedom=1) test between Gender and Age when conditioned on different
+factors on curate CelebA(BEARD).
+Conditioned on p-value
+Bald 0.0
+Beard 0.0
+Bald and Beard 0.2459
+Table 9: Causal representation metrics tested on Pendulum and Flow.
+Models Pendulum Flow PosMIC ↑ PosTIC ↑ NegMIC ↓ NegTIC ↓ F M IC 1 ↑ F T IC 1 ↑ PosMIC ↑ PosTIC ↑ NegMIC ↓ NegTIC ↓ F M IC 1 ↑ F T IC 1 ↑
+Fully Supervised learning methods (all labels are used)
+CausalVAE [23] 53.0±4.5 43.4±3.7 46.6±3.9 37.0±4.2 53.2±3.6 51.4±3.2 45.1 ±4.8 36.7 ±4.2 43.3 ±5.1 33.7 ±3.2 50.2 ±4.4 47.3 ±3.7
+ConditionVAE [19] 36.5±3.0 27.8±3.2 34.6±4.2 25.7 ±3.6 46.9 ±4.7 40.5 ±3.5 28.6 ±3.2 21.3 ±3.1 27.2 ±2.8 20.6 ±2.7 41.1 ±5.1 33.6 ±4.0
+Unsupervised Learning methods (no label is used)
+CausalVAE(unsup) [23] 20.5 ±2.6 11.8 ±2.7 23.3 ±3.2 14.7 ±1.9 32.4 ±3.4 20.7 ±3.1 22.8 ±2.7 12.5 ±1.4 21.5 ±2.4 12.0 ±1.9 35.3 ±5.6 21.9 ±4.7
+β-VAE [8] 21.2 ±2.7 12.7 ±2.9 23.7 ±3.1 12.6 ±1.9 33.2 ±3.3 22.2 ±2.7 23.6 ±3.6 12.5 ±1.9 22.1 ±2.5 11.4 ±1.9 36.2 ±4.9 21.9 ±4.2
+LadderVAE [11] 15.2 ±1.9 8.6 ±1.0 14.2 ±1.7 7.9 ±0.9 25.8 ±3.0 15.7 ±2.8 16.2 ±1.8 10.5 ±1.0 13.3 ±1.2 6.9 ±0.6 27.3 ± 3.2 18.9 ±2.8
+Reduced supervision method (no label is used; supervision source is image pairing )
+Do-VAE [26] 54.1 ±4.5 44.0 ±4.2 40.2 ±3.9 31.6 ±3.2 56.8 ±5.2 53.6 ±4.3 50.7 ±4.7 41.3 ±4.2 36.8 ±3.8 27.2 ±3.0 56.3 ±5.9 52.7 ±4.9
+performance. Further, to combine both positive and negative metrics, F M IC 1 and F T IC 1 [26] is used
+to calculate the harmonic mean between the positive metrics and one minus the negative metrics. All
+metrics range from zero to one, and we scale all scores by 100 in our tables for demonstration.
+5.2 SOTAs method comparision
+Comparisons between the proposed and SOTA methods are shown in Tables 9 and 10 and Figure 7.
+CausalVAE [23] and ConditionVAE [19] are both fully supervised methods, which are limited by
+the necessity of ground-truth labels. CausalVAE limits the causal discovery layer to be linear, thus
+showing sub-optimal performance. ConditionVAE forces latent factors to be mutually independent so
+that, although ConditionVAE achieves good results on NegMIC and NegTIC, it cannot discover the
+correct causal relations. Thus, it shows unsatisfactory performance on PosMIC and PosTIC, which
+jeopardizes F M IC 1 and F T IC 1 . For unsupervised methods, CausalVAE(unsup) [23], β-VAE [8] and
+LadderVAE [11], in spite of their good results on NegMIC and NegTIC, they show unsatisfactory
+performances on PosMIC, PosTIC, F M IC 1 , and F T IC 1 because they cannot learn the expected latent
+representation and encode semantic information [14]. DoVAE [26], which also depends on weak
+supervision, merely relies on an underdeveloped GAE for discovering causal relations during training
+so that it may fail when a large number of causal factors exists, as shown in Table 10. As shown in
+Tables 9 and 10, compared with existing datasets, Shadow datasets bring larger challenges for current
+(a)!! "#$↑
+(d)!! %#$↑
+(b)#$%&'(↑
+(e)#$%)'(↑
+(c)Neg&'(↓
+(f)NegT'(↓
+Figure 7: Tested on the curated CelebA(BEARD), our method consistently outperforms SOTAs.
+9
+Table 10: Causal representation metrics tested on Shadow-Sunlight and Shadow-Pointlight.
+Models Shadow-Sunlight Shadow-Pointlight PosMIC ↑ PosTIC ↑ NegMIC ↓ NegTIC ↓ F M IC 1 ↑ F T IC 1 ↑ PosMIC ↑ PosTIC ↑ NegMIC ↓ NegTIC ↓ F M IC 1 ↑ F T IC 1 ↑
+Fully Supervised learning methods (all labels are used)
+CausalVAE [23] 33.6±5.2 25.6±3.8 43.1±6.9 32.5±4.5 39.1±5.6 34.9±4.2 39.2 ±3.7 29.1 ±4.5 45.1 ±5.1 35.1 ±3.8 44.2 ±4.6 39.2 ±4.7
+ConditionVAE [19] 18.5±3.3 10.6±2.8 25.8±4.1 15.7 ±5.1 29.4 ±4.1 18.6±3.1 11.6 ±2.5 4.8 ±2.2 14.4 ±2.6 6.6 ±2.2 20.3 ±3.8 12.7 ±3.1
+Unsupervised Learning methods (no label is used)
+CausalVAE(unsup) [23] 13.2 ±3.3 7.6 ±2.3 17.5±3.2 9.7 ±3.9 22.4 ±4.7 14.4 ±4.8 12.5 ±2.8 5.6 ±1.5 14.9 ±2.4 7.3 ±2.0 19.7 ±3.6 10.9 ±3.5
+β-VAE [8] 12.7 ±4.6 6.7 ±4.2 18.8 ±4.3 11.2 ±3.7 21.6 ±3.6 12.2 ±3.3 11.3 ±3.3 4.8 ±1.6 14.6 ±2.5 7.1 ±2.2 19.8 ±5.0 11.7 ±3.8
+LadderVAE [11] 13.7 ±3.1 6.0 ±3.5 17.2 ±4.7 10.7 ± 2.9 22.8 ±4.5 11.1 ±5.1 7.9 ±4.1 5.2 ±1.9 15.2 ±3.2 8.7 ±2.6 14.3 ± 2.6 9.8 ±2.1
+Reduced supervision method (no label is used; supervision source is image pairing )
+DoVAE [26] 32.6 ±3.5 26.7 ±4.1 31.8 ±2.5 24.0 ±2.8 43.9 ±3.3 34.8 ±3.8 34.7 ±4.4 30.8 ±4.3 40.1 ±4.8 29.7 ±3.3 43.3 ±4.4 40.1 ±3.8
+CRL methods, where both correct causal relations become hard to find and false relations become
+hard to prevent.
+6 Conclusion
+In this work, to bring harder challenges to CRL, we propose Shadow datasets, which simulate the
+causal relations between shadow and objects that are illuminated by different light source types.
+Further, we observe issues of the existing real-world datasets and propose a fix by curating them.
+Thorough studies show the potential benefit of the proposed datasets for future research in this field.
+10
+References
+[1] Brehmer, J., De Haan, P., Lippe, P., and Cohen, T. Weakly supervised causal representation learning. In
+Advances in Neural Information Processing Systems, 2022.
+[2] Chen, R. T. Q., Li, X., Grosse, R., and Duvenaud, D. Isolating sources of disentanglement in variational
+autoencoders, 2019.
+[3] Community, B. O. Blender - a 3D modelling and rendering package. Blender Foundation, Stichting
+Blender Foundation, Amsterdam, 2022. URL https://www.blender.org.
+[4] Feng, Z., Wang, X., Ke, C., Zeng, A.-X., Tao, D., and Song, M. Dual swap disentangling. In Bengio, S.,
+Wallach, H., Larochelle, H., Grauman, K., Cesa-Bianchi, N., and Garnett, R. (eds.), Advances in Neural
+Information Processing Systems, volume 31. Curran Associates, Inc., 2018. URL https://proceedings.
+neurips.cc/paper/2018/file/fdf1bc5669e8ff5ba45d02fded729feb-Paper.pdf.
+[5] Geiger, D. and Heckerman, D. Learning gaussian networks. In Proceedings of the Tenth International
+Conference on Uncertainty in Artificial Intelligence, UAI’94, pp. 235–243, San Francisco, CA, USA, 1994.
+Morgan Kaufmann Publishers Inc. ISBN 1558603328.
+[6] Grünwald, P. D. and Vitányi, P. M. Algorithmic information theory. In Adriaans, P. and van Benthem, J.
+(eds.), Philosophy of Information, Handbook of the Philosophy of Science, pp. 281–317. North-Holland,
+Amsterdam, 2008. doi: https://doi.org/10.1016/B978-0-444-51726-5.50013-3. URL https://www.
+sciencedirect.com/science/article/pii/B9780444517265500133.
+[7] Heckerman, D., Geiger, D., and Chickering, D. M. Learning bayesian networks: The combination of
+knowledge and statistical data. Machine Learning, 20(3):197–243, Sep 1995. ISSN 1573-0565. doi:
+10.1023/A:1022623210503. URL https://doi.org/10.1023/A:1022623210503.
+[8] Higgins, I., Matthey, L., Pal, A., Burgess, C., Glorot, X., Botvinick, M., Mohamed, S., and Lerchner, A.
+beta-vae: Learning basic visual concepts with a constrained variational framework. In 5th International
+Conference on Learning Representations, ICLR 2017, Toulon, France, April 24-26, 2017, Conference
+Track Proceedings. OpenReview.net, 2017. URL https://openreview.net/forum?id=Sy2fzU9gl.
+[9] Kalisch, M. and Bühlman, P. Estimating high-dimensional directed acyclic graphs with the pc-algorithm.
+Journal of Machine Learning Research, 8(3), 2007.
+[10] Kingma, D. P. and Welling, M. Auto-encoding variational bayes. In Bengio, Y. and LeCun, Y. (eds.), 2nd
+International Conference on Learning Representations, ICLR 2014, Banff, AB, Canada, April 14-16, 2014,
+Conference Track Proceedings, 2014. URL http://arxiv.org/abs/1312.6114.
+[11] Lee, D. D., Sugiyama, M., von Luxburg, U., Guyon, I., and Garnett, R. (eds.). Advances in Neural
+Information Processing Systems 29: Annual Conference on Neural Information Processing Systems 2016,
+December 5-10, 2016, Barcelona, Spain, 2016. URL https://proceedings.neurips.cc/paper/
+2016.
+[12] Liu, C., Sun, X., Wang, J., Tang, H., Li, T., Qin, T., Chen, W., and Liu, T.-Y. Learning causal semantic
+representation for out-of-distribution prediction. In Ranzato, M., Beygelzimer, A., Dauphin, Y., Liang,
+P., and Vaughan, J. W. (eds.), Advances in Neural Information Processing Systems, volume 34, pp. 6155–
+6170. Curran Associates, Inc., 2021. URL https://proceedings.neurips.cc/paper/2021/file/
+310614fca8fb8e5491295336298c340f-Paper.pdf.
+[13] Liu, Z., Luo, P., Wang, X., and Tang, X. Deep learning face attributes in the wild. In Proceedings of
+International Conference on Computer Vision (ICCV), December 2015.
+[14] Locatello, F., Bauer, S., Lucic, M., Rätsch, G., Gelly, S., Schölkopf, B., and Bachem, O. Challenging
+common assumptions in the unsupervised learning of disentangled representations, 2019.
+[15] Ng, I., Zhu, S., Chen, Z., and Fang, Z. A graph autoencoder approach to causal structure learning. arXiv
+preprint arXiv:1911.07420, 2019.
+[16] Ng, I., Ghassami, A., and Zhang, K. On the role of sparsity and dag constraints for learning
+linear dags. In NeurIPS, 2020. URL https://proceedings.neurips.cc/paper/2020/hash/
+d04d42cdf14579cd294e5079e0745411-Abstract.html.
+[17] Pearl, J. Causality: Models, Reasoning and Inference. Cambridge University Press, 2nd edition, 2009.
+[18] Schölkopf, B., Locatello, F., Bauer, S., Ke, N. R., Kalchbrenner, N., Goyal, A., and Bengio, Y. Toward
+causal representation learning. Proceedings of the IEEE, 109(5):612–634, 2021. doi: 10.1109/JPROC.
+2021.3058954.
+11
+[19] Sohn, K., Lee, H., and Yan, X. Learning structured output representation using deep conditional generative
+models. In Cortes, C., Lawrence, N., Lee, D., Sugiyama, M., and Garnett, R. (eds.), Advances in Neural
+Information Processing Systems, volume 28. Curran Associates, Inc., 2015. URL https://proceedings.
+neurips.cc/paper/2015/file/8d55a249e6baa5c06772297520da2051-Paper.pdf.
+[20] Spirtes, P., Glymour, C., Scheines, R., Kauffman, S., Aimale, V., and Wimberly, F. Constructing bayesian
+network models of gene expression networks from microarray data. 2000.
+[21] Sun, X., Wu, B., Zheng, X., Liu, C., Chen, W., Qin, T., and Liu, T.-Y. Recovering latent causal factor
+for generalization to distributional shifts. In Ranzato, M., Beygelzimer, A., Dauphin, Y., Liang, P.,
+and Vaughan, J. W. (eds.), Advances in Neural Information Processing Systems, volume 34, pp. 16846–
+16859. Curran Associates, Inc., 2021. URL https://proceedings.neurips.cc/paper/2021/file/
+8c6744c9d42ec2cb9e8885b54ff744d0-Paper.pdf.
+[22] Sun, X., Wu, B., Zheng, X., Liu, C., Chen, W., Qin, T., and Liu, T.-Y. Recovering latent causal factor for
+generalization to distributional shifts. In NeurIPS 2021, December 2021.
+[23] Yang, M., Liu, F., Chen, Z., Shen, X., Hao, J., and Wang, J. Causalvae: Disentangled representation
+learning via neural structural causal models. In IEEE Conference on Computer Vision and Pattern
+Recognition, CVPR 2021, virtual, June 19-25, 2021, pp. 9593–9602. Computer Vision Foundation / IEEE,
+2021. URL https://openaccess.thecvf.com/content/CVPR2021/html/Yang_CausalVAE_
+Disentangled_Representation_Learning_via_Neural_Structural_Causal_Models_CVPR_
+2021_paper.html.
+[24] Yu, Y., Chen, J., Gao, T., and Yu, M. DAG-GNN: DAG structure learning with graph neural networks. In
+Chaudhuri, K. and Salakhutdinov, R. (eds.), Proceedings of the 36th International Conference on Machine
+Learning, volume 97 of Proceedings of Machine Learning Research, pp. 7154–7163. PMLR, 09–15 Jun
+2019. URL https://proceedings.mlr.press/v97/yu19a.html.
+[25] Zheng, X., Aragam, B., Ravikumar, P., and Xing, E. P. DAGs with NO TEARS: Continuous Optimization
+for Structure Learning. In Advances in Neural Information Processing Systems, 2018.
+[26] Zhu, J., Xie, H., and AbdAlmgaeed, W. Do-operation guided causal representation learning with reduced
+supervision strength. In NeurIPS 2022 Workshop on Causality for Real-world Impact, 2022. URL
+https://openreview.net/forum?id=KbjUEXmlKWJ.
+[27] Zhu, S., Ng, I., and Chen, Z. Causal discovery with reinforcement learning. In International Conference
+on Learning Representations, 2020. URL https://openreview.net/forum?id=S1g2skStPB.
+12

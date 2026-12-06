@@ -1,0 +1,312 @@
+Source: https://github.com/rizar/CLOSURE
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub - rizar/CLOSURE: Systematic generalization test for CLEVR · GitHub 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to content 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up Appearance settings 
+ 
+ 
+ 
+ 
+ 
+ You signed in with another tab or window.  Reload  to refresh your session. 
+ You signed out in another tab or window.  Reload  to refresh your session. 
+ You switched accounts on another tab or window.  Reload  to refresh your session. 
+   
+ 
+ 
+ Dismiss alert 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ rizar CLOSURE Repository navigation Code Issues 1  ( 1 ) Pull requests Actions Projects Security and quality Insights More  items 
+ 
+ 
+ 
+ 
+ 
+       CLOSURE Public Notifications You must be signed in to change notification settings Fork 3  ( 3 ) Star 15  ( 15 ) You must be signed in to star a repository About Systematic generalization test for CLEVR Resources Readme License Activity Stars 15  stars Watchers 1  watching Forks 3  forks Report repository master Branches Tags Go to file Code Open more actions menu Latest commit   History 2 Commits 2 Commits Folders and files Name Name Last commit message Last commit date scripts scripts     templates templates     vr vr     .gitignore .gitignore     NOTICE_AND_LICENSE NOTICE_AND_LICENSE     README.md README.md     environment.yml environment.yml     setup.py setup.py     View all files Repository files navigation README License More  items The code for CLOSURE paper 
+ CLOSURE: Assessing Systematic Generalization of CLEVR Models 
+ by Dzmitry Bahdanau, Harm de Vries, Timothy J. O'Donnell, Shikhar Murty, Philippe Beaudoin, Yoshua Bengio, Aaron Courville 
+ This repository contains the original code that was used to obtain the reported results. See the NOTICE_AND_LICENSE file for licensing information. 
+ Setup 
+ The recommended way is to use  Conda . 
+ cd closure_code
+conda env create
+conda activate closure
+pip install -r requirements.txt -e .
+export NMN=`pwd`
+ 
+ Data 
+ Can be dowloaded from  here . 
+ Preprocessing 
+ Apply the same preprocessing that is done for the original CLEVR data ( see here ). 
+ After preprocessing, you should have  <test>_features.h5  and  <test>_questions.h5  files for each part of CLOSURE on which you want to test models. 
+ Training on CLEVR 
+ To train the GT-Vector-NMN model from the paper, run this command: 
+ bash <closure_code>/scripts/train/ee_film_clevr.sh --data_dir <data> --val_part val --checkpoint_path model.pt
+ 
+ Here,  <data>  should contain preprocessed CLEVR data in files  train_features.h5 ,  train_questions.h5 ,  val_features.h5  and  val_questions.h5 . 
+ You can monitor the model's online performance on CLOSURE tests as well. To do this, preprocess the data as discussed above and use extra  --val-part  arguments. 
+ scripts/train  also contains the training scripts for Tensor-NMN, MAC, FiLM and the program generator (PG). 
+ Evaluation 
+ bash <closure_code>/run_model.py --execution_engine model.pt --data_dir <data> --part <closure_test> --output_h5 output.h5
+ 
+ About Systematic generalization test for CLEVR Resources Readme License Activity Stars 15  stars Watchers 1  watching Forks 3  forks Report repository Releases Packages Used by Contributors Languages       
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Footer 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        © 2026 GitHub, Inc.
+       
+ 
+ 
+ Footer navigation 
+ 
+ 
+ Terms 
+ 
+ 
+ Privacy 
+ 
+ 
+ Security 
+ 
+ 
+ Status 
+ 
+ 
+ Community 
+ 
+ 
+ Docs 
+ 
+ 
+ Contact 
+ 
+ 
+ 
+ 
+      Manage cookies
+     
+ 
+ 
+ 
+ 
+ 
+        Do not share my personal information
+       
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    You can’t perform that action at this time.
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

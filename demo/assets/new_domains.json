@@ -1,0 +1,36 @@
+{
+ "title": "Medicine dosing, for accessibility",
+ "sub": "For older people and people with low vision or shaky hands. Answers computed; not medical advice.",
+ "items": [
+  {
+   "image": "runs/20261206-204320/pilot/images/med_dosing-10003.png",
+   "question": "This is an oral syringe. Read the dose in mL at the edge of the plunger stopper nearest the tip on the mL scale.",
+   "answer": "1.25 mL (within 0.05)"
+  },
+  {
+   "image": "runs/20261206-204320/pilot/images/med_dosing-10006.png",
+   "question": "The prescribed dose is 2.9 mL. Reading the oral syringe at the edge of the plunger stopper nearest the tip, how many more mL must be drawn up or poured to reach it?",
+   "answer": "0.3 mL (within 0.05)"
+  },
+  {
+   "image": "runs/20261206-204320/pilot/images/med_dosing-10002.png",
+   "question": "This is a dosing cup. Read the dose in mL at the bottom of the meniscus (the centre of the liquid surface) on the mL scale.",
+   "answer": "18.75 mL (within 1.25)"
+  },
+  {
+   "image": "runs/20261206-204320/pilot/images/med_dosing-10013.png",
+   "question": "Using the tsp scale printed on the dosing cup, what is the dose in tsp? Read at the bottom of the meniscus (the centre of the liquid surface).",
+   "answer": "2.7 tsp (within 0.2)"
+  },
+  {
+   "image": "runs/20261206-204320/pilot/images/med_dosing-10000.png",
+   "question": "This is an oral dropper. Read the dose in mL at the bottom of the meniscus (the centre of the liquid surface) on the mL scale.",
+   "answer": "1.5 mL (within 0.05)"
+  },
+  {
+   "image": "runs/20261206-204320/pilot/images/med_dosing-10004.png",
+   "question": "Reading the oral dropper at the bottom of the meniscus (the centre of the liquid surface), is the measured dose at or above 1.6 mL?",
+   "answer": "no"
+  }
+ ]
+}

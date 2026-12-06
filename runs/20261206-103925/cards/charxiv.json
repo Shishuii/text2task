@@ -1,0 +1,105 @@
+{
+  "slug": "charxiv",
+  "title": "CharXiv: Charting Gaps in Realistic Chart Understanding in Multimodal LLMs",
+  "url": "https://arxiv.org/abs/2406.18521",
+  "kind": "benchmark paper (real arXiv charts, human-curated); code at github.com/princeton-nlp/CharXiv, data at huggingface.co/datasets/princeton-nlp/CharXiv. Note: only the arXiv abstract page was fetched, not the full PDF, so method details beyond the abstract, README and dataset card are not covered.",
+  "licence": {
+    "code": "Apache-2.0 (GitHub repo princeton-nlp/CharXiv)",
+    "data": "Questions and answers CC BY-SA 4.0 (dataset card tag cc-by-sa-4.0); chart images remain copyright of the original arXiv authors; evaluation use only, training use not allowed",
+    "evidence_quote": "The copyright of the charts belong to the original authors"
+  },
+  "design_ideas": [
+    {
+      "idea": "Contrast natural, diverse charts with template-based questions on homogeneous charts, since templates over-estimate progress.",
+      "quote": "existing datasets often focus on oversimplified and homogeneous charts with template-based questions, leading to an over-optimistic measure of progress.",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv.txt"
+    },
+    {
+      "idea": "Stress test: slightly different charts or questions can sharply lower scores, so a generator should vary both charts and question wording.",
+      "quote": "a simple stress test with slightly different charts or questions can deteriorate performance by up to 34.5%",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv.txt"
+    },
+    {
+      "idea": "Pair each chart with several descriptive questions, including one unanswerable question, plus one reasoning question.",
+      "quote": "Each chart is paired with 4 descriptive questions (3 answerable and 1 unanswerable) and 1 reasoning question, all of which require open-vocabulary short answers that are easily verifiable.",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv_hf.txt"
+    },
+    {
+      "idea": "Keep test answers private (null) so test data cannot leak; evaluate in-house on the validation split.",
+      "quote": "Answers for the test split are intentionally made to `null` to prevent testing data from leaking into the public.",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv_github.txt"
+    },
+    {
+      "idea": "Report a human reference and a random-guess baseline next to model scores.",
+      "quote": "All models lag far behind human performance of 80.5%",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv.txt"
+    },
+    {
+      "idea": "Provide a community erratum list for annotation errors, as a verification and repair channel.",
+      "quote": "we provide a list of errors in QAs discovered by the community.",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv_hf.txt"
+    }
+  ],
+  "question_skills": [
+    {
+      "skill": "Descriptive questions: examining basic chart elements",
+      "quote": "descriptive questions about examining basic chart elements",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv.txt"
+    },
+    {
+      "skill": "Reasoning questions: synthesising information across complex visual elements",
+      "quote": "reasoning questions that require synthesizing information across complex visual elements in the chart",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv.txt"
+    },
+    {
+      "skill": "Answer types for reasoning questions: Text-in-Chart (TC), Text-in-General (TG), Number-in-Chart (NC), Number-in-General (NG)",
+      "quote": "TC = Text-in-Chart",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv_github.txt"
+    },
+    {
+      "skill": "Descriptive question categories: information extraction, enumeration, pattern recognition, counting, compositionality",
+      "quote": "INEX = Information Extraction",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv_github.txt"
+    },
+    {
+      "skill": "Descriptive categories continued (counting, compositionality)",
+      "quote": "CNTG = Counting",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv_github.txt"
+    },
+    {
+      "skill": "Short open-vocabulary answers",
+      "quote": "all of which require open-vocabulary short answers that are easily verifiable",
+      "source_saved_as": "runs/20261206-103925/sources/charxiv_hf.txt"
+    }
+  ],
+  "answer_tolerance_notes": {
+    "note": "No numeric tolerance is stated in the fetched text. Matching is done by an LLM grader (GPT-4o per the README news items), not by exact string or numeric tolerance rules. Per-question-type grading rules live in src/descriptive_utils.py and src/reasoning_utils.py, which were not fetched.",
+    "quote": "This file stores your model's evaluation results graded by LLMs.",
+    "source_saved_as": "runs/20261206-103925/sources/charxiv_github.txt"
+  },
+  "reuse_constraints": {
+    "code": "Apache-2.0 per the repo, so evaluation code may be reused with attribution and licence notice. The README says part of it was adapted from MathVista's codebase, so check that upstream licence before copying.",
+    "questions_and_answers": "CC BY-SA 4.0: reuse needs attribution and share-alike.",
+    "chart_images": "Copyright belongs to the original arXiv authors; do not redistribute.",
+    "usage_terms": "Evaluation only. The dataset card forbids training on it, so do not mix CharXiv items into training data for this project.",
+    "recommended_use": "Borrow design ideas only: descriptive vs reasoning split, answer-type taxonomy, unanswerable question, null test answers. Our generators must still derive every answer from Family.program(spec), never from an LLM grader.",
+    "evidence": [
+      {
+        "quote": "Apache-2.0 license",
+        "source_saved_as": "runs/20261206-103925/sources/charxiv_github.txt"
+      },
+      {
+        "quote": "cc-by-sa-4.0",
+        "source_saved_as": "runs/20261206-103925/sources/charxiv_hf.txt"
+      },
+      {
+        "quote": "This dataset contains charts sourced from arXiv preprints, and it is intended to be used to evaluate models only.",
+        "source_saved_as": "runs/20261206-103925/sources/charxiv_hf.txt"
+      },
+      {
+        "quote": "We adapted part of the  MathVista 's codebase",
+        "source_saved_as": "runs/20261206-103925/sources/charxiv_github.txt"
+      }
+    ]
+  }
+}

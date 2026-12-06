@@ -1,0 +1,24 @@
+{
+  "slug": "sroie-receipts",
+  "title": "ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction",
+  "url": "https://arxiv.org/abs/2103.10213",
+  "kind": "paper (competition report, abstract page only was saved)",
+  "licence": "unknown",
+  "summary": "The report describes the ICDAR 2019 SROIE competition with three tasks: text localisation, receipt OCR, and key information extraction from scanned receipts. It introduces a new dataset of 1000 whole scanned receipt images with annotations. The saved text is only the arXiv abstract page, so the key-field set, annotation method and dataset licence are not covered by this card.",
+  "relevance_to_doc_3d": "SROIE is the standard receipt benchmark, so its dataset size and three-task split give a reference scale and task framing for the receipt part of doc_3d. Its images are flat scans, which leaves photographed 3D paper (curl, perspective, lighting) as the gap that doc_3d fills.",
+  "prior_work_quotes": [
+    {
+      "claim": "SROIE has three tasks: localisation, OCR and key information extraction.",
+      "quote": "we set up three tasks, namely, Scanned Receipt Text Localisation (Task 1), Scanned Receipt OCR (Task 2) and Key Information Extraction from Scanned Receipts (Task 3)"
+    },
+    {
+      "claim": "Dataset size is 1000 whole scanned receipt images with annotations.",
+      "quote": "A new dataset with 1000 whole scanned receipt images and annotations is created for the competition."
+    }
+  ],
+  "open_questions": [
+    "The saved source is the abstract page only. Fetch the PDF or HTML full text to quote the key-field set (company, date, address, total), the annotation method and the train/test split.",
+    "Dataset licence is not stated on the saved page. Check the competition site or Hugging Face dataset card before any reuse.",
+    "Are the field values scored by exact string match or a softer metric, and how should doc_3d mirror that?"
+  ]
+}

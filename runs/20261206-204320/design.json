@@ -1,0 +1,144 @@
+{
+  "name": "med_dosing",
+  "generator_name": "med_dosing",
+  "version": "0.2.0",
+  "revision": "v0.2.0 revises v0.1.0 after review.md (5 blockers, 10 majors, 6 minors). The response to each item is in design.md, section 'Response to review'.",
+  "reuse_generator": null,
+  "reuse_notes": "No library generator fits: the brief asks for one generator med_dosing with an instrument knob. Patterns are borrowed, not the classes: the meniscus band and sub-pixel surface gate from measuring_cylinder, and the Blender scene from gauge_3d. Shared drawing, font, degrade and contrast_map helpers come from generators/common.py. No MeasureBench code is copied. All Blender geometry is procedural (bpy); HDRIs are CC0 only, recorded in a credits file.",
+  "backend": {
+    "level_0": "PIL 2D, 3x supersampled, centre at x*ss + (ss-1)/2, clean",
+    "level_1": "PIL 2D with nuisance (blur, jpeg, noise, lighting gradient, clutter, fictional label text, finger occluder, roll)",
+    "level_2": "Blender 4.2 Cycles on vtf-worker: procedural glass or clear plastic body, translucent coloured liquid with a modelled meniscus, rubber stopper, CC0 HDRI, camera at the reading height",
+    "where": "Everything runs on vtf-worker in namespace vtf-models: deploy/worker/sync.sh, then pipeline_med_dosing.sh modelled on pipeline_meters.sh. Contract tests and pilot build use VTF_REMOTE=1. Nothing is rendered locally.",
+    "image_size": "2D: fixed 640 x 800 canvas at every level; the instrument is scaled so the projected minor spacing is the same with and without roll. 3D: 1024 x 1024."
+  },
+  "instruments": {
+    "scale_tuple": "[capacity, major, minor] in mL; every instrument-level cell has at least 3 scales with at least 2 distinct minor values, at least 4 labelled majors and capacity/minor >= 12",
+    "oral_syringe": {
+      "reading_edge": "the stopper ring nearest the nozzle (named in every prompt)",
+      "wrong_edge": "the rear stopper ring; stopper length is a physical 3 to 6 mm, so the offset in minor divisions is derived from the scale",
+      "scales_ml": {"level_0": [[5, 1, 0.2], [10, 2, 0.5], [3, 0.5, 0.1]], "level_1": [[3, 0.5, 0.1], [5, 1, 0.2], [10, 1, 0.5], [5, 1, 0.25]], "level_2": [[1, 0.2, 0.05], [3, 0.5, 0.1], [5, 1, 0.1], [10, 2, 0.2]]},
+      "printed_scale_extends": "graduations continue to capacity plus the stopper length so the rear ring is always over printed ticks",
+      "secondary_scale": "tsp (1 tsp = 5 mL) on the 5 and 10 mL syringes; mg on 1 and 3 mL syringes with a printed fictional concentration (for example 'Velorin 37 mg/mL')"
+    },
+    "dosing_cup": {
+      "reading_edge": "bottom of the meniscus at the cup centre, viewed at eye level",
+      "wrong_edge": "meniscus contact with the wall; rise is physical (1.5 to 2.5 mm), derived offset in minor divisions",
+      "shape": "frustum with floor thickness and wall slope; line heights from the exact volume to height inverse including the floor",
+      "scales_ml": {"level_0": [[30, 5, 2.5], [60, 10, 5], [30, 10, 2]], "level_1": [[30, 5, 2.5], [30, 10, 2], [50, 10, 2.5]], "level_2": [[30, 5, 2.5], [30, 10, 2], [60, 10, 5]]},
+      "secondary_scale": "tsp and tbsp lines (5 and 15 mL) in a second column on the SAME front face, so nothing is seen mirrored through the cup"
+    },
+    "dropper": {
+      "reading_edge": "bottom of the meniscus at the top of the liquid column",
+      "wrong_edge": "meniscus wall contact; rise capped at the tube inner radius, so for most dropper scales the offset is below 0.5 minor and G3 is skipped (recorded in the spec)",
+      "scales_ml": {"level_0": [[1, 0.25, 0.1], [2, 0.5, 0.1], [1, 0.2, 0.05]], "level_1": [[1, 0.25, 0.05], [2, 0.5, 0.1], [3, 0.5, 0.1]], "level_2": [[1, 0.2, 0.05], [3, 0.5, 0.1], [2, 0.5, 0.05]]},
+      "secondary_scale": "mg column with a printed fictional concentration (for example 'Tamsorin 48 mg/mL')"
+    }
+  },
+  "question_families": [
+    {
+      "name": "read_dose",
+      "skill": "fine-grained scale reading, interpolation, reading-edge localisation",
+      "answer_type": "number_unit",
+      "template": "This is a {instrument_name}. Read the dose in mL at {edge_phrase} on the mL scale. Finish with a line 'Answer: <number> mL'.",
+      "program": "return (spec.volume_ml, 'mL')",
+      "tolerance": "0.5 * spec.minor_ml"
+    },
+    {
+      "name": "read_secondary",
+      "skill": "unit selection when several scales are printed",
+      "answer_type": "number_unit",
+      "template": "Using the {unit} scale printed on the {instrument_name}, what is the dose in {unit}? Finish with a line 'Answer: <number> {unit}'.",
+      "program": "every spec has a secondary scale; unit = spec.secondary_unit (tsp, tbsp or mg); factor = 1/5, 1/15 or spec.mg_per_ml; return (round(spec.volume_ml * factor, 4), unit)",
+      "tolerance": "min(0.5 * spec.secondary_minor, 0.5 * spec.minor_ml * factor), where secondary_minor is the smallest printed division of that scale in its own unit, stored in the spec"
+    },
+    {
+      "name": "minor_division",
+      "skill": "tick-spacing inference from labelled major marks",
+      "answer_type": "number_unit",
+      "template": "On the mL scale of this {instrument_name}, how many mL does one smallest division represent? Finish with a line 'Answer: <number> mL'.",
+      "program": "return (spec.minor_ml, 'mL')",
+      "tolerance": "1e-6 (exact)"
+    },
+    {
+      "name": "to_target",
+      "skill": "dose arithmetic from a reading",
+      "answer_type": "number_unit",
+      "template": "The prescribed dose is {target_ml:g} mL. How many more mL must be drawn up or poured to reach it? Finish with a line 'Answer: <number> mL'.",
+      "program": "return (round(spec.target_ml - spec.volume_ml, 4), 'mL'); target_ml = volume_ml + delta, delta uniform over [2 minor, 0.4 capacity] snapped to the minor, independent of where the reading sits",
+      "tolerance": "0.5 * spec.minor_ml"
+    },
+    {
+      "name": "at_or_above_target",
+      "skill": "dose decision against a stated target",
+      "answer_type": "yes_no",
+      "template": "Is the measured dose at or above {decision_ml:g} mL? Finish with a line 'Answer: yes' or 'Answer: no'.",
+      "program": "return 'yes' if spec.volume_ml >= spec.decision_ml else 'no'; decision_ml = volume_ml +/- delta with the sign drawn 50/50 and |delta| in [2 minor, 4 major]",
+      "tolerance": "exact; margin of at least 2 minor keeps the decision robust to any reading inside the 0.5 minor tolerance"
+    },
+    {
+      "name": "nearest_labelled_dose",
+      "skill": "nearest labelled dose",
+      "answer_type": "label",
+      "template": "Which labelled mark is closest to the dose shown? A) {a} mL B) {b} mL C) {c} mL D) {d} mL. Finish with a line 'Answer: <letter>'.",
+      "program": "options = 4 printed major values including the two that bracket the reading, shuffled by seed; return the letter of argmin |option - volume_ml|",
+      "tolerance": "exact; sampler rejects specs where nearest and second-nearest option distances differ by less than 2 minor"
+    }
+  ],
+  "knobs": [
+    {"name": "instrument", "kind": "semantic", "levels": ["oral_syringe, dosing_cup, dropper", "same", "same"]},
+    {"name": "scale_set", "kind": "semantic", "levels": ["level_0 tables", "level_1 tables", "level_2 tables"]},
+    {"name": "value_snap", "kind": "semantic", "levels": ["minor tick", "quarter minor", "continuous"], "note": "quarter, not half, so no reference sits exactly on a tolerance boundary"},
+    {"name": "secondary_unit", "kind": "semantic", "levels": ["tsp/tbsp or mg per instrument", "same", "same"]},
+    {"name": "stopper_length_mm", "kind": "semantic", "levels": ["3 to 6", "3 to 6", "3 to 6"], "note": "sets the wrong-edge offset; held fixed under nuisance resampling"},
+    {"name": "roll_deg", "kind": "nuisance", "levels": [0, "uniform -20..20", "uniform -30..30 (camera roll in Blender; 2D same range)"]},
+    {"name": "label_text", "kind": "nuisance", "levels": ["none", "fictional drug name, fictional strength", "same plus batch and expiry"], "note": "names from a syllable generator filtered against a brand blocklist; strengths drawn from values that are not common real strengths"},
+    {"name": "finger_occluder", "kind": "nuisance", "levels": ["none", "p=0.3", "p=0.5"], "note": "placed by the sampler outside the protected zone (see G5)"},
+    {"name": "liquid_colour", "kind": "nuisance", "levels": ["pink", "pink, amber, red, purple (translucent, saturated)", "same"]},
+    {"name": "background", "kind": "nuisance", "levels": ["plain", "plain colours plus clutter shapes", "CC0 HDRI indoor scenes"]},
+    {"name": "lighting", "kind": "nuisance", "levels": ["flat", "linear gradient up to 25%", "HDRI rotation and strength"]},
+    {"name": "blur", "kind": "nuisance", "levels": [0.0, 0.5, 0.9]},
+    {"name": "jpeg_quality", "kind": "nuisance", "levels": [95, 80, 60]},
+    {"name": "camera", "kind": "nuisance", "levels": ["n/a", "n/a", "aimed at the reading height, azimuth varied, elevation within the per-spec bound that keeps parallax <= 0.1 minor"]}
+  ],
+  "sampler_constraints": [
+    "S1 margins: decision and target deltas >= 2 minor; MC nearest gap >= 2 minor; volume within 10 to 90% of capacity",
+    "S2 legibility: minimum LOCAL projected minor spacing >= 5 px (2D, checked at the top of the cup where spacing is smallest) or >= 4 px (3D, from the camera spec)",
+    "S3 occluder placement: occluder polygon misses the protected zone (reading edge +/- 2 minor, both bracketing major labels, every tick between them, the unit text and the secondary-scale labels near the reading)",
+    "S4 parallax: camera elevation bound computed from cup or barrel radius and minor height; reject if parallax > 0.1 minor",
+    "S5 answer spread: per instrument-level cell, at least 3 scales with at least 2 distinct minors and >= 12 reachable values"
+  ],
+  "gates": [
+    {"id": "G1", "name": "reading_edge_recovered", "rule": "Undo spec roll, find the stopper front ring or meniscus bottom at the centre column by sub-pixel contrast crossing in the final degraded image, convert with spec geometry (frustum inverse for the cup); pass if |found - volume_ml| <= 0.2 minor. With parallax <= 0.1 minor the worst case stays below the 0.5 minor tolerance."},
+    {"id": "G2", "name": "tick_positions", "rule": "Detect tick rows in the scale strip, ignoring rows under the spec occluder mask; the visible count equals the spec count of unoccluded ticks and each is within 0.15 LOCAL minor_px of its spec position (catches even spacing drawn on a cup)."},
+    {"id": "G3", "name": "wrong_edge_present", "rule": "Only when the spec wrong-edge offset >= 0.5 minor: the wrong edge is measured within 0.3 minor of the spec offset."},
+    {"id": "G6", "name": "secondary_scale_consistent", "rule": "Secondary ticks sit at the spec positions (unit factor applied) within 0.15 of their local spacing."},
+    {"id": "G7", "name": "label_ink", "rule": "After undoing roll, ink coverage in each protected label box is within 20% of a clean level 0 render of the same text."},
+    {"id": "G8", "name": "photo_edge_and_visibility", "rule": "Level 2: the visible edge is located in the final photo pixels along the projected scale axis (not from the object mask) and converted with the spec camera and scale; within 0.2 minor of volume_ml. The object-index mask is only a cross-check (photo edge within 0.3 minor of the mask edge, else refraction or lens shift is too large). Edge contrast above a fixed floor."},
+    {"id": "G10", "name": "tick_contrast_after_degrade", "rule": "Mean contrast of minor ticks near the reading in the final image is above a fixed floor, so blur and jpeg never erase the evidence."}
+  ],
+  "contract_test": {
+    "file": "tests/test_med_dosing_contract.py (runs on the worker, VTF_REMOTE=1; Blender cases marked requires_blender)",
+    "checks": [
+      "determinism: same seed gives same bytes and answers",
+      "domain-check pass rate >= 0.99 per instrument and level, joint over all image gates; deterministic rules live in the sampler (S1 to S5) so they cannot fail at gate time",
+      "nuisance invariance: resample every nuisance knob, all six answers unchanged AND the G1 measurement moves by < 0.1 minor (evidence invariance, not only answer invariance)",
+      "answer balance: yes rate in [0.4, 0.6]; MC letters chi-square p > 0.01; no single minor_division value > 50% within a cell; read_dose under 40% on major marks",
+      "negative tests: stopper drawn 1 minor off, cup drawn with even spacing, occluder over the reading edge, blur strong enough to erase minor ticks; G1, G2, S3 and G10 must fail respectively"
+    ]
+  },
+  "sizes": {"pilot": 50, "full": 600, "split": "even across instruments, about 67 per instrument and level", "reporting": "results reported as marginals per instrument, per level and per family (about 100 to 200 items each), not per full cell; a separate 60-item ablation at level 1 with nuisance sampled independently of difficulty"},
+  "novelty_vs_prior_art": [
+    {"source": "measurebench_page (docs/sources)", "quote": "wrong minor-tick count or reading the wrong edge of the meniscus", "difference": "Edge choice is a known failure, so it is not claimed as new. What we add is control: the wrong-edge reading is stored in the spec and gated as present in the image, so the share of errors that equal it can be reported per instrument."},
+    {"source": "measurebench-vlm-measurement-reading", "quote": "Our pipeline procedurally generates a specified type of gauge with controllable visual appearance, enabling scalable variation in key details such as pointers, scales, fonts, lighting, and clutter.", "difference": "The saved MeasureBench texts do not mention syringes, dosing cups or droppers; that is absence in the saved text, not proof of absence. Our addition is dose-specific families: secondary-unit reading (tsp, tbsp, mg via printed concentration), dose arithmetic, at-or-above decisions and nearest labelled dose."},
+    {"source": "linear-scale-reading-lab-vision", "quote": "a series of features were extracted like the major makers, the corresponding digits, and the level indicator location, from which the final reading was calculated.", "difference": "That is a feature-extraction reader; ours is a VLM benchmark with programmatic answers. Same instrument family (\"As a test case we have picked reading level from a syringe and a measuring cylinder.\"), extended to tapered cups and droppers."},
+    {"source": "linear-scale-reading-lab-vision", "quote": "For a randomly oriented syringe we carry out transformations to correct the orientation.", "difference": "Orientation is a gated nuisance (roll) here; answers and the G1 measurement are invariant to it."},
+    {"source": "its-time-analog-clock-vlm", "quote": "frequently confusing the hour and minute hands and struggling under common visual conditions such as occlusion, lighting variation, and cluttered backgrounds", "difference": "Same nuisance axes, but the occluder is placed outside the protected evidence zone, so occlusion tests distraction, not missing information."},
+    {"source": "vlm-analog-gauge-reading-specialization", "quote": "robustness tests identify Gaussian blur as the strongest tested corruption", "difference": "Blur is graded and bounded by G10 so blurred items stay answerable."}
+  ],
+  "safety_note": "Measurement benchmark only, not medical guidance. The dataset card carries a visible 'not for dosing' line. Drug names and strengths are fictional and screened against a brand blocklist.",
+  "open_items": [
+    "Card quotes must be copied into docs/sources so tests/test_prior_work_quotes.py can check the generator meta.",
+    "cards_verification.json reports 0 quotes per card (looks like a verifier miss); every quote here was checked by grep against the saved source text."
+  ]
+}

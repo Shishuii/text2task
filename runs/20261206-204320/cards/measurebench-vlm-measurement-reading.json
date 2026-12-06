@@ -1,0 +1,31 @@
+{
+  "slug": "measurebench-vlm-measurement-reading",
+  "title": "Do Vision-Language Models Measure Up? Benchmarking Visual Measurement Reading with MeasureBench",
+  "url": "https://arxiv.org/abs/2510.26865",
+  "task_summary": "MeasureBench tests whether vision-language models can read a value off a measurement instrument, using both real-world and synthesized images of many instrument types. It also supplies a procedural pipeline that generates gauges with controllable appearance, and it reports that even frontier VLMs struggle.",
+  "relevance_to_med_dosing": "Oral syringes, dosing cups and droppers are graduated instruments read by locating a pointer or liquid level against a scale, which is the fine-grained spatial grounding the paper says VLMs lack. The procedural-synthesis idea (vary scales, fonts, lighting, clutter while the reading stays fixed) transfers to generating dosing-device images with exact answers. Caveat: only the arXiv abstract page was fetched, so nothing is confirmed about whether syringes or cups are covered.",
+  "answer_format": "Not stated in the fetched text (abstract page only). The task is reading a measurement value from an instrument image.",
+  "nuisance_axes": ["pointers", "scales", "fonts", "lighting", "clutter"],
+  "quotes": [
+    {
+      "claim": "The benchmark covers real and synthesized images of various measurement types and ships a data synthesis pipeline.",
+      "verbatim_quote": "we introduce MeasureBench, a benchmark on visual measurement reading covering both real-world and synthesized images of various types of measurements, along with an extensible pipeline for data synthesis."
+    },
+    {
+      "claim": "The generator varies appearance factors, which gives the nuisance axes.",
+      "verbatim_quote": "Our pipeline procedurally generates a specified type of gauge with controllable visual appearance, enabling scalable variation in key details such as pointers, scales, fonts, lighting, and clutter."
+    },
+    {
+      "claim": "Frontier VLMs perform poorly on the task.",
+      "verbatim_quote": "Evaluation on popular proprietary and open-weight VLMs shows that even the strongest frontier VLMs struggle with measurement reading in general."
+    },
+    {
+      "claim": "The authors attribute the failures to spatial grounding.",
+      "verbatim_quote": "Our analysis highlights a fundamental limitation of current VLMs in fine-grained spatial grounding."
+    },
+    {
+      "claim": "Reinforcement finetuning on synthetic data helped on synthetic and real images.",
+      "verbatim_quote": "We have also conducted preliminary experiments with reinforcement finetuning (RFT) over synthetic data, and find a significant improvement on both in-domain synthetic subset and real-world images."
+    }
+  ]
+}

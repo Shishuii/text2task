@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "slug": "chartqa",
+      "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+      "url": "https://arxiv.org/abs/2203.10244",
+      "kind": "paper",
+      "relevance": "Defines the value retrieval, comparison, arithmetic and visual/logical question families the new generator must cover; code at github.com/vis-nlp/ChartQA.",
+      "licence": "unknown",
+      "rank": 1
+    },
+    {
+      "slug": "plotqa",
+      "title": "PlotQA: Reasoning over Scientific Plots",
+      "url": "https://arxiv.org/abs/1909.00997",
+      "kind": "paper",
+      "relevance": "Open-vocabulary plot QA requiring aggregation over read values; source of bar, line and scatter question design. Repo NiteshMethani/PlotQA: datasets CC-BY-4.0, code MIT (per mirrored repo page, to re-check).",
+      "licence": "Data: CC-BY-4.0; code: MIT (per mirrored repo page, unverified against github.com)",
+      "rank": 2
+    },
+    {
+      "slug": "charxiv",
+      "title": "CharXiv: Charting Gaps in Realistic Chart Understanding in Multimodal LLMs",
+      "url": "https://arxiv.org/abs/2406.18521",
+      "kind": "paper",
+      "relevance": "Descriptive and reasoning question split over charts with grounded answers; template for the answer-type mix (number, choice, yes_no) and the reasoning-vs-description split. Code at github.com/princeton-nlp/CharXiv.",
+      "licence": "unknown",
+      "rank": 3
+    },
+    {
+      "slug": "figureqa",
+      "title": "FigureQA: An Annotated Figure Dataset for Visual Reasoning",
+      "url": "https://arxiv.org/abs/1710.07300",
+      "kind": "paper",
+      "relevance": "Synthetic matplotlib-style bar, pie and line figures with balanced yes/no questions on max, min and trends; the closest design precedent for a balanced yes_no answer type. Generation scripts at github.com/Maluuba/FigureQA.",
+      "licence": "unknown",
+      "rank": 4
+    },
+    {
+      "slug": "dvqa",
+      "title": "DVQA: Understanding Data Visualizations via Question Answering",
+      "url": "https://arxiv.org/abs/1801.08163",
+      "kind": "paper",
+      "relevance": "Synthetic bar chart QA with structure, data retrieval and reasoning questions; shows how templated answers over generated charts are built. Relevant for no-label value retrieval design.",
+      "licence": "unknown",
+      "rank": 5
+    },
+    {
+      "slug": "evochart",
+      "title": "EvoChart: A Benchmark and a Self-Training Approach Towards Real-World Chart Understanding",
+      "url": "https://arxiv.org/abs/2409.01577",
+      "kind": "paper",
+      "relevance": "Chart understanding benchmark plus a self-training method that generates synthetic chart data for VLMs; useful for synthetic-to-real chart data design, though not a generator spec.",
+      "licence": "unknown",
+      "rank": 6
+    },
+    {
+      "slug": "chartbench",
+      "title": "ChartBench: A Benchmark for Complex Visual Reasoning in Charts",
+      "url": "https://arxiv.org/abs/2312.15915",
+      "kind": "paper",
+      "relevance": "Benchmark of many chart categories that deliberately omits data labels, so models must read values from axes and colour/legend, matching the no-printed-label requirement. Project page chartbench.github.io.",
+      "licence": "unknown",
+      "rank": 7
+    },
+    {
+      "slug": "measurebench",
+      "title": "Do Vision-Language Models Measure Up? Benchmarking Visual Measurement Reading with MeasureBench",
+      "url": "https://arxiv.org/abs/2510.26865",
+      "kind": "paper",
+      "relevance": "Measurement-reading benchmark with synthetic instrument images at randomized readings; design source for value-reading generators (design only, do not copy code). Dataset on Hugging Face at FlagEval/MeasureBench.",
+      "licence": "Dataset: CC BY-SA 4.0 (Hugging Face card); code: unknown",
+      "rank": 8
+    }
+  ]
+}

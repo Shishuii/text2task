@@ -1,0 +1,53 @@
+{
+  "slug": "sim2real-docs-repo",
+  "title": "Sim2Real Docs (fidelity/sim2real-docs)",
+  "url": "https://github.com/fidelity/sim2real-docs",
+  "kind": "code repository (archived)",
+  "licence": "unknown",
+  "summary": "A Python+Blender framework that renders existing document images as flat image objects in a 3D scene, randomizing light, camera and background to produce synthetic datasets. Output includes rendered images, a metadata json of the parameters used, document bounding boxes and semantic segmentation (CYCLES only). The repo is archived and read-only.",
+  "relevance_to_doc_3d": "Useful as a design reference for a config-driven parameter schema (ranges plus optional weights for light, camera, image pose and crop) and for logging per-image parameters in metadata. It shows no page deformation (curl, folds, warp) in the fetched text, so doc_3d must design that part itself.",
+  "prior_work_quotes": [
+    {
+      "claim": "The tool renders documents in Blender with varying light, camera and background.",
+      "quote": "The library creates a scene and renders a document with varying light, camera and background conditions."
+    },
+    {
+      "claim": "Parameters can be sampled from ranges with optional weights.",
+      "quote": "Few parameters have weights which defines weightage applied to each value. It is optional and if not given, all values are equally weighted."
+    },
+    {
+      "claim": "Lighting is sampled over position, energy, type and colour.",
+      "quote": "light_energy -light intensity/energy value (in Watts)."
+    },
+    {
+      "claim": "Light type is configurable.",
+      "quote": "light_types - blender support 4 different types of light (point, sun, spot and area). Recommended to use POINT or AREA"
+    },
+    {
+      "claim": "Camera pose and focal length are sampled.",
+      "quote": "camera_focal_length_values - Focal length of camera. Value is in mm"
+    },
+    {
+      "claim": "Page pose is only a rigid transform of the image object (scale and rotation); no bending is described.",
+      "quote": "image_z_rotation - Rotating the image object along z axis"
+    },
+    {
+      "claim": "Per-image parameters and document bounding boxes are saved as metadata.",
+      "quote": "A metadata file (json) which contains parameter values used to render each image."
+    },
+    {
+      "claim": "Segmentation output requires the CYCLES engine.",
+      "quote": "To get segmentation images, render engine should be set to CYCLES ."
+    },
+    {
+      "claim": "The repo is archived.",
+      "quote": "This repository was archived by the owner on Sep 15, 2022. It is now read-only."
+    }
+  ],
+  "open_questions": [
+    "LICENSE.txt body was not in the fetched page text; only the page label 'Apache-2.0 license' appeared. Fetch the raw LICENSE.txt to confirm and quote it before setting licence.",
+    "Does sim2real_docs/ code contain any page deformation (curl, fold, warp)? The README text shows none; the source files were not fetched.",
+    "How are camera and light values sampled (uniform within range, per-image seed)? The README does not say; check the default config json and render_docs.py.",
+    "Tested only on Blender >=2.91; API compatibility with Blender 4.2 is unverified."
+  ]
+}

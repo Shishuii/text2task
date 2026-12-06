@@ -1,0 +1,95 @@
+# vLLM OpenAI-compatible server for a vision-language model, on OpenShift.
+# The model downloads on first start into the PVC (HF_HOME), so restarts do not re-download.
+# No Route: reach it with `oc port-forward svc/vllm 8000:8000`. Requests need the API key
+# from the vllm-api-key Secret (create it first, see deploy/vllm/README.md).
+#
+# Before applying, set MODEL (and if needed --dtype / --max-model-len) to suit the cluster's GPU.
+# See the sizing table in README.md.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vtf-models
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vllm-models
+  namespace: vtf-models
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 80Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+  namespace: vtf-models
+  labels: {app: vllm}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}   # the PVC is ReadWriteOnce
+  selector:
+    matchLabels: {app: vllm}
+  template:
+    metadata:
+      labels: {app: vllm}
+    spec:
+      # The Service is named "vllm", so service links would inject VLLM_PORT=tcp://..., which
+      # vLLM reads as its own setting and crashes on. Turn the links off.
+      enableServiceLinks: false
+      # Uncomment if GPU nodes are tainted (check: oc describe node <gpu-node> | grep Taints)
+      # tolerations:
+      #   - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest   # pin a version tag once one is confirmed working
+          command: ["vllm", "serve"]
+          args:
+            - "$(MODEL)"
+            - --served-model-name=$(MODEL)
+            - --host=0.0.0.0
+            - --port=8000
+            - --max-model-len=32768
+            - --gpu-memory-utilization=0.90
+            - --limit-mm-per-prompt={"image":1}
+          env:
+            - {name: MODEL, value: "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8"}
+            - name: VLLM_API_KEY            # vLLM requires this key on every request
+              valueFrom: {secretKeyRef: {name: vllm-api-key, key: key}}
+            # OpenShift runs containers as a random non-root UID: keep every cache on the PVC
+            - {name: HOME, value: /models/home}
+            - {name: HF_HOME, value: /models/hf}
+            - {name: VLLM_CACHE_ROOT, value: /models/vllm-cache}
+            - {name: XDG_CACHE_HOME, value: /models/cache}
+          ports:
+            - {containerPort: 8000, name: http}
+          resources:
+            limits: {nvidia.com/gpu: "1"}
+            requests: {cpu: "4", memory: 24Gi}
+          volumeMounts:
+            - {name: models, mountPath: /models}
+            - {name: shm, mountPath: /dev/shm}
+          startupProbe:                     # first start downloads the weights: allow 60 min
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 30
+            failureThreshold: 120
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10
+      volumes:
+        - name: models
+          persistentVolumeClaim: {claimName: vllm-models}
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 8Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm
+  namespace: vtf-models
+spec:
+  selector: {app: vllm}
+  ports:
+    - {name: http, port: 8000, targetPort: 8000}

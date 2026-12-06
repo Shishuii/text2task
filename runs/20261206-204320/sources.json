@@ -1,0 +1,66 @@
+[
+  {
+    "rank": 1,
+    "slug": "measurebench-vlm-measurement-reading",
+    "title": "Do Vision-Language Models Measure Up? Benchmarking Visual Measurement Reading with MeasureBench",
+    "url": "https://arxiv.org/abs/2510.26865",
+    "kind": "paper",
+    "why": "Closest prior work: a VLM benchmark for reading measurement instruments with a procedural synthetic gauge generator, showing frontier models struggle with reading scales."
+  },
+  {
+    "rank": 2,
+    "slug": "vlm-analog-gauge-reading-specialization",
+    "title": "Vision-Language Models for Analog Gauge Reading: An Empirical Study of Specialization, Transfer and Reliability",
+    "url": "https://arxiv.org/abs/2608.17723",
+    "kind": "paper",
+    "why": "Evaluates a VLM on direct numerical reading of single analog gauges with zero-shot, ICL and QLoRA, relevant to the scale-interpolation answer format and fine-tuning baselines."
+  },
+  {
+    "rank": 3,
+    "slug": "its-time-analog-clock-vlm",
+    "title": "It's Time to Get It Right: Improving Analog Clock Reading and Clock-Hand Spatial Reasoning in Vision-Language Models",
+    "url": "https://arxiv.org/abs/2603.08011",
+    "kind": "paper",
+    "why": "Shows VLMs fail on analog clock reading under occlusion, lighting and clutter, which maps to the nuisance-robustness axes needed for syringe and cup images."
+  },
+  {
+    "rank": 4,
+    "slug": "its-about-time-clock-in-the-wild",
+    "title": "It's About Time: Analog Clock Reading in the Wild",
+    "url": "https://arxiv.org/abs/2111.09162",
+    "kind": "paper",
+    "why": "Describes a scalable synthetic clock pipeline with Sim2Real transfer, a precedent for generating reading-task images with controlled appearance variation."
+  },
+  {
+    "rank": 5,
+    "slug": "linear-scale-reading-lab-vision",
+    "title": "Vision-based module for accurately reading linear scales in a laboratory",
+    "url": "https://arxiv.org/abs/2512.15327",
+    "kind": "paper",
+    "why": "Reads liquid level on a linear laboratory scale from images, the nearest published match to graduated-scale reading in lab glassware."
+  },
+  {
+    "rank": 6,
+    "slug": "liquid-surface-recognition-transparent-vessels",
+    "title": "Computer vision-based recognition of liquid surfaces and phase boundaries in transparent vessels, with emphasis on chemistry applications",
+    "url": "https://arxiv.org/abs/1404.7174",
+    "kind": "paper",
+    "why": "Classical computer vision method for locating the liquid surface and level in transparent containers, relevant to meniscus localisation."
+  },
+  {
+    "rank": 7,
+    "slug": "chartqa-relaxed-numeric-accuracy",
+    "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+    "url": "https://arxiv.org/abs/2203.10244",
+    "kind": "paper",
+    "why": "Standard chart QA benchmark whose relaxed numeric-match scoring is a precedent for tolerance-based answers in visual numeric reading and dose arithmetic."
+  },
+  {
+    "rank": 8,
+    "slug": "hf-clockreading-time",
+    "title": "AvaXiao/clockreading-time (Hugging Face dataset)",
+    "url": "https://huggingface.co/datasets/AvaXiao/clockreading-time",
+    "kind": "dataset",
+    "why": "Only dataset hit for clock reading on the Hugging Face Hub, offering a ready-made time-reading set for comparing answer formats and baselines."
+  }
+]

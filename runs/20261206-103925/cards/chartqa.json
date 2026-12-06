@@ -1,0 +1,47 @@
+{
+  "slug": "chartqa",
+  "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+  "url": "https://arxiv.org/abs/2203.10244",
+  "kind": "benchmark paper (abstract page only; full text not fetched)",
+  "licence": {
+    "code": "GPL-3.0 (per GitHub repo page vis-nlp/ChartQA)",
+    "data": "unknown",
+    "evidence_quote": "Readme GPL-3.0 license Activity"
+  },
+  "design_ideas": [
+    {
+      "idea": "Two question sources: human-written questions plus questions generated from human-written chart summaries",
+      "quote": "we present a large-scale benchmark covering 9.6K human-written questions as well as 23.1K questions generated from human-written chart summaries",
+      "source_saved_as": "runs/20261206-103925/sources/chartqa.txt"
+    },
+    {
+      "idea": "Questions that refer to visual features of the chart, not only data values",
+      "quote": "They also commonly refer to visual features of a chart in their questions.",
+      "source_saved_as": "runs/20261206-103925/sources/chartqa.txt"
+    },
+    {
+      "idea": "Combine visual features with the underlying data table of the chart",
+      "quote": "we present two transformer-based models that combine visual features and the data table of the chart in a unified way to answer questions",
+      "source_saved_as": "runs/20261206-103925/sources/chartqa.txt"
+    },
+    {
+      "idea": "Avoid template-only questions and fixed-vocabulary answers",
+      "quote": "most existing datasets do not focus on such complex reasoning questions as their questions are template-based and answers come from a fixed-vocabulary",
+      "source_saved_as": "runs/20261206-103925/sources/chartqa.txt"
+    }
+  ],
+  "question_skills": [
+    {
+      "skill": "multi-step logical and arithmetic reasoning over charts",
+      "quote": "people often ask a variety of complex reasoning questions that involve several logical and arithmetic operations"
+    },
+    {
+      "skill": "visual reference (questions that point at visual chart features)",
+      "quote": "They also commonly refer to visual features of a chart in their questions."
+    }
+  ],
+  "answer_tolerance_notes": "not stated (only the abstract page was saved; no numeric matching or tolerance rule appears in it)",
+  "reuse_constraints": "Paper abstract supports design ideas only. Code repo is shown as GPL-3.0 (copyleft), so do not copy code into this project without a licence decision. Data licence is unknown, so do not reuse ChartQA images or questions. Reuse design ideas only. Skills and tolerance details need the full paper text, which was not fetched.",
+  "source_saved_as": "runs/20261206-103925/sources/chartqa.txt",
+  "code_source_saved_as": "runs/20261206-103925/sources/chartqa_github.txt"
+}

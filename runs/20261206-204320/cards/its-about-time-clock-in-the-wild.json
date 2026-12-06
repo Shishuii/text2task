@@ -1,0 +1,31 @@
+{
+  "slug": "its-about-time-clock-in-the-wild",
+  "title": "It's About Time: Analog Clock Reading in the Wild",
+  "url": "https://arxiv.org/abs/2111.09162",
+  "task_summary": "Read the time from an analog clock in natural images or videos, using a model trained on a synthetic clock generator and tested on three real-image benchmarks. The saved text is the arXiv abstract page only, so details beyond the abstract (rendering parameters, metrics) were not verified.",
+  "relevance_to_med_dosing": "Inference, not from the source: the synthetic-generation-with-exact-labels plus real-image benchmark pattern could transfer to reading graduated scales on oral syringes, dosing cups and droppers. The abstract says nothing about medical devices.",
+  "answer_format": "Time of day, annotated accurate to the minute (per the abstract). The exact string format is not stated in the saved text.",
+  "nuisance_axes": "Not stated in the saved abstract. Only the synthetic-to-real gap is mentioned.",
+  "quotes": [
+    {
+      "claim": "The paper targets reading analog clocks in natural images and videos.",
+      "verbatim_quote": "we present a framework for reading analog clocks in natural images or videos."
+    },
+    {
+      "claim": "Labels come from a scalable synthetic clock generator, which reduces annotation cost.",
+      "verbatim_quote": "First, we create a scalable pipeline for generating synthetic clocks, significantly reducing the requirements for the labour-intensive annotations"
+    },
+    {
+      "claim": "Models trained on synthetic data transfer to real clocks.",
+      "verbatim_quote": "We show that the model trained on the proposed synthetic dataset generalises towards real clocks with good accuracy"
+    },
+    {
+      "claim": "The paper releases three real-image benchmarks with minute-level time labels.",
+      "verbatim_quote": "we introduce three benchmark datasets based on COCO, Open Images, and The Clock movie, with full annotations for time, accurate to the minute."
+    },
+    {
+      "claim": "The model is a spatial transformer network trained end-to-end for alignment and recognition.",
+      "verbatim_quote": "a clock recognition architecture based on spatial transformer networks (STN), which is trained end-to-end for clock alignment and recognition"
+    }
+  ]
+}

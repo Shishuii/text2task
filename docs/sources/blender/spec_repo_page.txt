@@ -1,0 +1,413 @@
+Source: https://github.com/wjpoom/SPEC
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub - wjpoom/SPEC: [CVPR 2024] The official implementation of paper "synthesize, diagnose, and optimize: towards fine-grained vision-language understanding" · GitHub 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to content 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up Appearance settings 
+ 
+ 
+ 
+ 
+ 
+ You signed in with another tab or window.  Reload  to refresh your session. 
+ You signed out in another tab or window.  Reload  to refresh your session. 
+ You switched accounts on another tab or window.  Reload  to refresh your session. 
+   
+ 
+ 
+ Dismiss alert 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ wjpoom SPEC Repository navigation Code Issues Pull requests Actions Projects Security and quality Insights More  items 
+ 
+ 
+ 
+ 
+ 
+       SPEC Public Notifications You must be signed in to change notification settings Fork 0  ( 0 ) Star 53  ( 53 ) You must be signed in to star a repository About [CVPR 2024] The official implementation of paper "synthesize, diagnose, and optimize: towards fine-grained vision-language understanding" arxiv.org/abs/2312.00081 Topics clip compositionality compostional computer-vision cvpr2024 fine-grained image-retrieval language multimodal robustness text-retrieval vision vision-language vision-language-model Resources Readme Activity Stars 53  stars Watchers 3  watching Forks 0  forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit   History 26 Commits 26 Commits Folders and files Name Name Last commit message Last commit date assets assets     build/ lib/ spec build/ lib/ spec     dist dist     docs docs     notebooks notebooks     spec.egg-info spec.egg-info     spec spec     .gitignore .gitignore     README.md README.md     setup.py setup.py     View all files Repository files navigation README More  items 
+ SPEC : Synthesize, Diagnose, and Optimize: Towards Fine-Grained Vision-Language Understanding 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Wujian Peng ,
+    Sicheng Xie ,
+    Zuyao You ,
+     Shiyi Lan ,
+     Zuxuan Wu † ,
+ 
+ 
+ †  Corresponding author 
+ 
+ 
+ 🔥 News 
+ 
+ Jun. 17, 2025  🔥  We have released the  checkpoints  of our fine-tuned model. 
+ 
+ 
+ Apr. 13, 2024  We released the SPEC dataset and the code for evaluation, sorry for the delay  ☺️ . 
+ Feb. 28, 2024  Our work has been accepted by  CVPR 2024  🎉. 
+ 
+ 🔍 SPEC Benchmark 
+ To evaluate the understanding capability of visual-language models on fine-grained concepts, we propose a new benchmark, SPEC,
+which consists of six distinct subsets, distributed across the dimensions of  S ize,  P osition,  E xistence, and  C ount.
+Each test case consists of an image candidate set, which differs only in certain visual concepts, and a text candidate set,
+which differs only in the corresponding language concept. 
+ 
+ 
+ 
+ 🔧 Usage 
+ install 
+ git clone https://github.com/wjpoom/SPEC.git
+ cd  SPEC/
+pip install -e  . 
+ prepare data 
+ 
+ run the following code in Python shell, replace  /path/to/save/data  with a specified dir to store the data. 
+ 
+ import   zipfile 
+ import   os 
+ from   huggingface_hub   import   hf_hub_download 
+
+ data_root   =   '/path/to/save/data' 
+ hf_hub_download ( repo_id = 'wjpoom/SPEC' ,  repo_type = 'dataset' ,  filename = 'data.zip' ,  local_dir = data_root )
+
+ with   zipfile . ZipFile ( os . path . join ( data_root ,  'data.zip' ),  'r' )  as   zip_ref :
+     zip_ref . extractall ( os . path . join ( data_root ))
+    
+ os . remove ( os . path . join ( data_root ,  'data.zip' )) 
+ explore the dataset 
+ 
+ We provide a 📓notebook that enables you to visually explore the test samples in the SPEC dataset. 
+ Run this notebook either  locally  or online using  Colab . 
+ 
+ reproduce the results 
+ 
+ In our paper, we evaluated four popular VLMs using our SPEC dataset, namely: CLIP, BLIP, FLAVA and CoCa. 
+ To reproduce the results with these VLMs, you can run  this script . 
+ You can also reproduce with this  local notebook  or the online  Colab notebook . 
+ 
+ evaluate custom VLMs 
+ 
+ If you want to evaluate your custom model on SPEC, you can follow the instructions in  this document . 
+ 
+ 👾 Model weights 
+ pip install open_clip_torch
+mkdir checkpoints
+huggingface-cli download wjpoom/SPEC-CLIP-ViT-B-32 --local-dir checkpoints/SPEC-CLIP-ViT-B-32 
+ import   torch 
+ from   PIL   import   Image 
+ import   open_clip 
+
+ model ,  _ ,  preprocess   =   open_clip . create_model_and_transforms ( 'ViT-B-32' ,  pretrained = 'checkpoints/SPEC-CLIP-ViT-B-32' ,  load_weights_only = False )
+ model . eval ()
+ tokenizer   =   open_clip . get_tokenizer ( 'ViT-B-32' )
+
+ image   =   preprocess ( Image . open ( "assets/image.png" )). unsqueeze ( 0 )
+ text   =   tokenizer ([
+     "the broccoli is situated above the backpack." , 
+     "the broccoli is situated to the right of the backpack" ,
+     "the broccoli is positioned on the left of the backpack." ,
+     "the broccoli is placed beneath the backpack." 
+    ])
+
+ with   torch . no_grad (),  torch . autocast ( "cuda" ):
+     image_features   =   model . encode_image ( image )
+     text_features   =   model . encode_text ( text )
+     image_features   /=   image_features . norm ( dim = - 1 ,  keepdim = True )
+     text_features   /=   text_features . norm ( dim = - 1 ,  keepdim = True )
+
+     text_probs   =  ( 100.0   *   image_features  @  text_features . T ). softmax ( dim = - 1 )
+
+ print ( "Label probs:" ,  text_probs )   
+ 📝 TODO 
+ 
+  Release the checkpoint of fine-tuned model 
+  Release the testing set of SPEC benchmark 
+  Release the evaluation code of SPEC 
+ 
+ 👏 Acknowledgement 
+ Part of this repository is built upon  ARO , thanks for the well-organized codebase. 
+ Contact Us 
+ Feel free to contact us if you have any questions or suggestions 
+ Email (Wujian Peng):  wjpeng24@m.fudan.edu.cn 
+ ✒️ Citation 
+ If you use our code or data in this repo or find our work helpful, please consider giving a citation: 
+ @inproceedings { peng2024synthesize ,
+   title = { Synthesize diagnose and optimize: Towards fine-grained vision-language understanding } ,
+   author = { Peng, Wujian and Xie, Sicheng and You, Zuyao and Lan, Shiyi and Wu, Zuxuan } ,
+   booktitle = { Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition } ,
+   pages = { 13279--13288 } ,
+   year = { 2024 } 
+} 
+ About [CVPR 2024] The official implementation of paper "synthesize, diagnose, and optimize: towards fine-grained vision-language understanding" arxiv.org/abs/2312.00081 Topics clip compositionality compostional computer-vision cvpr2024 fine-grained image-retrieval language multimodal robustness text-retrieval vision vision-language vision-language-model Resources Readme Activity Stars 53  stars Watchers 3  watching Forks 0  forks Report repository Releases Packages Used by Contributors Languages       
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Footer 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        © 2026 GitHub, Inc.
+       
+ 
+ 
+ Footer navigation 
+ 
+ 
+ Terms 
+ 
+ 
+ Privacy 
+ 
+ 
+ Security 
+ 
+ 
+ Status 
+ 
+ 
+ Community 
+ 
+ 
+ Docs 
+ 
+ 
+ Contact 
+ 
+ 
+ 
+ 
+      Manage cookies
+     
+ 
+ 
+ 
+ 
+ 
+        Do not share my personal information
+       
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    You can’t perform that action at this time.
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

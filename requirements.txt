@@ -1,0 +1,13 @@
+# Direct dependencies, from pyproject.toml ([project] and the "ui" extra), plus pytest for the tests.
+claude-agent-sdk
+pillow>=10.1
+numpy
+opencv-python-headless
+pydantic>=2
+httpx
+beautifulsoup4
+pypdf
+huggingface_hub
+python-dotenv
+streamlit>=1.40
+pytest

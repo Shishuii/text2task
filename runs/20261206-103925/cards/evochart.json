@@ -1,0 +1,14 @@
+{
+  "status": "fetch_failed: fetch_source was interrupted 5 times (abs, abs v1, pdf, html URLs); no saved text, so no claims are recorded",
+  "source": {"title": "", "url": "https://arxiv.org/abs/2409.01577", "year": "", "code_url": "", "licence": ""},
+  "image_family": "",
+  "image_source": "",
+  "rendering": {"backend": [], "assets": [], "params": []},
+  "questions": {"generation": "", "families": [], "count": ""},
+  "answers": {"derivation": "", "metric": ""},
+  "verification": {"human_audit": "", "blind_baseline": "", "other": ""},
+  "results": {"best_model": "", "human": "", "failure_modes": []},
+  "reuse": {"what_to_borrow": "", "gaps": ""},
+  "source_text_path": "",
+  "evidence": []
+}

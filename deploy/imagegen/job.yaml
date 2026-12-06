@@ -1,0 +1,35 @@
+# Blank-page photo scenes for photoreal charts on the H100 (Qwen-Image-Edit-2511 + Lightning LoRA, Apache-2.0).
+# The GPU is shared with vLLM: scale vLLM to 0 first, scale it back when this Job completes.
+#   oc -n vtf-models scale deploy/vllm --replicas=0
+#   oc -n vtf-models delete job vtf-imagegen --ignore-not-found; oc -n vtf-models apply -f deploy/imagegen/job.yaml
+#   oc -n vtf-models scale deploy/vllm --replicas=1      # after the Job finishes
+# Weights are read from the vtf-data PVC (/data/hf, downloaded by the worker); no network needed
+# except pip for diffusers/peft on first run (cached in /data/pylib-gpu).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vtf-imagegen
+  namespace: vtf-models
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app: vtf-imagegen}
+    spec:
+      restartPolicy: Never
+      enableServiceLinks: false
+      containers:
+        - name: imagegen
+          image: vllm/vllm-openai:latest      # already on the node; has torch + CUDA + transformers
+          command: ["bash", "/data/vtf/deploy/imagegen/run.sh"]
+          env:
+            - {name: SCENES, value: "800"}     # blank-page scenes to photograph (resumable)
+          resources:
+            limits: {nvidia.com/gpu: "1"}
+            requests: {cpu: "4", memory: 48Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - {name: data, persistentVolumeClaim: {claimName: vtf-data}}
+        - {name: shm, emptyDir: {medium: Memory, sizeLimit: 16Gi}}

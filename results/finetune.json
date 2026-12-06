@@ -1,0 +1,41 @@
+{
+ "model": "Qwen3-VL-2B",
+ "train_tasks": 111473,
+ "train_images": 27101,
+ "test_sets": 42,
+ "test_questions": 10800,
+ "before": 0.404,
+ "after": 0.905,
+ "big_model": "Qwen3-VL 30B",
+ "big": 0.577,
+ "groups": [
+  {
+   "label": "Meters",
+   "before": 0.2494,
+   "after": 0.9336,
+   "big": 0.4164
+  },
+  {
+   "label": "Charts",
+   "before": 0.6031,
+   "after": 0.9169,
+   "big": 0.8172
+  },
+  {
+   "label": "Chart photos",
+   "before": 0.4809,
+   "after": 0.8488,
+   "big": 0.6477
+  },
+  {
+   "label": "3D gauges (not in training)",
+   "before": 0.3056,
+   "after": 0.8556,
+   "big": 0.3722
+  }
+ ],
+ "summary": "Full fine-tune, 1 epoch on 111,473 questions over 27,101 images, 69 minutes on one H100. Test sets use seeds never seen in training; 3D gauges were left out of training entirely. Accuracy is the macro average over the 42 test sets (60 images each), the same questions for all three models.",
+ "source": "data/finetune/*/l*/results-openai-*-default.jsonl, computed on matched task ids",
+ "train_generators": 13,
+ "train_minutes": 69
+}

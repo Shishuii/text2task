@@ -1,0 +1,125 @@
+Source: https://huggingface.co/datasets/cs-mshah/SynMirror/raw/main/README.md
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+---
+license: odc-by
+task_categories:
+- text-to-image
+language:
+- en
+size_categories:
+- 100K 
+This repository hosts the data for [Reflecting Reality: Enabling Diffusion Models to Produce Faithful Mirror Reflections](https://arxiv.org/abs/2409.14677) (accepted at **3DV'25**).  
+**SynMirror** is a first-of-its-kind large scale synthetic dataset on mirror reflections, with diverse mirror types, objects, camera poses, HDRI backgrounds and floor textures.
+
+## Dataset Details
+
+### Dataset Description
+
+ 
+
+SynMirror consists of samples rendered from 3D assets of two widely used 3D object datasets - [Objaverse](https://arxiv.org/abs/2212.08051) and [Amazon Berkeley Objects (ABO)](https://arxiv.org/abs/2110.06199) placed in front of a mirror in a virtual blender environment.
+The total number of rendered samples are $198,204$. Each rendering contains `colors`, `category_id_segmaps`, `depth`, `normals` and `cam_states`. See below for more details.
+
+- **Curated by:** [Vision and AI Lab, IISc Bangalore](https://val.cds.iisc.ac.in/)
+- **License:** Open Data Commons License Attribution family
+
+**Note:** We will be releasing a better version of the dataset which randomizes the object location and its rotation. Further, the next version also aims to fix minor issues such as grounding of certain furniture objects.
+
+### Dataset Sources
+
+ 
+
+- **Repository:** [Github](https://github.com/val-iisc/Reflecting-Reality)
+- **Paper:** [Arxiv 2409.14677](https://arxiv.org/abs/2409.14677)
+- **Website:** [Reflecting Reality: Enabling Diffusion Models to Produce Faithful Mirror Reflections](https://val.cds.iisc.ac.in/reflecting-reality.github.io/)
+
+## Dataset Structure
+
+ 
+Each `batch_{num}.tar` file contains 3 renderings from around 500 objects from either ABO or Objaverse. Extracting tar files in the root directory should give the following structure:  
+
+```
+hf-objaverse-v3/
+    000-142/
+        45ee52b34d314255a87af6f4d0cf7b27/
+            0.hdf5
+            1.hdf5
+            2.hdf5
+    ...
+abo_v3/
+    X/
+        B07B4DBBVX/
+            0.hdf5
+            1.hdf5
+            2.hdf5
+    ...
+```
+
+Download and untar files from [**Page**](https://huggingface.co/datasets/cs-mshah/SynMirror/tree/main). The following table lists the files and their descriptions.
+
+| Filename/Folder         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| abo_v3/                 | This folder contains the renderings from the  [ABO dataset](https://arxiv.org/abs/2110.06199) dataset.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| hf-objaverse-v3/        | This folder contains renderings from the [Objaverse](https://arxiv.org/abs/2212.08051) dataset.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| abo_split_all.csv       | Contains the uids, paths of the hdf5 files relative to the root of the data directory along with captions generated by [Cap3D](https://arxiv.org/abs/2306.07279) and some manual captions from [jazcollins/amazon-berkeley-objects](https://github.com/jazcollins/amazon-berkeley-objects). The `auto_caption` column contains captions generated from Cap3D along with the manual captions for which the captions were not present.                                                                                                                                                                                                                                                    |
+| objaverse_split_all.csv | Contains the uids, paths of the hdf5 files relative to the root of the data directory along with captions generated by [Cap3D](https://arxiv.org/abs/2306.07279) in the `auto_caption` column and manual captions in the `caption` column generated from [allenai/object-edit](https://github.com/allenai/object-edit/blob/main/objaverse_cat_descriptions_64k.json). The initial $64K$objects from  [allenai/object-edit](https://github.com/allenai/object-edit/blob/main/objaverse_cat_descriptions_64k.json) have been taken for rendering along with some more filters to remove "spurious" objects. More information can be found in the supplementary section of the main paper. |
+| train_abo.csv           | contains the uids from the [ABO dataset](https://arxiv.org/abs/2110.06199) dataset that were used for training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| test_abo.csv            | contains the uids from the  [ABO dataset](https://arxiv.org/abs/2110.06199) dataset that were used for testing (as part of `MirrorBench`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| train_objaverse.csv     | contains the uids from the [Objaverse](https://arxiv.org/abs/2212.08051) dataset that were used for training.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| test_objaverse.csv      | contains the uids from the [Objaverse](https://arxiv.org/abs/2212.08051) dataset that were used for testing (as part of `MirrorBench`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| train.csv test.csv   | training and testing csv files which are a concatenation of the abo and objaverse splits. The test.csv contains an additional `is_novel` column depicting if the category was seen during training. Novel categories are from the objaverse dataset. The `test.csv` is what forms `MirrorBench`.                                                                                                                                                                                                                                                                                                                                                                                        |
+| 0.hdf5                  | Contains the rendering of the respective object from one camera pose. This further contains the following attributes in its keys: `colors`, `category_id_segmaps`, `depth`, `normals`, `cam_states`. Check the python code on how to extract and use the information in the hdf5 file.                                                                                                                                                                                                                                                                                                                                                                                            |
+| `sam_cache_*.tar`       | contains the segmentation of the object in the mirror reflection generated by SAM for the test split. Extracting will give the same structure as the remaining dataset along with `sam_cache/` in the prefix.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `geometric_data_*.tar`  | contains the depth maps for the test split generated using both [Marigold](https://arxiv.org/abs/2312.02145) and [Geowizard](https://arxiv.org/abs/2403.12013) for convenience.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+Python code to extract data from the `0.hdf5` files.
+
+```python
+import h5py
+import json
+import numpy as np
+
+def extract_data_from_hdf5(hdf5_path: str):
+    """returns the data present in the hdf5_path file"""
+
+    hdf5_data = h5py.File(hdf5_path, "r")
+
+    data = {
+        "image": np.array(hdf5_data["colors"], dtype=np.uint8),
+        "mask": (np.array(hdf5_data["category_id_segmaps"], dtype=np.uint8) == 1).astype(np.uint8) * 255, # mask containing the mirror region
+        "object_mask": (np.array(hdf5_data["category_id_segmaps"], dtype=np.uint8) == 2).astype(np.uint8) * 255, # mask depicting the object
+        "depth": np.array(hdf5_data["depth"]),
+        "normals": np.array(hdf5_data["normals"]),
+        "cam_states": np.array(hdf5_data["cam_states"]),
+    }
+
+    return data
+
+def decode_cam_states(cam_states):
+    """return cam2world, cam_K matrices used to render the image from data["cam_states"], both as lists. The blender convention is followed.
+    """
+    array = np.array(cam_states)
+    json_str = array.tobytes().decode("utf-8")
+    data = json.loads(json_str)
+    cam2world = data["cam2world"]
+    cam_K = data["cam_K"]
+    return cam2world, cam_K
+```
+
+## Citation
+
+ 
+
+```
+@inproceedings{reflecting,
+  title   = {Reflecting Reality: Enabling Diffusion Models to Produce Faithful Mirror Reflections},
+  author  = {Ankit Dhiman* and Manan Shah* and Rishubh Parihar and Yash Bhalgat and Lokesh R Boregowda and R Venkatesh Babu},
+  year    = {2025},
+  booktitle = {3DV}
+}
+```
+
+## Dataset Card Contact
+
+- [Manan Shah](https://cs-mshah.github.io/)

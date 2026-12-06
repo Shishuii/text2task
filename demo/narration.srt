@@ -1,0 +1,220 @@
+1
+00:00:00,500 --> 00:00:04,600
+Strong vision language models still misread simple instruments.
+
+2
+00:00:04,900 --> 00:00:12,200
+Asked to read this electricity meter, Qwen3-VL 30B said 724 kWh.
+
+3
+00:00:12,500 --> 00:00:16,900
+The right answer is 9,825 kWh.
+
+4
+00:00:17,200 --> 00:00:21,650
+And labelled data you can trust is slow and costly to make by hand.
+
+5
+00:00:22,767 --> 00:00:32,692
+Text 2 Task fixes that. You describe a task in one sentence, and it builds images, questions and answers that are computed and checked, with no hand labels.
+
+6
+00:00:32,992 --> 00:00:42,517
+Use case one is reading instruments: clocks, instrument panels, electricity meters, measuring cylinders and thermometers, at three difficulty levels.
+
+7
+00:00:42,817 --> 00:00:46,292
+And photoreal 3D gauges, rendered in Blender.
+
+8
+00:00:47,400 --> 00:00:50,400
+Every image comes with questions and answers.
+
+9
+00:00:50,700 --> 00:00:53,000
+This question asks for the time.
+
+10
+00:00:53,300 --> 00:00:58,550
+The answer is computed from the same spec that drew the clock, with a tolerance in minutes.
+
+11
+00:00:58,850 --> 00:01:01,550
+Then the image itself is measured again.
+
+12
+00:01:01,850 --> 00:01:06,450
+Both hands sit where the spec put them, so the verification receipt passes.
+
+13
+00:01:07,567 --> 00:01:12,342
+On an electricity meter, the model must read every dial, one digit each.
+
+14
+00:01:12,642 --> 00:01:15,567
+The answer is exact, in kWh.
+
+15
+00:01:15,867 --> 00:01:19,942
+Every dial pointer is measured again before the image is kept.
+
+16
+00:01:21,067 --> 00:01:24,642
+For the photoreal gauge, the answer carries a tolerance.
+
+17
+00:01:24,942 --> 00:01:30,567
+The needle is checked against the renderer's own object mask, and the photo must show it clearly.
+
+18
+00:01:30,867 --> 00:01:37,042
+Lighting, camera angle and finish change from image to image, and none of them can change the answer.
+
+19
+00:01:38,167 --> 00:01:41,042
+So how does a strong open model do on these?
+
+20
+00:01:41,342 --> 00:01:49,642
+Qwen3-VL 30B gets 23 percent on electricity meters, and 41 percent on measuring cylinders.
+
+21
+00:01:49,942 --> 00:01:56,292
+Across all meters, it is right only 42 percent of the time, while clean charts are mostly fine.
+
+22
+00:01:57,400 --> 00:01:59,325
+Use case two is charts.
+
+23
+00:01:59,625 --> 00:02:07,900
+Here is a clean bar chart with its questions: read a value, compare two bars, find the largest, spot a trend, and do some arithmetic.
+
+24
+00:02:08,200 --> 00:02:10,400
+Now the same chart as a photo.
+
+25
+00:02:10,700 --> 00:02:18,150
+An image model photographs only a blank page, and the exact chart is placed on it, so no model can change a value.
+
+26
+00:02:18,450 --> 00:02:26,850
+Then every photo is checked against its spec: the page lines up, the text is unchanged, every mark is in place, and nothing was added.
+
+27
+00:02:27,150 --> 00:02:30,200
+Line charts and scatter plots work the same way.
+
+28
+00:02:31,300 --> 00:02:33,725
+Same questions, harder pictures.
+
+29
+00:02:34,025 --> 00:02:41,525
+On 5,400 matched questions, Qwen3-VL 30B gets 90 percent on the clean charts,
+
+30
+00:02:41,825 --> 00:02:44,675
+but only 65 percent on the photos.
+
+31
+00:02:45,800 --> 00:02:48,425
+What is new is how little you have to type.
+
+32
+00:02:48,725 --> 00:02:51,200
+One sentence is the whole request.
+
+33
+00:02:51,500 --> 00:02:54,275
+No long prompt, and no labelling team.
+
+34
+00:02:55,400 --> 00:02:57,525
+Claude agents take it from there.
+
+35
+00:02:57,825 --> 00:03:05,050
+They research prior work and save quotes, design the questions and the image checks, and build the generator with its tests.
+
+36
+00:03:05,350 --> 00:03:08,850
+A critic agent reviews the design before you see it.
+
+37
+00:03:09,150 --> 00:03:12,925
+You approve three times: the brief, the design, and the pilot.
+
+38
+00:03:13,225 --> 00:03:17,550
+Then our GPU server builds, verifies and scores the full set.
+
+39
+00:03:18,667 --> 00:03:20,892
+Two rules keep the data honest.
+
+40
+00:03:21,192 --> 00:03:24,767
+Every answer is computed from the spec, never typed.
+
+41
+00:03:25,067 --> 00:03:28,467
+Every image is measured again, and must match its spec.
+
+42
+00:03:28,767 --> 00:03:32,017
+If a check fails, the image is dropped, never patched.
+
+43
+00:03:32,317 --> 00:03:40,367
+And every generator passes contract tests: the same seed gives the same image, and blur or lighting never change an answer.
+
+44
+00:03:41,467 --> 00:03:45,792
+Does the data actually help? We fine-tuned a small 2B model on it.
+
+45
+00:03:46,092 --> 00:03:54,742
+On 10,800 test questions, it went from 40 percent to 91 percent, well above the 30B at 58 percent.
+
+46
+00:03:55,042 --> 00:04:00,542
+The test images come from the same generators, so most of that gain is in distribution.
+
+47
+00:04:00,842 --> 00:04:07,867
+But 3D gauges were never in training, and the 2B still rose from 31 percent to 86 percent.
+
+48
+00:04:08,167 --> 00:04:11,742
+Training took 69 minutes on one H100.
+
+49
+00:04:12,867 --> 00:04:15,167
+This matters beyond benchmarks.
+
+50
+00:04:15,467 --> 00:04:23,067
+Reading a syringe, a dosing cup or a dropper is hard for older people, and for people with low vision or shaky hands.
+
+51
+00:04:23,367 --> 00:04:33,367
+From one short request, Text 2 Task built a new medicine dosing set: oral syringes, dosing cups and droppers, each with questions and computed doses.
+
+52
+00:04:33,667 --> 00:04:41,417
+A model that reads these reliably could check a dose and say it aloud. This is a measurement benchmark, not medical advice.
+
+53
+00:04:42,533 --> 00:04:46,483
+Text 2 Task. Verified visual data for any domain.
+
+54
+00:04:46,783 --> 00:04:53,058
+One sentence in. Images, questions and verified answers out, for any domain you can render.
+
+55
+00:04:53,358 --> 00:04:56,358
+Next, 3D documents are being built now.
+

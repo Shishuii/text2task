@@ -1,0 +1,48 @@
+{
+  "request": "Create a dataset to test how well vision-language models read liquid medicine doses from oral syringes, dosing cups and droppers. Run all generation and rendering on the cluster worker.",
+  "purpose": "evaluate",
+  "domain": "Liquid medicine dosing instruments: oral syringes (plunger edge against a graduated barrel), dosing cups (volume lines on a transparent cup with a meniscus), and droppers (graduated pipette with a liquid column). Readings are in mL, with some instruments also marked in tsp, tbsp or mg-equivalent scales.",
+  "skills": [
+    "fine-grained scale reading and interpolation between ticks",
+    "tick-spacing and unit inference from labelled major marks",
+    "meniscus and plunger-edge localisation (which edge to read)",
+    "unit selection when several scales are printed (mL vs tsp)",
+    "dose arithmetic from a reading (for example, how much remains to reach a target dose)",
+    "distractor handling (labels, drug text, occluding fingers, parallax-free viewing)"
+  ],
+  "answer_types": [
+    "numeric (mL, with tolerance in mL or as a fraction of the minor tick)",
+    "multiple_choice (nearest labelled dose)",
+    "boolean (is the dose at or above a stated target)"
+  ],
+  "realism": "Level 0: clean programmatic 2D renders. Level 1: 2D with nuisance (blur, jpeg, lighting, background clutter, label text). Level 2: photoreal Blender 4.2 render on the cluster worker (glass and plastic, liquid colour, meniscus), following the gauge_3d pattern. No image model draws the instrument.",
+  "size": {
+    "pilot": 50,
+    "full": 600
+  },
+  "constraints": [
+    "All generation, rendering and gating run on the cluster worker (vtf-worker, namespace vtf-models); nothing is rendered locally.",
+    "Answers come only from Family.program(spec); never hand-written or model-written.",
+    "Each generator implements src/vtf/core/contract.py and passes a contract test modelled on tests/test_gauge_contract.py before registration.",
+    "Gate rule: the domain check compares the measured image with the spec, never with values echoed in aux.",
+    "Nuisance parameters (blur, jpeg, lighting, style) must never change an answer.",
+    "Reuse shared helpers in generators/common.py; do not copy code from MeasureBench (no licence).",
+    "Claims about prior work need verbatim quotes from sources saved with fetch_source.",
+    "No em-dashes in prose, docs or reports.",
+    "One generator named med_dosing with an instrument knob (oral_syringe, dosing_cup, dropper) and levels 0 to 2; shared gates across instruments.",
+    "Contract tests and pilot/full builds run on the cluster worker (VTF_REMOTE=1: run_contract_tests and the pilot build execute there); Blender only on the worker."
+  ],
+  "models_to_test": [
+    "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8 (vLLM on the cluster H100)"
+  ],
+  "assumptions": [
+    "Purpose is evaluation, since the request says 'test how well'.",
+    "The dataset is synthetic and rendered, not collected from real medicine, so no patient or personal data is involved.",
+    "This is a measurement benchmark only; it is not medical guidance and answers must not be used for real dosing.",
+    "Pilot size of 50 and full size of 600 follow the factory defaults, split roughly evenly across the three instrument types.",
+    "Tolerance is half of the minor tick for numeric answers, written down per generator and not loosened to pass tests.",
+    "'Run all generation and rendering on the cluster worker' means building, gating and photoreal rendering via deploy/worker/sync.sh and the pipeline scripts, with only the brief and code authored locally.",
+    "The cluster GPU is shared with vLLM, so any image-model step is scheduled by scaling vLLM down and back up.",
+    "User decision at the brief checkpoint: one generator med_dosing (instrument knob), levels 0 to 2, only the Qwen3-VL 30B is tested, no spend cap beyond economy mode."
+  ]
+}

@@ -1,0 +1,518 @@
+Source: https://arxiv.org/abs/1911.01911
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+
+ 
+   [1911.01911] BlenderProc 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submit 
+ Donate 
+ 
+ Log in   
+ 
+ 
+ 
+ 
+ Search arXiv 
+ 
+ 
+ 
+ 
+ 
+      Press Enter to search ·  Advanced search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Computer Science > Computer Vision and Pattern Recognition 
+ 
+ 
+ arXiv:1911.01911  (cs)
+     
+ 
+ 
+ 
+ 
+  [Submitted on 25 Oct 2019] 
+ Title: BlenderProc 
+ Authors: Maximilian Denninger ,  Martin Sundermeyer ,  Dominik Winkelbauer ,  Youssef Zidan ,  Dmitry Olefir ,  Mohamad Elbadrawy ,  Ahsan Lodhi ,  Harinandan Katam   View a PDF of the paper titled BlenderProc, by Maximilian Denninger and 7 other authors 
+ View PDF 
+ HTML (experimental) 
+ 
+ Abstract: BlenderProc is a modular procedural pipeline, which helps in generating real looking images for the training of convolutional neural networks. These can be used in a variety of use cases including segmentation, depth, normal and pose estimation and many others. A key feature of our extension of blender is the simple to use modular pipeline, which was designed to be easily extendable. By offering standard modules, which cover a variety of scenarios, we provide a starting point on which new modules can be created.
+     
+ 
+ 
+   
+ Comments: 
+ 7 pages, 8 figures 
+ 
+ 
+ Subjects: 
+ 
+ Computer Vision and Pattern Recognition (cs.CV) ; Graphics (cs.GR); Machine Learning (cs.LG); Robotics (cs.RO) 
+ 
+ Cite as: 
+ arXiv:1911.01911  [cs.CV] 
+ 
+ 
+   
+ (or  
+ arXiv:1911.01911v1  [cs.CV]  for this version)
+           
+ 
+ 
+   
+   https://doi.org/10.48550/arXiv.1911.01911 
+ 
+ 
+ Focus to learn more 
+ 
+ 
+ 
+                   arXiv-issued DOI via DataCite 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submission history  From: Maximilian Denninger [ view email ]         [v1] 
+        Fri, 25 Oct 2019 16:53:12 UTC (3,307 KB) 
+ 
+ 
+ 
+   
+ 
+ Full-text links: 
+ Access Paper: 
+ 
+ 
+View a PDF of the paper titled BlenderProc, by Maximilian Denninger and 7 other authors View PDF HTML (experimental) TeX Source
+  
+ view license 
+ 
+   
+ Additional Features 
+ 
+ Audio Summary 
+ 
+ 
+ 
+ Current browse context: 
+ cs.CV 
+ 
+ 
+ < prev 
+ 
+   |     
+ next > 
+ 
+ 
+ new 
+  |  
+ recent 
+  |  2019-11 
+ 
+    Change to browse by:
+     
+ cs 
+ cs.GR 
+ cs.LG 
+ cs.RO 
+ 
+ 
+ 
+ 
+ References & Citations 
+ 
+ SciX Google Scholar 
+ Semantic Scholar 
+ 
+ 
+ 
+ 
+ DBLP  - CS Bibliography 
+ 
+ listing  |  bibtex   
+ 
+ Martin Sundermeyer   
+ 
+ export BibTeX citation 
+ Loading... 
+ 
+ 
+ 
+ 
+ BibTeX formatted citation 
+ × 
+ 
+ 
+ loading... 
+ 
+ 
+ Data provided by:  
+ 
+ 
+ 
+ 
+ Bookmark 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ Bibliographic Tools 
+ 
+ Bibliographic and Citation Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Bibliographic Explorer Toggle 
+ 
+ 
+ 
+ Bibliographic Explorer   ( What is the Explorer? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Connected Papers Toggle 
+ 
+ 
+ 
+ Connected Papers   ( What is Connected Papers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ Litmaps Toggle 
+ 
+ 
+ 
+ Litmaps   ( What is Litmaps? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ scite.ai Toggle 
+ 
+ 
+ 
+ scite Smart Citations   ( What are Smart Citations? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Code, Data, Media 
+ 
+ Code, Data and Media Associated with this Article 
+ 
+ 
+ 
+ 
+ 
+ 
+ alphaXiv Toggle 
+ 
+ 
+ 
+ alphaXiv   ( What is alphaXiv? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Links to Code Toggle 
+ 
+ 
+ 
+ CatalyzeX Code Finder for Papers   ( What is CatalyzeX? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ DagsHub Toggle 
+ 
+ 
+ 
+ DagsHub   ( What is DagsHub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GotitPub Toggle 
+ 
+ 
+ 
+ Gotit.pub   ( What is GotitPub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Huggingface Toggle 
+ 
+ 
+ 
+ Hugging Face   ( What is Huggingface? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ ScienceCast Toggle 
+ 
+ 
+ 
+ ScienceCast   ( What is ScienceCast? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Demos 
+ 
+ Demos 
+ 
+ 
+ 
+ 
+ 
+ 
+ Replicate Toggle 
+ 
+ 
+ 
+ Replicate   ( What is Replicate? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ Hugging Face Spaces   ( What is Spaces? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ TXYZ.AI   ( What is TXYZ.AI? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Related Papers 
+ 
+ Recommenders and Search Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Link to Influence Flower 
+ 
+ 
+ 
+ Influence Flower   ( What are Influence Flowers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Core recommender toggle 
+ 
+ 
+ 
+ CORE Recommender   ( What is CORE? ) 
+ 
+ 
+ 
+ 
+ 
+ Author 
+ Venue 
+ Institution 
+ Topic 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        About arXivLabs
+       
+ 
+ 
+ 
+ arXivLabs: experimental projects with community collaborators 
+ arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website. 
+ Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them. 
+ Have an idea for a project that will add value for arXiv's community?  Learn more about arXivLabs . 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Which authors of this paper are endorsers?  |
+     Disable MathJax  ( What is MathJax? )
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        We gratefully acknowledge support from our  major funders ,
+         member institutions ,  ,
+        and all contributors.
+       
+ 
+ About   · 
+ Help   · 
+ Contact   · 
+ Subscribe   · 
+ Copyright   · 
+ Privacy   · 
+ Accessibility   · 
+ Operational Status  (opens in new tab) 
+ 
+ 
+ 
+   
+ 

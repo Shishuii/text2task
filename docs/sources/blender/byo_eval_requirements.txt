@@ -1,0 +1,17 @@
+Source: https://raw.githubusercontent.com/byoeval/BYO-EVAL/HEAD/requirements.txt
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+bpy==4.0.0
+mathutils==3.3.0
+numpy>=1.24.0,<2.0
+python-dotenv==1.1.0
+openai==1.75.0
+PyYAML==6.0.2
+pandas==2.2.0
+rich==13.9.4
+scikit-learn==1.5.2
+seaborn==0.13.2
+matplotlib==3.9.4
+groq==0.11.0
+# Use existing HuggingFace Hub version
+huggingface-hub==0.28.1

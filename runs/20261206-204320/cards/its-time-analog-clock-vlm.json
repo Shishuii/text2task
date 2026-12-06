@@ -1,0 +1,31 @@
+{
+  "slug": "its-time-analog-clock-vlm",
+  "title": "It's Time to Get It Right: Improving Analog Clock Reading and Clock-Hand Spatial Reasoning in Vision-Language Models",
+  "url": "https://arxiv.org/abs/2603.08011",
+  "task_summary": "TickTockVQA is a human-annotated set of real-world analog clock photos with hour and minute labels, used to test whether VLMs can read the time. The paper also proposes Swap-DPO, a preference-optimisation fine-tune aimed at the hour/minute hand confusion. Only the abstract page was fetched, so details beyond the abstract are not covered.",
+  "relevance_to_med_dosing": "Indirect. A clock is a circular dial read from a needle angle, so the hand-confusion and real-world degradation findings carry over to reading a dial-style gauge. They do not transfer directly to syringe, dosing cup or dropper graduations, which are linear scales with meniscus or plunger edges. The abstract's list of failure conditions (occlusion, lighting, clutter) is a useful nuisance checklist for photoreal dosing-device images.",
+  "answer_format": "Explicit hour and minute annotations, plus an AM/PM tag when inferable from the visual context (per the abstract).",
+  "nuisance_axes": ["occlusion", "lighting variation", "cluttered backgrounds", "stylistic diversity of clock faces"],
+  "quotes": [
+    {
+      "claim": "Real-world analog clock reading is still hard for state-of-the-art VLMs.",
+      "verbatim_quote": "our study reveals that reading analog clocks in real-world environments remains a significant challenge for state-of-the-art VLMs"
+    },
+    {
+      "claim": "Existing clock datasets are mostly synthetic or planar with little style diversity.",
+      "verbatim_quote": "Existing analog clock datasets are largely synthetic or planar with limited stylistic diversity and minimal background context"
+    },
+    {
+      "claim": "Observed failure modes: hand confusion and degraded visual conditions.",
+      "verbatim_quote": "frequently confusing the hour and minute hands and struggling under common visual conditions such as occlusion, lighting variation, and cluttered backgrounds"
+    },
+    {
+      "claim": "Dataset and answer format.",
+      "verbatim_quote": "TickTockVQA provides explicit hour and minute annotations, and includes an AM/PM tag when it is inferable from the visual context."
+    },
+    {
+      "claim": "Proposed training method.",
+      "verbatim_quote": "we propose Swap-DPO, a direct preference optimization-based fine-tuning framework to align model reasoning toward accurate time interpretation"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "cord-receipts",
+  "title": "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing",
+  "url": "https://github.com/clovaai/cord",
+  "kind": "dataset repository (real receipt photos with OCR and parse annotations)",
+  "licence": "CC-BY-4.0 license",
+  "summary": "CORD is a receipt dataset from Naver Clova AI: Indonesian shop and restaurant receipts with box/text annotations for OCR and multi-level semantic labels for parsing. The public release is 1,000 samples (800 train, 100 dev, 100 test) with a 42-subclass schema grouped under menu, void menu, subtotal, void total and total. The README gives the schema and JSON layout but says little about how the receipts were collected or annotated.",
+  "relevance_to_doc_3d": "The menu/subtotal/total field schema is a ready template for the receipt fields doc_3d should render and then ask about, with answers taken from the generator spec. The licence is CC BY 4.0 (attribution required), so any borrowed schema or images need credit, and the repo has no collection or annotation protocol to copy.",
+  "prior_work_quotes": [
+    {
+      "claim": "Licence is Creative Commons Attribution 4.0 (confirmed in the repo sidebar and README body).",
+      "quote": "CC-BY-4.0 license"
+    },
+    {
+      "claim": "README licence statement names CC BY 4.0 International.",
+      "quote": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "claim": "The data are real Indonesian receipts with OCR boxes and multi-level parse labels.",
+      "quote": "The dataset consists of thousands of Indonesian receipts, which contains images and box/text annotations for OCR, and multi-level semantic labels for parsing."
+    },
+    {
+      "claim": "Scale and source of receipts.",
+      "quote": "Large Scale: over 11,000 Indonesian receipts collected from shops and restaurants"
+    },
+    {
+      "claim": "Label granularity.",
+      "quote": "Fine-grained classes: five superclass and 42 subclass labels"
+    },
+    {
+      "claim": "Extra annotation layers beyond text and class.",
+      "quote": "Additional information: line group ( row_id ), region of interest ( roi ), cut lines ( repeating_symbol ), and  is_key  flag"
+    },
+    {
+      "claim": "Example schema fields for line items.",
+      "quote": "menu.unitprice"
+    },
+    {
+      "claim": "Example schema fields for totals and payment.",
+      "quote": "total.changeprice"
+    },
+    {
+      "claim": "Example schema field for tax.",
+      "quote": "subtotal.tax_price"
+    },
+    {
+      "claim": "Released data was reduced for legal reasons, so store and payment info are not in the public labels.",
+      "quote": "Some class labels shown in the original paper were removed due to Indonesian legal issues."
+    },
+    {
+      "claim": "v2 corrected labels and added sub-group structure.",
+      "quote": "We investigated all data and corrected the incorrect labels."
+    },
+    {
+      "claim": "Public release size and split.",
+      "quote": "1,000 sample dataset has been released."
+    }
+  ],
+  "open_questions": [
+    "How were the receipts photographed and annotated (tools, annotators, QA)? The README does not say; the paper should be fetched.",
+    "Does the CC BY 4.0 grant cover the receipt images themselves, or only the annotations? The README does not distinguish them.",
+    "Public labels drop store_info and payment_info, so doc_3d needs its own header and merchant fields.",
+    "Receipts are Indonesian only; the doc_3d locale, currency and tax conventions need separate design.",
+    "The README says over 11,000 receipts but the public release is 1,000. Which count applies to any reuse?"
+  ]
+}

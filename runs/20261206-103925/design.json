@@ -1,0 +1,462 @@
+{
+ "run": "20261206-103925",
+ "generator_name": "chart_bar",
+ "revision": 2,
+ "revision_note": "Revised after runs/20261206-103925/review.md. Issue numbers in brackets refer to that review.",
+ "reuse_generator": null,
+ "reuse_rationale": "The brief asks for a NEW generator and rules out log_bar_chart (log axes only). No other library generator draws charts. log_bar_chart is a pattern only: supersampled PIL drawing, BOX downsampling, spec-derived affine, soft colour coverage bar measurement, mark gate at half the answer tolerance, constructive sampling inside sample_spec.",
+ "new_generator": {
+  "package": "src/vtf/generators/linchart",
+  "registered_generators": [
+   "chart_bar",
+   "chart_grouped_bar",
+   "chart_stacked_bar",
+   "chart_line",
+   "chart_scatter",
+   "chart_pie"
+  ],
+  "structure": "One shared package (spec, layout, affine, renderer, measurement, gates). Six thin generator classes, one per chart type, each with only the families defined for that type. This fits harness/build.py, which emits every family for every scene, without changing src/vtf/core/contract.py [1].",
+  "contract_test": "tests/test_linear_chart_contract.py, parametrized over the six generators and levels [0, 1, 2], modelled on tests/test_gauge_contract.py",
+  "registration": "library.py and registry.py, each class with a meta card (domain charts, description, tags, status, requires, contract_test, prior_work) [3]",
+  "item_unit": "A scene is one image plus one row per applicable family. Sizes below count scenes; reports use scene-clustered intervals [1, 34].",
+  "build_scope": {
+   "build_now": [
+    "chart_bar",
+    "chart_line",
+    "chart_scatter"
+   ],
+   "deferred": [
+    "chart_grouped_bar",
+    "chart_stacked_bar",
+    "chart_pie"
+   ],
+   "note": "User decision at checkpoint 2 (2026-12-06): build the first wave only. Write the shared package so the deferred types can be added later, but do not implement, register or test them now. Parametrize the contract test over the three build_now generators. Set generator_name in this file to chart_bar (the orchestrator pilots one generator)."
+  }
+ },
+ "backend": {
+  "renderer": "PIL at 4x supersampling, downsampled with Image.BOX so edges are exact to 1/8 px [9]. Theme presets give a matplotlib-like look.",
+  "why_not_matplotlib": "Auto-layout and snapping make the data-to-pixel map indirect. With PIL the affine comes from the spec, so gates compare measured pixels with spec values.",
+  "geometry_rule": "One affine function per orientation, used by render and gates, computed from spec axis range and the fixed plot box. Supersampled centres use x*ss + (ss-1)/2. aux carries only the fixed plot box.",
+  "plot_box": "Fixed in px per canvas, with reserved margins for tick labels and legend, so px per unit depends only on the axis range and not on font scale or legend position [30].",
+  "fonts": "DejaVu Sans, DejaVu Serif, DejaVu Sans Mono 2.37, bundled in src/vtf/generators/linchart/fonts with their licence file; the file SHA-256 goes into provenance and import fails if a font is missing, so local and worker builds match [33].",
+  "requires": "Pillow, numpy"
+ },
+ "levels": {
+  "rule": "Levels 0, 1, 2 as in the rest of the library. Every chart type exists at every level; the level controls only numeric difficulty [2].",
+  "0": "3 to 5 categories (scatter 8 to 12 points, pie 3 to 4 slices), 1 series (grouped, stacked, line multi-series: 2), gridline at every major tick, no minor ticks, values on half-major steps (r = major/2). About half the answers sit on a gridline; this is deliberate, level 0 is the easy anchor [29].",
+  "1": "4 to 7 categories (scatter 12 to 20, pie 4 to 6), up to 3 series, minor ticks, values on the minor grid (r = minor step), at most 40% of read answers on a major tick.",
+  "2": "6 to 10 categories (scatter 15 to 25, pie 5 to 7), up to 4 series, minor ticks, continuous values, line and scatter may start at a nonzero printed major tick."
+ },
+ "axis": {
+  "major_ticks": "4 to 8 major ticks [11]",
+  "major_minor_pairs": "major mantissa 1 with minor_div 2, 4 or 5; 2 with 4 or 5; 2.5 with 5; 5 with 2 or 5; times 10^k, k in -1..3 [26]",
+  "px_floor": "r >= 10 px and t >= 2.5 px at the smallest canvas, else resample [11]",
+  "origin": "Bars always start at 0. Line and scatter at level 2 may start at a printed major tick. No negative values [23]."
+ },
+ "tolerance": {
+  "t_on_grid": "Levels 0 and 1: t = 0.25 r (values sit on the grid, so a reader who snaps to the right tick is exact).",
+  "t_continuous": "Level 2: t = 0.5 r, so rounding to the nearest minor tick is within tolerance and the task tests interpolation to half a minor step, not 2 px precision [15].",
+  "propagation": "difference, sum or range of two reads 2t; sum of three reads 3t; mean t; stacked segment 2t; stacked arithmetic uses totals only.",
+  "pie": "t_pp = 2.0 at level 0, 1.5 at levels 1 and 2; shares on a 1 pp grid, at most 30% of shares on multiples of 5 [20].",
+  "answer_value": "program returns (float, unit) with the spec value unrounded; the scorer applies the tolerance [5].",
+  "units": "Single token from a fixed list per scene (for example kg, km, h, %, none). The template names the unit and ends with: Finish with a line 'Answer: <number> <unit>'. Counts have unit '' [5].",
+  "continuous_score": "Reports also give |error| / r per read item [15].",
+  "calibration": "Before freezing levels, run harness.calibrate on 100 scenes per level with Qwen3-VL and look at the error / r distribution [15]."
+ },
+ "question_families": [
+  {
+   "name": "read_value",
+   "skill": "value_retrieval_from_axis",
+   "generators": [
+    "bar",
+    "grouped_bar",
+    "stacked_bar",
+    "line",
+    "scatter"
+   ],
+   "answer_type": "number_unit",
+   "question": "bar, grouped: value of <series> for <category>; line: value of <series> at <x label>; stacked: TOTAL of <category>; scatter: y value of the point circled in black.",
+   "program": "spec value (stacked: sum of the category's segments; scatter: y of the unique ringed point).",
+   "tolerance": "t"
+  },
+  {
+   "name": "read_segment",
+   "skill": "value_retrieval_from_axis",
+   "generators": [
+    "stacked_bar"
+   ],
+   "answer_type": "number_unit",
+   "question": "How large is the <series> segment of <category>?",
+   "program": "spec segment value; non-bottom segment in exactly half the scenes.",
+   "tolerance": "2t; every segment >= max(4t, 10 px) [18]"
+  },
+  {
+   "name": "pie_share",
+   "skill": "proportion_reading_pie",
+   "generators": [
+    "pie"
+   ],
+   "answer_type": "number_unit",
+   "unit": "%",
+   "question": "What percentage of the whole is <slice>? Answer with a number followed by %.",
+   "program": "spec share",
+   "tolerance": "t_pp"
+  },
+  {
+   "name": "compare_pair",
+   "skill": "comparison",
+   "generators": [
+    "bar",
+    "grouped_bar",
+    "stacked_bar",
+    "line",
+    "scatter",
+    "pie"
+   ],
+   "answer_type": "yes_no",
+   "question": "Is <A> greater (less) than <B>? Scopes: two categories; two series in one category; two x labels of one line; two stacked TOTALS; the ringed scatter point vs a printed tick value; two pie slices.",
+   "program": "comparison of spec values in the named scope",
+   "tolerance": "exact; gap >= max(3t, 12 px, 0.03 plot height), pie >= 3 t_pp [16]"
+  },
+  {
+   "name": "extremum",
+   "skill": "extrema",
+   "generators": [
+    "bar",
+    "grouped_bar",
+    "stacked_bar",
+    "line",
+    "scatter",
+    "pie"
+   ],
+   "answer_type": "label",
+   "question": "Scope named in the template: bar: which category; grouped: within <category> which series, or for <series> which category (scope tagged and balanced [19]); stacked: which category has the largest TOTAL; line: at which x label is <series> highest; scatter: which colour group contains the highest point; pie: which slice. Answer with the name exactly as printed.",
+   "program": "argmax or argmin in the named scope",
+   "tolerance": "exact label; runner-up gap >= max(3t, 12 px), pie >= 3 t_pp, checked on spec and on measured marks"
+  },
+  {
+   "name": "trend",
+   "skill": "trend",
+   "generators": [
+    "line",
+    "bar"
+   ],
+   "answer_type": "yes_no",
+   "question": "Does <series> increase (decrease) from <x_a> to <x_b>? x labels are ordered (years or months); bar charts use ordered year categories.",
+   "program": "sign of value(x_b) - value(x_a)",
+   "tolerance": "exact; |delta| >= max(4t, 2r, 12 px) [16]"
+  },
+  {
+   "name": "largest_rise",
+   "skill": "trend",
+   "generators": [
+    "line"
+   ],
+   "answer_type": "label",
+   "question": "The largest rise of <series> between consecutive points ends at which x label? Answer with the label exactly as printed [4].",
+   "program": "argmax over consecutive differences, returning the later label",
+   "tolerance": "exact; runner-up gap >= max(4t, 12 px)"
+  },
+  {
+   "name": "arithmetic",
+   "skill": "arithmetic_over_read_values",
+   "generators": [
+    "bar",
+    "grouped_bar",
+    "stacked_bar",
+    "line"
+   ],
+   "answer_type": "number_unit",
+   "question": "Variants by separate RNG: difference of A and B; sum of A and B; range (max minus min) of <series>; level 2 adds sum of three named values and mean of <series>. Stacked uses totals only.",
+   "program": "computed from spec values",
+   "tolerance": "2t, 2t, 2t, 3t, t"
+  },
+  {
+   "name": "count_above",
+   "skill": "counting",
+   "generators": [
+    "scatter",
+    "bar"
+   ],
+   "answer_type": "number_unit",
+   "question": "How many points (bars) lie above the dashed line? The threshold value is labelled on the axis, outside the plot box [8].",
+   "program": "count of spec values above the threshold; target count chosen first, uniform over its range, then points placed [21]",
+   "tolerance": "exact; every value >= marker radius + 2t and >= 8 px from the line at worst-case nuisance; at most 15 points on either side"
+  }
+ ],
+ "paraphrases": "2 to 4 templates per family, chosen by a separate RNG stream, including less-than and decrease forms; a test asserts all templates of a family share one program [27, 31].",
+ "label_vocabulary": "Fixed neutral nouns, unique per chart, none starting with 'bar ', 'tag ' or 'gauge ' (stripped by score._label_key) [4].",
+ "scatter_rules": "Exactly one point gets a black ring drawn from the spec; ring does not cover the marker centre; all centres >= 2.5 marker diameters apart (constructive) [10, 17].",
+ "line_rules": "A marker at every vertex; gates measure markers, not the polyline; line width capped; values sampled without drift [10, 27].",
+ "stacked_rules": "Legend lists series in stack order, top of legend = top of stack [18].",
+ "horizontal_rules": "orientation applies to bar, grouped_bar, stacked_bar; first category at the top; same affine function with the axes swapped [24].",
+ "pie_rules": "Legend only, no text in wedges; random slice order and start angle, clockwise; distinct colours from a verified palette subset [20].",
+ "knobs": [
+  {
+   "name": "level_difficulty",
+   "kind": "semantic",
+   "levels": [
+    "0",
+    "1",
+    "2"
+   ],
+   "note": "drives n_categories, n_series, minor ticks, value grid, origin"
+  },
+  {
+   "name": "orientation",
+   "kind": "semantic",
+   "levels": [
+    "vertical",
+    "horizontal"
+   ],
+   "note": "bar types only, crossed with level"
+  },
+  {
+   "name": "gridlines",
+   "kind": "semantic",
+   "levels": [
+    "major_and_minor",
+    "major_only",
+    "none"
+   ],
+   "note": "moved out of theme [30]; level 0 always major"
+  },
+  {
+   "name": "legend_position",
+   "kind": "semantic",
+   "levels": [
+    "right_outside",
+    "top_outside"
+   ],
+   "note": "inside placements dropped; plot box fixed"
+  },
+  {
+   "name": "theme",
+   "kind": "nuisance",
+   "levels": [
+    "classic",
+    "minimal",
+    "ggplot_like",
+    "dark"
+   ]
+  },
+  {
+   "name": "palette",
+   "kind": "nuisance",
+   "levels": [
+    "tab10",
+    "okabe_ito",
+    "dark2"
+   ],
+   "note": "Set2 dropped. Per (palette, theme, n) a verified subset with pairwise CIEDE2000 >= 25 and >= 25 from background; unit test; failing pairs removed [22]"
+  },
+  {
+   "name": "font",
+   "kind": "nuisance",
+   "levels": [
+    "DejaVu Sans",
+    "DejaVu Serif",
+    "DejaVu Sans Mono"
+   ]
+  },
+  {
+   "name": "font_scale",
+   "kind": "nuisance",
+   "levels": [
+    0.9,
+    1.0,
+    1.15
+   ]
+  },
+  {
+   "name": "mark_weight",
+   "kind": "nuisance",
+   "levels": [
+    "thin",
+    "normal",
+    "bold"
+   ]
+  },
+  {
+   "name": "canvas_size",
+   "kind": "nuisance",
+   "levels": [
+    [
+     1024,
+     768
+    ],
+    [
+     960,
+     720
+    ],
+    [
+     880,
+     660
+    ]
+   ]
+  },
+  {
+   "name": "jpeg_quality",
+   "kind": "nuisance",
+   "levels": [
+    null,
+    90,
+    75
+   ]
+  },
+  {
+   "name": "blur_sigma",
+   "kind": "nuisance",
+   "levels": [
+    0,
+    0.3,
+    0.5
+   ]
+  }
+ ],
+ "nuisance_policy": "The spec has a semantic part and a nuisance part, each with its own Random derived from the seed, so one semantic scene can be re-rendered under other nuisances. Every sampler constraint is evaluated at the worst-case nuisance (smallest canvas, largest font scale, bold marks). Headline numbers use the fixed nuisance (1024x768, classic, tab10, DejaVu Sans, normal, no JPEG, no blur); the nuisance sweep is a separate paired run, reported per nuisance value [13, 30].",
+ "sampling": "Constructive: choose question targets and answers first (alternating yes/no and max/min within each generator x level cell, uniform extremum position per n, count target uniform), then draw values that meet every margin, retrying inside sample_spec. build_report.json lists rejections per gate and per knob; a knob combination that passes below 0.9 is removed from the grid, never fixed by loosening a gate [14, 27].",
+ "gates": [
+  {
+   "name": "mark_geometry",
+   "rule": "On the DELIVERED image: soft colour coverage (as logbar measure_bars) finds bar ends, stacked boundaries, vertex markers and scatter centres; pixel to data via the spec affine; |measured - spec| <= 0.5t. Never widened; blur and JPEG are capped so it holds [6]."
+  },
+  {
+   "name": "pie_geometry",
+   "rule": "Slice boundaries on a ring at 0.7R on the delivered image; |measured - spec share| <= 0.5 t_pp."
+  },
+  {
+   "name": "tick_positions",
+   "rule": "Tick centres measured to sub-pixel within 0.25 px of the spec affine [7]."
+  },
+  {
+   "name": "tick_labels",
+   "rule": "Each tick label is re-rendered from the spec value with the same font and size and correlated with the image crop; correlation above a threshold fixed in the card [7]."
+  },
+  {
+   "name": "no_value_labels",
+   "rule": "Allowed colours inside the plot box are derived per theme from the spec (background, gridline, axis, series, ring, dashed line); any other cluster or a series-coloured glyph-like blob fails. Titles and axis titles contain no digits [8]."
+  },
+  {
+   "name": "legend_consistency",
+   "rule": "Every series colour present in legend swatches and in marks; stacked legend order equals stack order."
+  },
+  {
+   "name": "decidability_margins",
+   "rule": "All family margins above, checked on spec and on measured marks."
+  },
+  {
+   "name": "target_visibility",
+   "rule": "Ring unique and not covering the centre; scatter spacing; line series >= max(3t, 12 px) apart at a queried x."
+  },
+  {
+   "name": "px_floor",
+   "rule": "r >= 10 px, t >= 2.5 px [11]."
+  },
+  {
+   "name": "text_layout",
+   "rule": "Labels inside the canvas, no overlapping label boxes, unique names."
+  },
+  {
+   "name": "negative_tests",
+   "rule": "Per generator: render a different spec and check the original spec's gates fail (as the gauge test); shift one mark by 0.75t and it must fail; per-gate negatives: rotate pie by 3 pp, move a tick by 0.5 px, swap two tick labels, swap legend colours, add a second ring, plant a value label in the dark theme and one in a series colour [12]."
+  },
+  {
+   "name": "nuisance_invariance",
+   "rule": "Same semantic part under three nuisance draws: identical answers and all gates pass on each delivered image [13]."
+  },
+  {
+   "name": "answer_balance",
+   "rule": "Checked by construction and asserted exactly in the test (alternation, uniform position, joint answer x position balance), not by a p-value [27]."
+  },
+  {
+   "name": "determinism",
+   "rule": "Same seed and level give identical spec, PNG bytes and answers, with pinned fonts."
+  },
+  {
+   "name": "domain_pass_rate",
+   "rule": ">= 0.99 per generator and level; failed scenes are dropped."
+  }
+ ],
+ "evaluation_plan": {
+  "pilot": "54 scenes (6 generators x 3 levels x 3), a pipeline check only. Close to the brief's 50 [34].",
+  "full": "1080 scenes, 60 per generator x level cell, close to the brief's 1000, so type and level effects can be separated [2, 34].",
+  "models": [
+   "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8, openai client, vLLM in vtf-models (now)",
+   "Claude sonnet, claude_sdk (later)"
+  ],
+  "prompt": "Reuse the logbar prompt suffix with the 'Answer:' line; record the vLLM max image pixels in run metadata [35].",
+  "baselines": [
+   "blind text-only",
+   "mismatched image (another scene, same generator and level)",
+   "majority answer for yes_no and label",
+   "best constant guess within tolerance for number answers, including pie_share [20, 28]"
+  ],
+  "release_rule": "Any family whose blind or mismatched accuracy is 10 points above chance is investigated before release.",
+  "human_audit": "150 scenes via vtf.harness.audit export"
+ },
+ "novelty_vs_prior_art": [
+  {
+   "prior": "FigureQA",
+   "quote": "We formulate our reasoning task by generating questions from 15 templates",
+   "also_in_source": "The images are synthetic, scientific-style figures from five classes: line plots, dot-line plots, vertical and horizontal bar graphs, and pie charts.",
+   "source": "runs/20261206-103925/sources/figureqa.txt",
+   "relation": "Same synthetic, template, data-backed approach and overlapping chart types (pie included); this is borrowed, not new. We also include scatter, grouped and stacked bars."
+  },
+  {
+   "prior": "PlotQA",
+   "quote": "Existing synthetic datasets (FigureQA, DVQA) for reasoning over plots do not contain variability in data labels, real-valued data, or complex reasoning questions.",
+   "source": "runs/20261206-103925/sources/plotqa.txt",
+   "relation": "Like PlotQA we use real-valued answers. PlotQA uses real-world data; ours is random synthetic data. We add tick-derived tolerances and a pixel gate per item; the saved text says nothing about PlotQA's metric or labels, so no contrast is claimed."
+  },
+  {
+   "prior": "DVQA",
+   "quote": "we present DVQA, a dataset that tests many aspects of bar chart understanding in a question answering framework.",
+   "source": "runs/20261206-103925/sources/dvqa.txt",
+   "relation": "DVQA is about bar charts; we cover six types. The data-table-per-chart idea comes from its repo text ('table: Underlying table used to create the chart saved in the following format.', sources/dvqa_github.txt). Licence unknown: ideas only."
+  },
+  {
+   "prior": "ChartQA",
+   "quote": "people often ask a variety of complex reasoning questions that involve several logical and arithmetic operations",
+   "source": "runs/20261206-103925/sources/chartqa.txt",
+   "relation": "ChartQA already covers arithmetic. Our difference is only that every answer is generator-computed from the spec and graded by a stated tolerance; ours is template-based, which ChartQA criticises."
+  },
+  {
+   "prior": "CharXiv",
+   "quote": "existing datasets often focus on oversimplified and homogeneous charts with template-based questions, leading to an over-optimistic measure of progress.",
+   "source": "runs/20261206-103925/sources/charxiv.txt",
+   "relation": "This criticism applies to our dataset. We mitigate it partly with paraphrases and nuisance variation, but make no claim of realism and do not reproduce CharXiv's stress test."
+  }
+ ],
+ "licences_and_notices": {
+  "priors": "Design ideas only from FigureQA, DVQA, PlotQA, ChartQA, CharXiv; no code, images or questions copied; no CharXiv item used [33].",
+  "palettes": "Dark2 is ColorBrewer (Apache-2.0); the card carries the notice 'Colors from www.ColorBrewer.org by Cynthia A. Brewer, Geography, Pennsylvania State University'. tab10 is from matplotlib; Okabe-Ito is a published palette. RGB values are typed in, not imported.",
+  "fonts": "DejaVu fonts bundled with their licence file.",
+  "dataset_licence": "To be chosen by the user; recorded in the card.",
+  "sources": "The five source texts are copied to docs/sources/ so tests/test_prior_work_quotes.py can check the card quotes [3, 32]."
+ },
+ "known_limits": [
+  "Template-based and synthetic; results say nothing about real-world charts (see the CharXiv quote).",
+  "Only abstracts and repo pages of the chart papers were saved; no claims about their metrics.",
+  "EvoChart card failed to fetch and is not used.",
+  "Level 2 continuous reads may floor for Qwen3-VL; calibration decides whether to keep them.",
+  "Brief sizes 50 and 1000 changed to 54 and 1080 for a crossed design."
+ ],
+ "open_questions_for_user": {
+  "Dataset licence.": "Answered by the user: CC BY 4.0.",
+  "OK to deviate from 50/1000 to 54/1080?": "Answered by the user: yes, 54 pilot and 1080 full."
+ },
+ "build_scope": {
+  "build_now": [
+   "chart_bar",
+   "chart_line",
+   "chart_scatter"
+  ],
+  "deferred": [
+   "chart_grouped_bar",
+   "chart_stacked_bar",
+   "chart_pie"
+  ],
+  "note": "User decision at checkpoint 2 (2026-12-06): build the first wave only. Write the shared package so the deferred types can be added later, but do not implement, register or test them now. Parametrize the contract test over the three build_now generators. Set generator_name in this file to chart_bar (the orchestrator pilots one generator)."
+ }
+}

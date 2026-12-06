@@ -1,0 +1,514 @@
+Source: https://arxiv.org/abs/2203.03570
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+
+ 
+   [2203.03570] Kubric: A scalable dataset generator 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submit 
+ Donate 
+ 
+ Log in   
+ 
+ 
+ 
+ 
+ Search arXiv 
+ 
+ 
+ 
+ 
+ 
+      Press Enter to search ·  Advanced search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Computer Science > Computer Vision and Pattern Recognition 
+ 
+ 
+ arXiv:2203.03570  (cs)
+     
+ 
+ 
+ 
+ 
+  [Submitted on 7 Mar 2022] 
+ Title: Kubric: A scalable dataset generator 
+ Authors: Klaus Greff ,  Francois Belletti ,  Lucas Beyer ,  Carl Doersch ,  Yilun Du ,  Daniel Duckworth ,  David J. Fleet ,  Dan Gnanapragasam ,  Florian Golemo ,  Charles Herrmann ,  Thomas Kipf ,  Abhijit Kundu ,  Dmitry Lagun ,  Issam Laradji ,  Hsueh-Ti  (Derek)Liu,  Henning Meyer ,  Yishu Miao ,  Derek Nowrouzezahrai ,  Cengiz Oztireli ,  Etienne Pot ,  Noha Radwan ,  Daniel Rebain ,  Sara Sabour ,  Mehdi S. M. Sajjadi ,  Matan Sela ,  Vincent Sitzmann ,  Austin Stone ,  Deqing Sun ,  Suhani Vora ,  Ziyu Wang ,  Tianhao Wu ,  Kwang Moo Yi ,  Fangcheng Zhong ,  Andrea Tagliasacchi   View a PDF of the paper titled Kubric: A scalable dataset generator, by Klaus Greff and 33 other authors 
+ View PDF 
+ HTML (experimental) 
+ 
+ Abstract: Data is the driving force of machine learning, with the amount and quality of training data often being more important for the performance of a system than architecture and training details. But collecting, processing and annotating real data at scale is difficult, expensive, and frequently raises additional privacy, fairness and legal concerns. Synthetic data is a powerful tool with the potential to address these shortcomings: 1) it is cheap 2) supports rich ground-truth annotations 3) offers full control over data and 4) can circumvent or mitigate problems regarding bias, privacy and licensing. Unfortunately, software tools for effective data generation are less mature than those for architecture design and training, which leads to fragmented generation efforts. To address these problems we introduce Kubric, an open-source Python framework that interfaces with PyBullet and Blender to generate photo-realistic scenes, with rich annotations, and seamlessly scales to large jobs distributed over thousands of machines, and generating TBs of data. We demonstrate the effectiveness of Kubric by presenting a series of 13 different generated datasets for tasks ranging from studying 3D NeRF models to optical flow estimation. We release Kubric, the used assets, all of the generation code, as well as the rendered datasets for reuse and modification.
+     
+ 
+ 
+   
+ Comments: 
+ 21 pages, CVPR2022 
+ 
+ 
+ Subjects: 
+ 
+ Computer Vision and Pattern Recognition (cs.CV) ; Graphics (cs.GR); Machine Learning (cs.LG) 
+ 
+ Cite as: 
+ arXiv:2203.03570  [cs.CV] 
+ 
+ 
+   
+ (or  
+ arXiv:2203.03570v1  [cs.CV]  for this version)
+           
+ 
+ 
+   
+   https://doi.org/10.48550/arXiv.2203.03570 
+ 
+ 
+ Focus to learn more 
+ 
+ 
+ 
+                   arXiv-issued DOI via DataCite 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submission history  From: Klaus Greff [ view email ]         [v1] 
+        Mon, 7 Mar 2022 18:13:59 UTC (6,287 KB) 
+ 
+ 
+ 
+   
+ 
+ Full-text links: 
+ Access Paper: 
+ 
+ 
+View a PDF of the paper titled Kubric: A scalable dataset generator, by Klaus Greff and 33 other authors View PDF HTML (experimental) TeX Source
+  
+ 
+ 
+ view license 
+ 
+ 
+   
+ Additional Features 
+ 
+ Audio Summary 
+ 
+ 
+ 
+ Current browse context: 
+ cs.CV 
+ 
+ 
+ < prev 
+ 
+   |     
+ next > 
+ 
+ 
+ new 
+  |  
+ recent 
+  |  2022-03 
+ 
+    Change to browse by:
+     
+ cs 
+ cs.GR 
+ cs.LG 
+ 
+ 
+ 
+ 
+ References & Citations 
+ 
+ SciX Google Scholar 
+ Semantic Scholar 
+ 
+ 
+ 
+ 
+ export BibTeX citation 
+ Loading... 
+ 
+ 
+ 
+ 
+ BibTeX formatted citation 
+ × 
+ 
+ 
+ loading... 
+ 
+ 
+ Data provided by:  
+ 
+ 
+ 
+ 
+ Bookmark 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ Bibliographic Tools 
+ 
+ Bibliographic and Citation Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Bibliographic Explorer Toggle 
+ 
+ 
+ 
+ Bibliographic Explorer   ( What is the Explorer? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Connected Papers Toggle 
+ 
+ 
+ 
+ Connected Papers   ( What is Connected Papers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ Litmaps Toggle 
+ 
+ 
+ 
+ Litmaps   ( What is Litmaps? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ scite.ai Toggle 
+ 
+ 
+ 
+ scite Smart Citations   ( What are Smart Citations? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Code, Data, Media 
+ 
+ Code, Data and Media Associated with this Article 
+ 
+ 
+ 
+ 
+ 
+ 
+ alphaXiv Toggle 
+ 
+ 
+ 
+ alphaXiv   ( What is alphaXiv? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Links to Code Toggle 
+ 
+ 
+ 
+ CatalyzeX Code Finder for Papers   ( What is CatalyzeX? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ DagsHub Toggle 
+ 
+ 
+ 
+ DagsHub   ( What is DagsHub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GotitPub Toggle 
+ 
+ 
+ 
+ Gotit.pub   ( What is GotitPub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Huggingface Toggle 
+ 
+ 
+ 
+ Hugging Face   ( What is Huggingface? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ ScienceCast Toggle 
+ 
+ 
+ 
+ ScienceCast   ( What is ScienceCast? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Demos 
+ 
+ Demos 
+ 
+ 
+ 
+ 
+ 
+ 
+ Replicate Toggle 
+ 
+ 
+ 
+ Replicate   ( What is Replicate? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ Hugging Face Spaces   ( What is Spaces? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ TXYZ.AI   ( What is TXYZ.AI? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Related Papers 
+ 
+ Recommenders and Search Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Link to Influence Flower 
+ 
+ 
+ 
+ Influence Flower   ( What are Influence Flowers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Core recommender toggle 
+ 
+ 
+ 
+ CORE Recommender   ( What is CORE? ) 
+ 
+ 
+ 
+ 
+ 
+ Author 
+ Venue 
+ Institution 
+ Topic 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        About arXivLabs
+       
+ 
+ 
+ 
+ arXivLabs: experimental projects with community collaborators 
+ arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website. 
+ Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them. 
+ Have an idea for a project that will add value for arXiv's community?  Learn more about arXivLabs . 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Which authors of this paper are endorsers?  |
+     Disable MathJax  ( What is MathJax? )
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        We gratefully acknowledge support from our  major funders ,
+         member institutions ,  ,
+        and all contributors.
+       
+ 
+ About   · 
+ Help   · 
+ Contact   · 
+ Subscribe   · 
+ Copyright   · 
+ Privacy   · 
+ Accessibility   · 
+ Operational Status  (opens in new tab) 
+ 
+ 
+ 
+   
+ 

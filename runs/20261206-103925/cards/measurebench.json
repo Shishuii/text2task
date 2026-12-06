@@ -1,0 +1,131 @@
+{
+  "source": {
+    "title": "Do Vision-Language Models Measure Up? Benchmarking Visual Measurement Reading with MeasureBench",
+    "url": "https://arxiv.org/abs/2510.26865",
+    "year": 2025,
+    "code_url": "https://flageval-baai.github.io/MeasureBenchPage/ (project page; the paper mentions code releases but gives no repo URL in the saved text)",
+    "licence": "Paper states no licence for code or data. Project notes (CLAUDE.md) record that the MeasureBench code has no licence, so reuse is design only: no code is copied."
+  },
+  "image_family": "Measuring instruments (gauges, clocks, rulers, thermometers, cylinders, meters) across 26 instrument types in four readout designs: dial, digital, linear, composite. Not charts.",
+  "image_source": "mixed",
+  "rendering": {
+    "backend": [
+      "2D programmatic renderer (Pillow, NumPy, Matplotlib), code drafted by LLMs from a prompt template and verified before registration",
+      "3D Blender 4.2 renderer for photorealistic scenes"
+    ],
+    "assets": [
+      "BlenderKit free 3D models, HDRs and materials",
+      "Sketchfab models for under-represented categories"
+    ],
+    "params": [
+      "number and type of scales",
+      "readout value (uniformly sampled for clocks)",
+      "ranges and units",
+      "materials, lighting, backgrounds",
+      "camera pose, rotations and tilts, imaging perturbations",
+      "pointers, scales, fonts, clutter"
+    ]
+  },
+  "questions": {
+    "generation": "One reading question per image, a short natural-language prompt such as 'What is the reading of the instrument?'. Real-world prompts are mostly general (80.11%), some specific or immutable; prompt style had little effect so the original simple prompts are kept.",
+    "families": [
+      "value reading on dial instruments (single or multiple pointers)",
+      "value reading on linear scales",
+      "digital readout (OCR-like)",
+      "composite readouts requiring several reads plus arithmetic",
+      "time reading on clocks (answer type time)",
+      "unit recognition (scored separately)"
+    ],
+    "count": "2,442 image-question pairs: 1,272 real-world and 1,170 synthetic (39 appearances x 30 images, 16 instrument types); 3,900 extra synthetic pairs used for training"
+  },
+  "answers": {
+    "derivation": "Synthetic: each generator returns the image with a label schema (numeric value, unit, readout design) from the sampled reading, so labels are exact by construction. Real: human annotators record a valid interval of reading values plus candidate units.",
+    "metric": "Interval matching. Answer extracted after markers like 'Answer:' or inside \\boxed{}; numeric parse takes the rightmost scalar; time parses hh:mm[:ss] to seconds. Value-correct if the number falls in the closed interval of any ground-truth candidate; unit-correct if a unit substring matches; fully-correct needs both for the same candidate. Reported as accuracy (overall, value, unit, per readout design)."
+  },
+  "verification": {
+    "human_audit": "Real-world images: labelled by one annotator, verified by a second, disagreements adjudicated by a third, then an independent extra review round of intervals and units. No human audit of synthetic images is described beyond verifying generator code.",
+    "blind_baseline": "",
+    "other": "LLM-drafted generator code is verified before the generator is registered. Prompt-sensitivity study (specific vs general prompts, 'as precise as possible' suffix) and detailed instructional prompts both show little effect. Paper notes correct answers can come from guessing and from error cancellation, which final-answer scoring cannot detect."
+  },
+  "results": {
+    "best_model": "Gemini-2.5-Pro: 30.2% overall on real-world, 26.3% on synthetic (40.0% on synthetic linear). Qwen3-VL-235B 22.6 / 19.0; Claude-Sonnet-4 12.6 / 11.0. Unit accuracy is above 90% for most models while value accuracy is low.",
+    "human": "",
+    "failure_modes": [
+      "pointer localization off by one minor tick",
+      "wrong minor-tick count or reading the wrong edge of the meniscus",
+      "confusing adjacent ticks and mismatching values to scale markings",
+      "language prior: spikes at round multiples of ten",
+      "'10:10' bias on clocks",
+      "error cancellation: right answer from wrong reasoning",
+      "thinking mode gives little or no gain",
+      "larger language backbones do not read better with the same vision encoder",
+      "composite readouts near 0% because errors propagate across reads"
+    ]
+  },
+  "reuse": {
+    "what_to_borrow": "Design only, no code. (1) Generator registry with a uniform contract returning image plus label schema, matching our Family.program(spec) contract. (2) Closed-interval answer matching for numeric reads off an axis, with interval width tied to tick spacing; prefer-best-candidate scoring when several answers are valid. (3) Answer extraction rules: 'Answer:' marker or \\boxed{}, rightmost scalar. (4) Sample data values uniformly and off round numbers, because models spike at multiples of ten; report the prediction histogram vs ground truth as a prior-bias check. (5) Report value accuracy separately from label/unit recognition to isolate the perception bottleneck. (6) Composite reads (several reads plus arithmetic) as the hardest level, analogous to arithmetic over read chart values and stacked-bar segment subtraction. (7) Prompt-style ablation (general vs specific) as a cheap robustness check.",
+    "gaps": "No charts at all: no bar, grouped/stacked bar, line, scatter or pie; the paper itself notes chart reasoning is covered elsewhere and instruments differ by needing scale-to-number mapping. One question type only (read the value); no comparison, extrema, trend or proportion questions, no choice or yes/no answers. No blind (text-only) baseline and no human performance baseline. No nuisance-invariance test or render-vs-label domain check is described for synthetic images; synthetic correctness rests on generator code review."
+  },
+  "source_text_path": "docs/sources/measurebench.txt",
+  "evidence": [
+    {"field": "source.title", "quote": "Measurement Reading with MeasureBench", "location": "line 2"},
+    {"field": "source.year", "quote": "arXiv:2510.26865v2  [cs.CV]  24 Mar 2026", "location": "line 50 (v2 date; v1 is 2510 i.e. Oct 2025)"},
+    {"field": "source.code_url", "quote": "Project page: https://flageval-baai.github.io/MeasureBenchPage/", "location": "line 4"},
+    {"field": "source.licence", "quote": "our code releases can help future advances", "location": "Abstract, line 22"},
+    {"field": "image_family", "quote": "reading across 26 instrument types and four types of readout designs.", "location": "Sec 1, line 47"},
+    {"field": "image_family", "quote": "Linear: Instruments with linear scales and no pointers", "location": "Sec 2.1, line 104"},
+    {"field": "image_source", "quote": "1,272 diverse real-world images collected", "location": "Sec 1, line 52"},
+    {"field": "image_source", "quote": "and human-annotated, and 1,170 synthetic images generated with randomized readings for 39 instruments.", "location": "Sec 1, line 53"},
+    {"field": "rendering.backend", "quote": "layouts with full control over fonts and geometry; and (ii) a 3D Blender renderer for photorealistic scenes with", "location": "Sec 1, line 55"},
+    {"field": "rendering.backend", "quote": "Pillow, NumPy and Matplotlib, 3D images are rendered by Blender which is more realistic.", "location": "Appendix B, line 648"},
+    {"field": "rendering.backend", "quote": "To construct a large collection of measurement-related 3D assets, we use Blender (v4.2) in combination with", "location": "Appendix C, line 652"},
+    {"field": "rendering.backend", "quote": "LLMs then draft the code accordingly. We verify", "location": "Sec 2.4, line 156"},
+    {"field": "rendering.assets", "quote": "We integrate the BlenderKit plugin into Blender to access free 3D assets, including models, HDRs, and", "location": "Appendix C.1, line 658"},
+    {"field": "rendering.assets", "quote": "from Sketchfab", "location": "Appendix C.1, line 659"},
+    {"field": "rendering.params", "quote": "For each sample, the framework randomizes the number and type of scales, measurement readout numbers,", "location": "Sec 2.4, line 151"},
+    {"field": "rendering.params", "quote": "ranges/units, materials, lighting, backgrounds, and camera pose, while enforcing semantic validity.", "location": "Sec 2.4, line 152"},
+    {"field": "rendering.params", "quote": "scalable variation in key details such as pointers, scales, fonts", "location": "Abstract, line 16"},
+    {"field": "rendering.params", "quote": "clock times are uniformly sampled", "location": "Appendix E, line 742"},
+    {"field": "questions.generation", "quote": "uses a uniform query (e.g., “What is the reading of the instrument?”), requiring the model to infer", "location": "Sec 3.3, line 268"},
+    {"field": "questions.generation", "quote": "maining prompts are immutable (10.53%) as essential information prevents rewriting (e.g., “What is the high", "location": "Sec 3.3, line 271"},
+    {"field": "questions.generation", "quote": "Hence we retain the original simple prompts", "location": "Sec 3.3, line 276"},
+    {"field": "questions.families", "quote": "Dial: Analog instruments with one or more pointers", "location": "Sec 2.1, line 100"},
+    {"field": "questions.families", "quote": "Composite: Instruments combining multiple readout designs, such as dial calipers and complex water", "location": "Sec 2.1, line 106"},
+    {"field": "questions.families", "quote": "most challenging: they require combining multiple readout designs, reading each component correctly, and", "location": "Sec 3.1, line 210"},
+    {"field": "questions.count", "quote": "Total Questions 2442", "location": "Table 1, line 82"},
+    {"field": "questions.count", "quote": "generate 30 images per appearance, totaling 1,170 synthetic images.", "location": "Sec 2.4, line 185"},
+    {"field": "questions.count", "quote": "samples for each of the 39 instruments (3,900 image", "location": "Sec 4, line 367"},
+    {"field": "answers.derivation", "quote": "each generator returns a rendered image together with a standardized label schema comprising the numeric", "location": "Sec 2.4, line 149"},
+    {"field": "answers.derivation", "quote": "the valid interval of reading values; any value within this interval is considered correct.", "location": "Sec 2.3, line 138"},
+    {"field": "answers.metric", "quote": "If multiple scalars appear, use the rightmost.", "location": "Sec 2.2, line 119"},
+    {"field": "answers.metric", "quote": "pattern, converted to seconds.", "location": "Sec 2.2, line 120"},
+    {"field": "answers.metric", "quote": "model response falls within the interval of any candidate, and unit-correct if any unit string in that candidate", "location": "Sec 2.2, line 128"},
+    {"field": "answers.metric", "quote": "can match the extracted answer. Fully-correct requires value-correct and, when speciﬁed, unit-correct for", "location": "Sec 2.2, line 129"},
+    {"field": "verification.human_audit", "quote": "disagreements were adjudicated", "location": "Sec 2.3, line 140"},
+    {"field": "verification.human_audit", "quote": "Another independent round of review was conducted to verify the correctness of", "location": "Sec 2.3, line 141"},
+    {"field": "verification.other", "quote": "the code before registering the generator.", "location": "Sec 2.4, line 157"},
+    {"field": "verification.other", "quote": "As shown in Table 3, prompting with speciﬁc instrument names only has a moderately positive impact on unit", "location": "Sec 3.3, line 274"},
+    {"field": "verification.other", "quote": "We observe frequent error cancellation.", "location": "Sec 3.4, line 300"},
+    {"field": "verification.other", "quote": "We observed that some correct answers may arise from guessing rather than accurate visual understanding.", "location": "Appendix D.2, line 735"},
+    {"field": "results.best_model", "quote": "The best-performing Gemini 2.5 Pro reaches only 30.2% overall", "location": "Sec 3.1, line 196"},
+    {"field": "results.best_model", "quote": "Gemini-2.5-Pro 30.2 30.7 96.2 31.5 80.2 21.9 3.8 26.3 26.8 93.1 18.3 70.0 40.0 15.0", "location": "Table 2, line 161"},
+    {"field": "results.best_model", "quote": "Qwen3-VL-235B 22.6 23.0 95.7 23.5 64.6 15.2 2.9 19.0 19.6 94.4 14.1 60.0 26.3 1.7", "location": "Table 2, line 162"},
+    {"field": "results.best_model", "quote": "Claude-Sonnet-4 12.6 13.1 89.9 15.0 20.8 9.1 0.0 11.0 11.5 92.8 5.1 26.7 25.0 0.0", "location": "Table 2, line 171"},
+    {"field": "results.best_model", "quote": "Value reading is the bottleneck.", "location": "Sec 3.1, line 199"},
+    {"field": "results.failure_modes", "quote": "Pointer localization: one minor tick left/right changes the reading (e.g., 4.4 vs. 4.5 A). (ii) Indicator interpretation:", "location": "Sec 3.4, line 298"},
+    {"field": "results.failure_modes", "quote": "wrong minor-tick count or reading the wrong edge of the meniscus.", "location": "Sec 3.4, line 299"},
+    {"field": "results.failure_modes", "quote": "pointer positions, confuse adjacent ticks, and mismatch values to scale markings", "location": "Sec 1, line 66"},
+    {"field": "results.failure_modes", "quote": "clear spikes at round multiples of ten (e.g., 10, 20), indicating a strong language-model prior that favors such", "location": "Sec 4.2, line 414"},
+    {"field": "results.failure_modes", "quote": "many models tend to answer “10:10” when reading clock times", "location": "Appendix E, line 740"},
+    {"field": "results.failure_modes", "quote": "times even degrades performance.", "location": "Sec 3.2, line 256"},
+    {"field": "results.failure_modes", "quote": "Larger models may not always read better.", "location": "Sec 3.1, line 212"},
+    {"field": "results.failure_modes", "quote": "will propagate to an incorrect ﬁnal result.", "location": "Appendix D.1, line 728"},
+    {"field": "reuse.what_to_borrow", "quote": "A global registry maps instrument names to generators;", "location": "Sec 2.4, line 148"},
+    {"field": "reuse.what_to_borrow", "quote": "This uniform contract enables plug-and-play additions.", "location": "Sec 2.4, line 150"},
+    {"field": "reuse.what_to_borrow", "quote": "contains a closed numeric interval for value grading, optionally along with a set of acceptable unit substrings", "location": "Sec 2.2, line 122"},
+    {"field": "reuse.what_to_borrow", "quote": "fully-correct; otherwise prefer value-correct; break ties by smaller relative error, then by narrower interval).", "location": "Sec 2.2, line 131"},
+    {"field": "reuse.what_to_borrow", "quote": "the same readout design and instrument-speciﬁc guidance.", "location": "Sec 3.5, line 306"},
+    {"field": "reuse.gaps", "quote": "evaluations are well represented by text reading and chart reasoning", "location": "Sec 1, line 34"},
+    {"field": "reuse.gaps", "quote": "the low performance shows that estimating the numerical value often", "location": "Sec 3.1, line 202"}
+  ]
+}

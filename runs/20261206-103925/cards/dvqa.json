@@ -1,0 +1,60 @@
+{
+  "slug": "dvqa",
+  "title": "DVQA: Understanding Data Visualizations via Question Answering",
+  "url": "https://arxiv.org/abs/1801.08163",
+  "kind": "paper plus dataset (bar charts, synthetic)",
+  "licence": {
+    "code": "unknown",
+    "data": "unknown",
+    "evidence_quote": "unknown",
+    "note": "The GitHub page lists a LICENCE file but the saved page text does not show its type; an aggregator says other. Treat as unlicensed. Quote below only shows that the repo provides the data.",
+    "repo_quote": "This repository provides the images, metadata and question-answer pairs described in the paper:",
+    "repo_source_saved_as": "runs/20261206-103925/sources/dvqa_github.txt"
+  },
+  "design_ideas": [
+    {
+      "idea": "Question set probes many aspects of bar chart understanding, not one skill",
+      "quote": "we present DVQA, a dataset that tests many aspects of bar chart understanding in a question answering framework.",
+      "source_saved_as": "runs/20261206-103925/sources/dvqa.txt"
+    },
+    {
+      "idea": "Answers depend on words unique to each chart (chart-specific vocabulary), so answers cannot come from a fixed answer list",
+      "quote": "Unlike visual question answering (VQA), DVQA requires processing words and answers that are unique to a particular bar chart.",
+      "source_saved_as": "runs/20261206-103925/sources/dvqa.txt"
+    },
+    {
+      "idea": "Ship per-chart metadata with the underlying table so answers derive from data, plus bounding boxes of every object",
+      "quote": "table: Underlying table used to create the chart saved in the following format.",
+      "source_saved_as": "runs/20261206-103925/sources/dvqa_github.txt"
+    },
+    {
+      "idea": "Annotate every chart object (bars, texts, function of text) for supervision and error analysis",
+      "quote": "we also provide detailed annotations of every object in the bar-chart",
+      "source_saved_as": "runs/20261206-103925/sources/dvqa_github.txt"
+    },
+    {
+      "idea": "Separate validation splits (easy and hard) in the file naming scheme",
+      "quote": "split = train, val_easy, or val_hard",
+      "source_saved_as": "runs/20261206-103925/sources/dvqa_github.txt"
+    },
+    {
+      "idea": "Store a bbox for answers that are text in the chart, to localise answer evidence",
+      "quote": "bbox_answer: If the answer is a text in the bar_chart, bounding box in form of [x,y,w,h], else []",
+      "source_saved_as": "runs/20261206-103925/sources/dvqa_github.txt"
+    }
+  ],
+  "question_skills": [
+    {
+      "skill": "structure, data retrieval and reasoning question types",
+      "quote": "question_type: Denotes whether the question is structure, data or reasoning type",
+      "source_saved_as": "runs/20261206-103925/sources/dvqa_github.txt"
+    }
+  ],
+  "answer_tolerance_notes": {
+    "notes": "No tolerance or matching metric appears in the saved text. Only a number format convention is stated: digits for values, words for counts.",
+    "quote": "Remember that (cardinal numbers (1,2,3...) are used when",
+    "source_saved_as": "runs/20261206-103925/sources/dvqa_github.txt",
+    "limitation": "The saved arXiv text is only the abstract page, so the paper body (question templates, metrics) was not checked."
+  },
+  "reuse_constraints": "Licence unknown for both code and data, so reuse design ideas only (question type taxonomy, table-backed answers, object-level annotation, chart-specific vocabulary). Do not copy code, images, or question text. The saved arXiv source covers the abstract only; any claim about templates or metrics needs the full paper fetched first."
+}

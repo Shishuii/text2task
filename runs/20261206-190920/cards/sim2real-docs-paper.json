@@ -1,0 +1,38 @@
+{
+  "slug": "sim2real-docs-paper",
+  "title": "Sim2Real Docs: Domain Randomization for Documents in Natural Scenes using Ray-traced Rendering",
+  "url": "https://arxiv.org/abs/2112.09220",
+  "kind": "paper (arXiv abstract page, NeurIPS 2021 DCAI workshop)",
+  "licence": "unknown",
+  "summary": "Sim2Real Docs is a Blender framework that renders documents in natural scenes with ray tracing and randomises light, geometry, camera and background. Each render is paired with use-case specific ground truth. Only the arXiv abstract page was saved, so the paper's actual choices on page deformation, lighting ranges, camera sampling and validation are not visible in the saved text.",
+  "relevance_to_doc_3d": "It is a close precedent for rendering photographed paper documents in Blender with programmatic ground truth, which matches the doc_3d design. The saved source gives no parameters or validation method, so the full PDF must be fetched before borrowing any deformation, lighting or camera settings.",
+  "prior_work_quotes": [
+    {
+      "claim": "Sim2Real Docs renders documents programmatically in Blender.",
+      "quote": "Sim2Real Docs enables programmatic 3D rendering of documents using Blender, an open source tool for 3D modeling and ray-traced rendering."
+    },
+    {
+      "claim": "The randomised scene factors are light, geometry, camera and background.",
+      "quote": "By using rendering that simulates physical interactions of light, geometry, camera, and background, we synthesize datasets of documents in a natural scene context."
+    },
+    {
+      "claim": "Ground truth comes from the generator and is paired with each render.",
+      "quote": "Each render is paired with use-case specific ground truth data specifying latent characteristics of interest, producing unlimited fit-for-task training data."
+    },
+    {
+      "claim": "Validation against real data is by fine tuning or adjusting randomisation parameters.",
+      "quote": "Such models can be further iterated upon with real-world data by either fine tuning or making adjustments to domain randomization parameters."
+    },
+    {
+      "claim": "Motivation: documents are now photographed by non-professionals.",
+      "quote": "Today, transactions involving digital documents are more likely to start as mobile phone photo uploads taken by non-professionals."
+    }
+  ],
+  "open_questions": [
+    "What deformation model (curl, fold, crumple) does the paper use, and with what parameter ranges?",
+    "What lighting setups and camera pose distributions are sampled?",
+    "How is the synthetic data validated against real photos, beyond fine tuning?",
+    "Is code or data released, and under what licence?",
+    "The paper targets training data; do its randomisation ranges suit an evaluation benchmark with answers that nuisance must not change?"
+  ]
+}

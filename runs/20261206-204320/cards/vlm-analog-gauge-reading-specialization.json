@@ -1,0 +1,35 @@
+{
+  "slug": "vlm-analog-gauge-reading-specialization",
+  "title": "Vision-Language Models for Analog Gauge Reading: An Empirical Study of Specialization, Transfer and Reliability",
+  "url": "https://arxiv.org/abs/2608.17723",
+  "task_summary": "Direct numerical reading of single-target analog-gauge images by Qwen2.5-VL-7B-Instruct, compared under zero-shot prompting, in-context learning and QLoRA fine-tuning. Evaluation covers a synthetic dataset, a video-derived Pressure Gauge dataset and a proprietary industrial dataset, with transfer, robustness and reliability analyses. Only the abstract page was fetched, so details beyond the abstract are not captured.",
+  "relevance_to_med_dosing": "Indirect. It shows a general VLM can read a single dial to a few percent of range after fine-tuning, but transfer to unseen data degrades and confident errors persist. That argues for synthetic, range-aware training and abstention before trusting readings from oral syringes, dosing cups or droppers, which are linear scales and not dials. No dosing-specific content appears in the fetched text.",
+  "answer_format": "A single numeric reading per image, scored by range-normalized mean percentage error (MPE). Models were trained with and without the gauge range supplied in the prompt.",
+  "nuisance_axes": ["Gaussian blur (strongest tested corruption)", "dataset shift (leave-one-dataset-out)", "supplied versus withheld gauge range in the prompt"],
+  "quotes": [
+    {
+      "claim": "The task is direct numerical reading of single-gauge images with a general VLM and no pointer-segmentation pipeline.",
+      "verbatim_quote": "The engineering application addressed here is direct numerical reading of single-target analog-gauge images"
+    },
+    {
+      "claim": "The model and adaptation methods evaluated, and the three datasets used.",
+      "verbatim_quote": "The Qwen2.5-VL-7B-Instruct model is evaluated using zero-shot prompting, in-context learning (ICL) and parameter-efficient fine-tuning with Quantized Low-Rank Adaptation (QLoRA) on a public synthetic dataset, a video-derived Pressure Gauge dataset and a proprietary industrial dataset."
+    },
+    {
+      "claim": "The primary metric is range-normalized MPE, and separate models with and without ranges control for prompt confounds.",
+      "verbatim_quote": "separate models with and without supplied gauge ranges remove prompt-setting confounds. The primary metric is range-normalized mean percentage error (MPE)."
+    },
+    {
+      "claim": "Best fine-tuned error on the synthetic dataset.",
+      "verbatim_quote": "The best fine-tuned MPE values are 2.39% on the synthetic dataset, with a 95% bootstrap confidence interval (CI) of 1.43-3.90%"
+    },
+    {
+      "claim": "Transfer to held-out data degrades substantially, and blur is the strongest corruption tested.",
+      "verbatim_quote": "Leave-one-dataset-out experiments reveal substantial transfer degradation on held-out synthetic and proprietary data, while robustness tests identify Gaussian blur as the strongest tested corruption."
+    },
+    {
+      "claim": "High-confidence errors occur, so abstention and independent validation are needed in safety-critical use.",
+      "verbatim_quote": "Reliability analysis shows that high-confidence errors remain possible, motivating abstention and independent validation in safety-critical use."
+    }
+  ]
+}

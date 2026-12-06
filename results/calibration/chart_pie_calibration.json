@@ -1,0 +1,59 @@
+{
+  "generator": "chart_pie",
+  "model": "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8",
+  "client": "openai",
+  "n_per_level": 30,
+  "target": {
+    "0": [
+      0.75,
+      1.0
+    ],
+    "1": [
+      0.45,
+      0.8
+    ],
+    "2": [
+      0.2,
+      0.55
+    ]
+  },
+  "accuracy_by_level": {
+    "0": 0.7416666666666667,
+    "1": 0.7016666666666667,
+    "2": 0.7
+  },
+  "accuracy_by_family": {
+    "extremum": {
+      "0": 1.0,
+      "1": 0.995,
+      "2": 1.0
+    },
+    "compare_pair": {
+      "0": 1.0,
+      "1": 0.995,
+      "2": 0.98
+    },
+    "pie_share": {
+      "0": 0.225,
+      "1": 0.115,
+      "2": 0.12
+    }
+  },
+  "advice": [
+    "level 0 too hard (0.74 < 0.75): ease its knobs",
+    "level 2 too easy (0.70 > 0.55): push its semantic knobs harder",
+    "family extremum barely changes across levels (1.00, 0.99, 1.00): its difficulty is not driven by the level knobs",
+    "family compare_pair barely changes across levels (1.00, 0.99, 0.98): its difficulty is not driven by the level knobs"
+  ],
+  "knobs": [
+    "level_difficulty (semantic): ['0', '1', '2']",
+    "legend_position (semantic): ['right_outside', 'top_outside']",
+    "theme (nuisance): ['classic', 'minimal', 'ggplot_like', 'dark']",
+    "palette (nuisance): ['tab10', 'okabe_ito', 'dark2']",
+    "font (nuisance): ['Aileron (Pillow default)']",
+    "font_scale (nuisance): [0.9, 1.0, 1.15]",
+    "canvas_size (nuisance): [[1024, 768], [960, 720], [880, 660]]",
+    "jpeg_quality (nuisance): [None, 90, 75]",
+    "blur_sigma (nuisance): [0.0, 0.3, 0.5]"
+  ]
+}

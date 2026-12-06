@@ -1,0 +1,48 @@
+# Long-running worker for dataset builds (incl. Blender renders) and evaluations against vLLM.
+# Code is synced in with:  oc -n vtf-models rsync ./ vtf-worker-<pod>:/data/vtf (deploy/worker/sync.sh)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vtf-data
+  namespace: vtf-models
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vtf-worker
+  namespace: vtf-models
+  labels: {app: vtf-worker}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: vtf-worker}
+  template:
+    metadata:
+      labels: {app: vtf-worker}
+    spec:
+      containers:
+        - name: worker
+          image: image-registry.openshift-image-registry.svc:5000/vtf-models/vtf-worker:latest
+          command: ["sleep", "infinity"]
+          env:
+            - {name: PYTHONPATH, value: /data/vtf/src}
+            - {name: VLLM_BASE_URL, value: "http://vllm.vtf-models.svc:8000/v1"}
+            - name: VLLM_API_KEY
+              valueFrom: {secretKeyRef: {name: vllm-api-key, key: key}}
+          resources:
+            requests: {cpu: "16", memory: 32Gi}
+            limits: {memory: 64Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: vtf-data}
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 8Gi}

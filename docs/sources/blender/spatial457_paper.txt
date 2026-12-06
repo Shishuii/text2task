@@ -1,0 +1,519 @@
+Source: https://arxiv.org/abs/2502.08636
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+
+ 
+   [2502.08636] Spatial457: A Diagnostic Benchmark for 6D Spatial Reasoning of Large Multimodal Models 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submit 
+ Donate 
+ 
+ Log in   
+ 
+ 
+ 
+ 
+ Search arXiv 
+ 
+ 
+ 
+ 
+ 
+      Press Enter to search ·  Advanced search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Computer Science > Computer Vision and Pattern Recognition 
+ 
+ 
+ arXiv:2502.08636  (cs)
+     
+ 
+ 
+ 
+ 
+  [Submitted on 12 Feb 2025 ( v1 ), last revised 8 Jun 2025 (this version, v4)] 
+ Title: Spatial457: A Diagnostic Benchmark for 6D Spatial Reasoning of Large Multimodal Models 
+ Authors: Xingrui Wang ,  Wufei Ma ,  Tiezheng Zhang ,  Celso M de Melo ,  Jieneng Chen ,  Alan Yuille   View a PDF of the paper titled Spatial457: A Diagnostic Benchmark for 6D Spatial Reasoning of Large Multimodal Models, by Xingrui Wang and 5 other authors 
+ View PDF 
+ HTML (experimental) 
+ 
+ Abstract: Although large multimodal models (LMMs) have demonstrated remarkable capabilities in visual scene interpretation and reasoning, their capacity for complex and precise 3-dimensional spatial reasoning remains uncertain. Existing benchmarks focus predominantly on 2D spatial understanding and lack a framework to comprehensively evaluate 6D spatial reasoning across varying complexities. To address this limitation, we present Spatial457, a scalable and unbiased synthetic dataset designed with 4 key capability for spatial reasoning: multi-object recognition, 2D location, 3D location, and 3D orientation. We develop a cascading evaluation structure, constructing 7 question types across 5 difficulty levels that range from basic single object recognition to our new proposed complex 6D spatial reasoning tasks. We evaluated various large multimodal models (LMMs) on PulseCheck457, observing a general decline in performance as task complexity increases, particularly in 3D reasoning and 6D spatial tasks. To quantify these challenges, we introduce the Relative Performance Dropping Rate (RPDR), highlighting key weaknesses in 3D reasoning capabilities. Leveraging the unbiased attribute design of our dataset, we also uncover prediction biases across different attributes, with similar patterns observed in real-world image settings. The code and data are released in  this https URL .
+     
+ 
+ 
+   
+ Comments: 
+ Published in CVPR 2025 as Highlight. Data and code are released at  this https URL 
+ 
+ 
+ Subjects: 
+ 
+ Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI) 
+ 
+ Cite as: 
+ arXiv:2502.08636  [cs.CV] 
+ 
+ 
+   
+ (or  
+ arXiv:2502.08636v4  [cs.CV]  for this version)
+           
+ 
+ 
+   
+   https://doi.org/10.48550/arXiv.2502.08636 
+ 
+ 
+ Focus to learn more 
+ 
+ 
+ 
+                   arXiv-issued DOI via DataCite 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submission history  From: Xingrui Wang [ view email ]         [v1] 
+        Wed, 12 Feb 2025 18:53:20 UTC (1,682 KB) 
+ [v2] 
+        Thu, 13 Feb 2025 06:42:15 UTC (1,682 KB) 
+ [v3] 
+        Fri, 18 Apr 2025 07:48:58 UTC (2,735 KB) 
+ [v4] 
+        Sun, 8 Jun 2025 12:09:58 UTC (2,507 KB) 
+ 
+ 
+ 
+   
+ 
+ Full-text links: 
+ Access Paper: 
+ 
+ 
+View a PDF of the paper titled Spatial457: A Diagnostic Benchmark for 6D Spatial Reasoning of Large Multimodal Models, by Xingrui Wang and 5 other authors View PDF HTML (experimental) TeX Source
+  
+ 
+ 
+ view license 
+ 
+ 
+   
+ Additional Features 
+ 
+ Audio Summary 
+ 
+ 
+ 
+ Current browse context: 
+ cs.CV 
+ 
+ 
+ < prev 
+ 
+   |     
+ next > 
+ 
+ 
+ new 
+  |  
+ recent 
+  |  2025-02 
+ 
+    Change to browse by:
+     
+ cs 
+ cs.AI 
+ 
+ 
+ 
+ 
+ References & Citations 
+ 
+ SciX Google Scholar 
+ Semantic Scholar 
+ 
+ 
+ 
+ 
+ export BibTeX citation 
+ Loading... 
+ 
+ 
+ 
+ 
+ BibTeX formatted citation 
+ × 
+ 
+ 
+ loading... 
+ 
+ 
+ Data provided by:  
+ 
+ 
+ 
+ 
+ Bookmark 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ Bibliographic Tools 
+ 
+ Bibliographic and Citation Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Bibliographic Explorer Toggle 
+ 
+ 
+ 
+ Bibliographic Explorer   ( What is the Explorer? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Connected Papers Toggle 
+ 
+ 
+ 
+ Connected Papers   ( What is Connected Papers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ Litmaps Toggle 
+ 
+ 
+ 
+ Litmaps   ( What is Litmaps? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ scite.ai Toggle 
+ 
+ 
+ 
+ scite Smart Citations   ( What are Smart Citations? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Code, Data, Media 
+ 
+ Code, Data and Media Associated with this Article 
+ 
+ 
+ 
+ 
+ 
+ 
+ alphaXiv Toggle 
+ 
+ 
+ 
+ alphaXiv   ( What is alphaXiv? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Links to Code Toggle 
+ 
+ 
+ 
+ CatalyzeX Code Finder for Papers   ( What is CatalyzeX? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ DagsHub Toggle 
+ 
+ 
+ 
+ DagsHub   ( What is DagsHub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GotitPub Toggle 
+ 
+ 
+ 
+ Gotit.pub   ( What is GotitPub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Huggingface Toggle 
+ 
+ 
+ 
+ Hugging Face   ( What is Huggingface? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ ScienceCast Toggle 
+ 
+ 
+ 
+ ScienceCast   ( What is ScienceCast? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Demos 
+ 
+ Demos 
+ 
+ 
+ 
+ 
+ 
+ 
+ Replicate Toggle 
+ 
+ 
+ 
+ Replicate   ( What is Replicate? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ Hugging Face Spaces   ( What is Spaces? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ TXYZ.AI   ( What is TXYZ.AI? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Related Papers 
+ 
+ Recommenders and Search Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Link to Influence Flower 
+ 
+ 
+ 
+ Influence Flower   ( What are Influence Flowers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Core recommender toggle 
+ 
+ 
+ 
+ CORE Recommender   ( What is CORE? ) 
+ 
+ 
+ 
+ 
+ 
+ Author 
+ Venue 
+ Institution 
+ Topic 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        About arXivLabs
+       
+ 
+ 
+ 
+ arXivLabs: experimental projects with community collaborators 
+ arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website. 
+ Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them. 
+ Have an idea for a project that will add value for arXiv's community?  Learn more about arXivLabs . 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Which authors of this paper are endorsers?  |
+     Disable MathJax  ( What is MathJax? )
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        We gratefully acknowledge support from our  major funders ,
+         member institutions ,  ,
+        and all contributors.
+       
+ 
+ About   · 
+ Help   · 
+ Contact   · 
+ Subscribe   · 
+ Copyright   · 
+ Privacy   · 
+ Accessibility   · 
+ Operational Status  (opens in new tab) 
+ 
+ 
+ 
+   
+ 

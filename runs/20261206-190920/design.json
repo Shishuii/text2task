@@ -1,0 +1,429 @@
+{
+  "run": "20261206-190920",
+  "generator_name": "doc_3d",
+  "revision": 2,
+  "revision_note": "Revised after runs/20261206-190920/review.md. Issue numbers in brackets refer to that review. Departures from the review's fixes: [2] the visibility pre-check is an analytic numpy z-buffer of the same mesh instead of a Workbench render, so sample_spec needs no Blender; [14] the name doc_3d is kept because the user asked for it.",
+  "reuse_generator": null,
+  "reuse_rationale": "No library generator draws documents. gauge_3d is reused as a PATTERN only: a Python generator writes a JSON job, calls Blender 4.2 headless through BLENDER, and reads back an image plus projection geometry; gates re-measure the photo against the spec. Curved and folded pages are not planar, so the gauge_3d homography is replaced by a per-pixel UV pass.",
+  "new_generator": {
+    "package": "src/vtf/generators/doc3d",
+    "modules": {
+      "spec.py": "DocSpec: doc_type, content (header, items, checkbox groups), per-family targets, nuisance block. Money as decimal strings. Content is drawn from a semantic RNG stream and nuisance from a separate stream, so a font or camera change can never alter content [13].",
+      "content.py": "Fictional content: syllable-built vendor names checked against a small blocklist of real company names [14], item names from a word list with pairwise edit distance >= 4 [12], amounts distinct across rows [12], quantities 1 to 40 [12], IDs from the charset ACDEFHJKMNPRTUVWXY34679 (no O/0, I/l/1, S/5, B/8, G/6, Z/2) [7], tax rate > 0 with tax = round half up to cents of subtotal x rate [5].",
+      "layout.py": "Pure function layout(spec) -> page size and every text, ink and checkbox box in texture px at 300 dpi. Column widths and name lengths sized for the widest font (Liberation Mono) so nothing wraps and the fit check cannot depend on font [6, 13]. Gates call it again; they never read boxes from aux.",
+      "texture.py": "PIL page renderer, exact from the spec. Also renders one box in isolation, and the mutated variants used by crop_identity.",
+      "geometry.py": "Numpy model of the same mesh deformation (bend, folds), pinhole camera and prop boxes. Projects the page and z-buffers it to predict box visibility, text height and mirror glare directions before any render [2, 8].",
+      "blender_scene.py": "Our own Blender 4.2 script (no Sim2Real code). Subdivided plane, Simple Deform bend, folds as rotations about sampled lines on a split mesh, procedural desk and props, lights, camera. Pass 1: Cycles photo, CPU, fixed seed, OIDN. Pass 2: UV AOV in float EXR with filter width 0, no denoise, props present so they occlude it [9].",
+      "generator.py": "Doc3DGenerator implementing src/vtf/core/contract.py. render() caches by spec hash so one Cycles render serves all 8 families [2].",
+      "gates.py": "Gate functions (see gates)."
+    },
+    "contract_test": "tests/test_doc3d_contract.py modelled on tests/test_gauge_contract.py and the gauge_3d test, skipped without BLENDER. Plus tests/test_doc3d_offline.py with no Blender: content arithmetic, layout fit for every font, texture determinism, geometry.py visibility, and crop_identity on numpy-warped and blurred textures.",
+    "registration": "library.py and registry.py with a meta card (tags document, 3d, photoreal, blender; requires blender>=4.2). The cited sources are copied from runs/20261206-190920/sources to docs/sources/ so tests/test_prior_work_quotes.py can check the card quotes [14]."
+  },
+  "backend": {
+    "renderer": "texture.py draws the page; Blender 4.2 Cycles on CPU, 64 samples plus OIDN. Output 1200x1600 portrait for A4/Letter and 1000x2000 for receipts, so the page fills the frame along its long axis [1]. No image model touches the page.",
+    "framing": "The camera distance is solved per scene from the page bounding box so that the long side fills 80 to 92 % of the frame at L0. layout guarantees the min px/mm per level: body text is 11 pt (cap height about 2.8 mm), giving about 12 to 14 px at L0 and >= 10 px after foreshortening at L2, checked by geometry.py before render [1].",
+    "projection_export": "UV AOV: for each image pixel on the page, the texture coordinate it shows. Pixels within 1.5 px of a UV discontinuity (fold edge, page border, prop edge) are marked unknown [9].",
+    "where": "Cluster worker (Blender 4.2 image) via deploy/worker/pipeline_doc3d.sh in the pipeline_meters.sh style, or locally with BLENDER set. CPU only; the GPU stays with vLLM.",
+    "cost": "Estimate to confirm on the pilot: about 60 s photo plus 5 s AOV per scene. With an expected 10 % gate drop, 1000 kept scenes is about 1110 renders, about 20 CPU-hours, so about 3 hours on an 8-way parallel worker [10].",
+    "assets": "Fonts DejaVu Sans/Serif and Liberation Sans/Serif/Mono. Their licence texts are saved with fetch_source and listed in credits.json before use [14]. Desk and props are procedural, so there are no image assets."
+  },
+  "scene_contract": {
+    "rule": "harness/build.py emits every family for every scene and drops the scene if any check fails, so every document type carries every structure.",
+    "doc_types": {
+      "invoice": "'From' block (issuing company), 'Bill to' block, 'Invoice No.', 'Date', table with headers Item / Qty / Unit price / Amount, Subtotal, Tax, Total, and a 'Payment method' group whose options are a sampled subset of Bank transfer, Card, Cheque, Cash [4, 7].",
+      "receipt": "Store name, 'Receipt No.', 'Date', the same four unabbreviated column headers, Subtotal, Tax, Total, and a 'Paid by' group [7].",
+      "form": "Order request form: 'Form No.', 'Date', 'Requesting organisation', the same item table, Total, and 2 to 3 groups (Delivery, Priority, Approved)."
+    },
+    "doc_label_words": "Questions use the label printed on that document type (Invoice No., Receipt No., Form No.; issuing company, store name, requesting organisation) [7].",
+    "checkboxes": "Option labels are unique across the whole document, so there is no second 'Yes' or 'Standard' [4]. Each label sits next to its box with a gap at most half the gap to the next box. One tick style per scene (x mark or check mark, never a fill). Tick glyph box at least 12 px high in the photo [4].",
+    "no_shortcuts": "No row-number column, no printed item count, no empty or filler rows, no wrapped names [6]. 'Total' appears once as a label.",
+    "currency": "One format per run: $1,234.50, stated in the question as 'in dollars'. Before the pilot, confirm that the number_unit scorer accepts '$1,234.50', '1234.5' and '1,234.50', and add parsing if it does not [7]."
+  },
+  "question_families": [
+    {
+      "name": "read_text_field",
+      "skill": "read_printed_field",
+      "answer_type": "label",
+      "program": "spec.content[target] for target in {doc_no, issuer, date}, uniform. Date answered as YYYY-MM-DD.",
+      "question": "What is the {Invoice No. | Receipt No. | Form No. | name of the company issuing the invoice | store name | requesting organisation | date (answer as YYYY-MM-DD)} on this {doc_type}?",
+      "tolerance": "0 after normalising case, whitespace and trailing punctuation. Verify the harness label normaliser before the pilot [7]."
+    },
+    {
+      "name": "read_total",
+      "skill": "read_printed_field",
+      "answer_type": "number_unit",
+      "program": "Subtotal + tax from the Decimal content.",
+      "question": "What is the Total on this {doc_type}, in dollars?",
+      "tolerance": "0.005"
+    },
+    {
+      "name": "table_lookup",
+      "skill": "table_cell_lookup",
+      "answer_type": "number_unit",
+      "program": "Qty or Unit price of item spec.targets.lookup_item; column 50/50; row position uniform.",
+      "question": "In the item table, what is the {Qty | Unit price (in dollars)} of '{item}'?",
+      "tolerance": "0 for Qty, 0.005 for Unit price"
+    },
+    {
+      "name": "subset_sum",
+      "skill": "arithmetic_over_line_items",
+      "answer_type": "number_unit",
+      "program": "Sum of Amount of k named items, k in [2, min(3, n_rows - 1)]. Resample if the sum equals the Subtotal, Tax or Total, or any single printed amount [5].",
+      "question": "What is the combined Amount of '{a}', '{b}' [and '{c}'], in dollars?",
+      "tolerance": "0.005"
+    },
+    {
+      "name": "amount_difference",
+      "skill": "arithmetic_over_line_items",
+      "answer_type": "number_unit",
+      "program": "Amount(a) minus Amount(b), a and b sampled with Amount(a) > Amount(b).",
+      "question": "How much greater is the Amount of '{a}' than the Amount of '{b}', in dollars?",
+      "tolerance": "0.005"
+    },
+    {
+      "name": "row_count",
+      "skill": "arithmetic_over_line_items",
+      "answer_type": "number_unit",
+      "program": "len(spec.content.items); unit 'rows'.",
+      "question": "How many item rows are in the table, not counting the header or the Subtotal, Tax and Total lines?",
+      "tolerance": "0"
+    },
+    {
+      "name": "checkbox_state",
+      "skill": "checkbox_state",
+      "answer_type": "yes_no",
+      "program": "Whether option spec.targets.check_option in group spec.targets.check_group is ticked; yes/no 50/50 per level stratum.",
+      "question": "Under '{group}', is '{option}' ticked?",
+      "tolerance": "0"
+    },
+    {
+      "name": "checked_option",
+      "skill": "checkbox_state",
+      "answer_type": "label",
+      "program": "Name of the single ticked option in single-choice group spec.targets.choice_group; ticked position uniform.",
+      "question": "Which option is ticked under '{group}'?",
+      "tolerance": "0 after label normalisation"
+    }
+  ],
+  "knobs": [
+    {
+      "name": "doc_type",
+      "kind": "semantic",
+      "levels": [
+        [
+          "invoice",
+          "receipt",
+          "form"
+        ],
+        [
+          "invoice",
+          "receipt",
+          "form"
+        ],
+        [
+          "invoice",
+          "receipt",
+          "form"
+        ]
+      ]
+    },
+    {
+      "name": "n_rows",
+      "kind": "semantic",
+      "levels": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          6,
+          12
+        ]
+      ]
+    },
+    {
+      "name": "n_checkbox_options",
+      "kind": "semantic",
+      "levels": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "note": "Invoice and receipt groups take a sampled subset of their option pool [4]."
+    },
+    {
+      "name": "deformation",
+      "kind": "nuisance",
+      "levels": [
+        "flat",
+        "curl: bend 5 to 20 deg",
+        "1 to 2 folds of 10 to 35 deg plus curl up to 15 deg, fold lines placed by geometry.py between queried boxes with >= 1.5 mm clearance"
+      ]
+    },
+    {
+      "name": "camera",
+      "kind": "nuisance",
+      "levels": [
+        "elevation 82 to 90, yaw +-5",
+        "elevation 60 to 75, yaw +-20, roll +-10",
+        "elevation 50 to 62, yaw +-30, roll +-15"
+      ],
+      "note": "L2 is less steep than revision 1 so text stays >= 10 px [1]."
+    },
+    {
+      "name": "lighting",
+      "kind": "nuisance",
+      "levels": [
+        "two area lights, even, 5000 to 6000 K",
+        "area plus sun, soft shadows, 3500 to 6500 K",
+        "one dim lamp 25 to 40 % energy, hard prop shadows"
+      ],
+      "note": "geometry.py aims the lamps so the mirror reflection of each lamp off the page misses every queried box [8]."
+    },
+    {
+      "name": "paper_material",
+      "kind": "nuisance",
+      "levels": [
+        "matte, roughness 0.85 to 0.95",
+        "satin, roughness 0.5 to 0.7",
+        "glossy, roughness 0.15 to 0.3, clearcoat"
+      ]
+    },
+    {
+      "name": "desk_and_props",
+      "kind": "nuisance",
+      "levels": [
+        "plain desk, no props",
+        "wood or laminate, 0 to 1 props off the page",
+        "wood, 1 to 2 props that may cover page margins but not queried boxes (checked by geometry.py)"
+      ]
+    },
+    {
+      "name": "tick_style",
+      "kind": "nuisance",
+      "levels": [
+        [
+          "x"
+        ],
+        [
+          "x",
+          "check"
+        ],
+        [
+          "x",
+          "check"
+        ]
+      ]
+    },
+    {
+      "name": "font",
+      "kind": "nuisance",
+      "levels": [
+        [
+          "DejaVu Sans"
+        ],
+        [
+          "DejaVu Sans",
+          "Liberation Sans",
+          "DejaVu Serif"
+        ],
+        [
+          "DejaVu Sans",
+          "Liberation Sans",
+          "Liberation Serif",
+          "Liberation Mono"
+        ]
+      ]
+    },
+    {
+      "name": "date_format",
+      "kind": "nuisance",
+      "levels": [
+        [
+          "YYYY-MM-DD"
+        ],
+        [
+          "YYYY-MM-DD",
+          "D Mon YYYY"
+        ],
+        [
+          "YYYY-MM-DD",
+          "D Mon YYYY",
+          "Month D, YYYY"
+        ]
+      ],
+      "note": "Unambiguous formats only."
+    },
+    {
+      "name": "post_processing",
+      "kind": "nuisance",
+      "levels": [
+        "none",
+        "blur sigma 0 to 0.8, JPEG q 80 to 95",
+        "blur 0.4 to 1.0, JPEG q 65 to 85, sensor noise"
+      ]
+    }
+  ],
+  "sampling": {
+    "visibility_precheck": "sample_spec samples nuisance from its own RNG stream, runs geometry.py, and resamples camera, folds, props and lamps (up to 20 attempts seeded from the scene seed) until every queried ink box is predicted fully visible, in frame, >= 10 px cap height and glare-free. The gates on the Blender render remain the authority; the precheck only keeps yield high [2].",
+    "strata": "Scenes are sampled from quota strata (level x doc_type x n_rows bin x yes/no x ticked position x lookup row bin). The build reports balance after the gates and tops up strata that dropped below their quota [11]."
+  },
+  "gates": {
+    "principle": "Every gate compares the photo with the SPEC: boxes come from layout(spec), expected pixels from texture.py renders of the spec. aux holds only geometry (UV AOV, corner projection).",
+    "queried_set": "Ink boxes (clean-render dark pixels dilated by 1 px) of: the target header field and its label, Total value, the lookup row, the subset and difference rows (name and Amount), every row's name cell (row_count), every option box and label of the queried groups.",
+    "checks": [
+      {
+        "name": "spec_consistency",
+        "rule": "Amount = Qty x Unit price exactly; Subtotal = sum of Amounts; Tax and Total per the rounding rule; item names unique and pairwise edit distance >= 4; amounts distinct; option labels unique; no text overflows its box in any font; exactly one tick per single-choice group; subset_sum differs from every printed money value."
+      },
+      {
+        "name": "render_ok",
+        "rule": "Blender exit 0 for both passes, image size as configured, page pixel fraction 0.3 to 0.95."
+      },
+      {
+        "name": "page_corners_in_frame",
+        "rule": "All four projected page corners at least 8 px inside the frame at L0 and L1. L2 may crop the margins; boxes_in_frame still applies."
+      },
+      {
+        "name": "boxes_in_frame",
+        "rule": "Every queried box projects fully inside the frame with a 4 px margin."
+      },
+      {
+        "name": "ink_visible",
+        "rule": "100 % of the ink texels of every queried box are shown by a known (non-discontinuity) UV AOV pixel [8]."
+      },
+      {
+        "name": "fold_clear",
+        "rule": "No fold crease within 1.5 mm (texture) of a queried box."
+      },
+      {
+        "name": "min_text_height",
+        "rule": "Projected cap height >= 10 px for queried text and >= 12 px for tick glyph boxes, from the UV Jacobian at each box [1, 4]."
+      },
+      {
+        "name": "contrast_and_glare",
+        "rule": "Per character cell of each queried box: mean paper intensity minus mean ink intensity >= 35 of 255, and saturated pixels (any channel >= 250) <= 2 % of the cell [8]."
+      },
+      {
+        "name": "crop_identity",
+        "rule": "Rectify each queried box from the photo into texture space using the UV AOV. Blur the clean render with a Gaussian whose sigma is estimated from the photo's edge profile on the page border. Per 32x32 texture tile, fit a*clean+b by least squares (to absorb shading and shadow edges), then compute NCC over the box. Pass if NCC >= tau and NCC(true) - max NCC(mutant) >= delta. Mutants change only the answer-bearing token: confusable digit and letter swaps (1/7, 3/8, 0/6, 5/6, 4/9 and ID letters) in the value; for checkboxes, the tick toggled [3]."
+      }
+    ],
+    "threshold_setting": "tau and delta are fitted on a separate 50-scene calibration set (seeds disjoint from the pilot and the full build). The values and the calibration distribution are written into gates.py and docs before the pilot. The pilot only reports the pass rate; if it is below 0.99, the fix goes into the sampler or the precheck, not the thresholds, unless the reason is written down [3].",
+    "negative_tests": [
+      "Texture from a mutated spec (one Total digit swapped 3 to 8) under the original spec: crop_identity fails.",
+      "Tick toggled in the texture: crop_identity fails on the checkbox box.",
+      "Camera moved so the table leaves the frame: boxes_in_frame fails.",
+      "Prop over the lookup row: ink_visible fails.",
+      "Fold forced through the Total box: fold_clear fails.",
+      "Hard shadow edge across half the Total box with the lamp dimmed to 10 %: contrast_and_glare fails [15].",
+      "Lamp aimed for a mirror reflection on the Total: contrast_and_glare fails [15].",
+      "Post-blur sigma 3.0: min contrast or crop_identity fails [15]."
+    ]
+  },
+  "determinism": "Spec JSON and every answer must be identical for equal seeds on any machine. Image bytes must be identical on the same worker with VTF_BLENDER_THREADS=1. Across machines, images may differ (Cycles and OIDN vary by CPU), so the gates are re-run on whatever image is kept [10].",
+  "balance": {
+    "checkbox_state": "yes/no 50/50 per level after gates",
+    "checked_option": "ticked position uniform",
+    "row_count": "uniform over the level range after gates",
+    "table_lookup": "row bin uniform; column 50/50",
+    "read_text_field": "field uniform",
+    "doc_type": "uniform"
+  },
+  "sizes": {
+    "calibration": 50,
+    "pilot": 50,
+    "full": 1000,
+    "unit": "scene (one image, 8 questions); reports use scene-clustered intervals"
+  },
+  "evaluation": "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8 on the vLLM server via vtf.harness.calibrate --client openai, per level and family.",
+  "novelty_vs_prior_art": {
+    "quote_status": "cards_verification.json counts 0 quotes for every card; it appears not to read the cards' prior_work_quotes key. Every quote below was checked verbatim with grep against runs/20261206-190920/sources. No other card claim is used.",
+    "prior": [
+      {
+        "source": "sim2real-docs-paper",
+        "quote": "Sim2Real Docs enables programmatic 3D rendering of documents using Blender",
+        "relation": "Same rendering idea; doc_3d writes its own Blender 4.2 script and adds per-question visibility gates."
+      },
+      {
+        "source": "sim2real-docs-paper",
+        "quote": "Each render is paired with use-case specific ground truth data",
+        "relation": "Our ground truth is a QA answer computed from the spec and checked against the photo per queried box."
+      },
+      {
+        "source": "sim2real-docs-repo",
+        "quote": "The library creates a scene and renders a document with varying light, camera and background conditions.",
+        "relation": "We vary the same factors and add curl and folds; grep of the saved README finds no mention of curl, fold, bend or warp."
+      },
+      {
+        "source": "sim2real-docs-repo",
+        "quote": "A metadata file (json) which contains parameter values used to render each image.",
+        "relation": "Same idea; our spec JSON is the full scene record and the only answer source."
+      },
+      {
+        "source": "sim2real-docs-repo",
+        "quote": "This repository was archived by the owner on Sep 15, 2022.",
+        "relation": "Unmaintained, so we write our own 4.2 script."
+      },
+      {
+        "source": "sim2real-docs-repo",
+        "quote": "Readme Apache-2.0 license",
+        "relation": "Licence of the repo, from its saved GitHub page [14]. We copy no code, so no notice is required; if any code is reused later, keep its licence and notice."
+      },
+      {
+        "source": "docvqa",
+        "quote": "The dataset consists of 50,000 questions defined on 12,000+ document images.",
+        "relation": "Real scans with human answers; doc_3d is synthetic with program answers and controlled capture."
+      },
+      {
+        "source": "docvqa",
+        "quote": "The models need to improve specifically on questions where understanding structure of the document is crucial.",
+        "relation": "Motivates table_lookup, subset_sum, amount_difference and row_count."
+      },
+      {
+        "source": "sroie-receipts",
+        "quote": "Key Information Extraction from Scanned Receipts (Task 3)",
+        "relation": "Flat scans; doc_3d tests field reading under curl, folds, glare and angle, plus arithmetic and checkboxes."
+      },
+      {
+        "source": "cord-receipts",
+        "quote": "over 11,000 Indonesian receipts collected from shops and restaurants",
+        "relation": "Real receipts; ours are fictional and capture is a knob."
+      },
+      {
+        "source": "cord-receipts",
+        "quote": "five superclass and 42 subclass labels",
+        "relation": "Parsing labels, not QA answers."
+      }
+    ],
+    "not_yet_cited": "The critic names Doc3D/DewarpNet and DocUNet (UV-mapped warped document datasets) as close prior art, and notes that the name doc_3d collides with Doc3D. No source for them is saved yet, so this design makes no claim about them. Before registration, fetch_source both papers, add quoted cards, and state the difference in the meta card. We keep the name doc_3d because the user asked for it [14].",
+    "claimed_novelty": "The combination: exact program answers on photographed, deformed pages, a per-question proof that each queried box is in frame, fully visible, readable and identical in content to the spec, and levels that vary capture separately from content. This is not a claim about any single part."
+  },
+  "before_pilot": [
+    "Confirm or add label normalisation and currency parsing in the harness scorer [7].",
+    "Fetch and quote Doc3D/DewarpNet and DocUNet; save the font licence texts [14].",
+    "Time one L2 scene on the worker and update the cost estimate [10]."
+  ],
+  "render_budget": {
+    "cycles_samples": 32,
+    "denoise": "OpenImageDenoise on the photo only, never on the UV AOV",
+    "device": "read from env VTF_CYCLES_DEVICE: CPU (default, the cluster worker) or OPTIX/CUDA (local RTX 2080 Ti); the job must fall back to CPU if the GPU device is unavailable",
+    "threads": "env VTF_BLENDER_THREADS (default 8)",
+    "target_seconds_per_frame": 15,
+    "reason": "the orchestrator pilot renders 200 scenes on a 12-core workstation; added at the design checkpoint by the user"
+  }
+}

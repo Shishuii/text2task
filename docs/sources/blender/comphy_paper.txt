@@ -1,0 +1,515 @@
+Source: https://arxiv.org/abs/2205.01089
+Fetched: 2026-12-06 with vtf.agents.tools.fetch_source
+
+
+ 
+   [2205.01089] ComPhy: Compositional Physical Reasoning of Objects and Events from Videos 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submit 
+ Donate 
+ 
+ Log in   
+ 
+ 
+ 
+ 
+ Search arXiv 
+ 
+ 
+ 
+ 
+ 
+      Press Enter to search ·  Advanced search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Computer Science > Computer Vision and Pattern Recognition 
+ 
+ 
+ arXiv:2205.01089  (cs)
+     
+ 
+ 
+ 
+ 
+  [Submitted on 2 May 2022] 
+ Title: ComPhy: Compositional Physical Reasoning of Objects and Events from Videos 
+ Authors: Zhenfang Chen ,  Kexin Yi ,  Yunzhu Li ,  Mingyu Ding ,  Antonio Torralba ,  Joshua B. Tenenbaum ,  Chuang Gan   View a PDF of the paper titled ComPhy: Compositional Physical Reasoning of Objects and Events from Videos, by Zhenfang Chen and 6 other authors 
+ View PDF 
+ HTML (experimental) 
+ 
+ Abstract: Objects' motions in nature are governed by complex interactions and their properties. While some properties, such as shape and material, can be identified via the object's visual appearances, others like mass and electric charge are not directly visible. The compositionality between the visible and hidden properties poses unique challenges for AI models to reason from the physical world, whereas humans can effortlessly infer them with limited observations. Existing studies on video reasoning mainly focus on visually observable elements such as object appearance, movement, and contact interaction. In this paper, we take an initial step to highlight the importance of inferring the hidden physical properties not directly observable from visual appearances, by introducing the Compositional Physical Reasoning (ComPhy) dataset. For a given set of objects, ComPhy includes few videos of them moving and interacting under different initial conditions. The model is evaluated based on its capability to unravel the compositional hidden properties, such as mass and charge, and use this knowledge to answer a set of questions posted on one of the videos. Evaluation results of several state-of-the-art video reasoning models on ComPhy show unsatisfactory performance as they fail to capture these hidden properties. We further propose an oracle neural-symbolic framework named Compositional Physics Learner (CPL), combining visual perception, physical property learning, dynamic prediction, and symbolic execution into a unified framework. CPL can effectively identify objects' physical properties from their interactions and predict their dynamics to answer questions.
+     
+ 
+ 
+   
+ Comments: 
+ ICLR 2022. Project page:  this https URL 
+ 
+ 
+ Subjects: 
+ 
+ Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI); Machine Learning (cs.LG); Robotics (cs.RO) 
+ 
+ Cite as: 
+ arXiv:2205.01089  [cs.CV] 
+ 
+ 
+   
+ (or  
+ arXiv:2205.01089v1  [cs.CV]  for this version)
+           
+ 
+ 
+   
+   https://doi.org/10.48550/arXiv.2205.01089 
+ 
+ 
+ Focus to learn more 
+ 
+ 
+ 
+                   arXiv-issued DOI via DataCite 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Submission history  From: Chuang Gan [ view email ]         [v1] 
+        Mon, 2 May 2022 17:59:13 UTC (1,515 KB) 
+ 
+ 
+ 
+   
+ 
+ Full-text links: 
+ Access Paper: 
+ 
+ 
+View a PDF of the paper titled ComPhy: Compositional Physical Reasoning of Objects and Events from Videos, by Zhenfang Chen and 6 other authors View PDF HTML (experimental) TeX Source
+  
+ 
+ 
+ view license 
+ 
+ 
+   
+ Additional Features 
+ 
+ Audio Summary 
+ 
+ 
+ 
+ Current browse context: 
+ cs.CV 
+ 
+ 
+ < prev 
+ 
+   |     
+ next > 
+ 
+ 
+ new 
+  |  
+ recent 
+  |  2022-05 
+ 
+    Change to browse by:
+     
+ cs 
+ cs.AI 
+ cs.LG 
+ cs.RO 
+ 
+ 
+ 
+ 
+ References & Citations 
+ 
+ SciX Google Scholar 
+ Semantic Scholar 
+ 
+ 
+ 
+ 
+ export BibTeX citation 
+ Loading... 
+ 
+ 
+ 
+ 
+ BibTeX formatted citation 
+ × 
+ 
+ 
+ loading... 
+ 
+ 
+ Data provided by:  
+ 
+ 
+ 
+ 
+ Bookmark 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ Bibliographic Tools 
+ 
+ Bibliographic and Citation Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Bibliographic Explorer Toggle 
+ 
+ 
+ 
+ Bibliographic Explorer   ( What is the Explorer? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Connected Papers Toggle 
+ 
+ 
+ 
+ Connected Papers   ( What is Connected Papers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ Litmaps Toggle 
+ 
+ 
+ 
+ Litmaps   ( What is Litmaps? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ scite.ai Toggle 
+ 
+ 
+ 
+ scite Smart Citations   ( What are Smart Citations? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Code, Data, Media 
+ 
+ Code, Data and Media Associated with this Article 
+ 
+ 
+ 
+ 
+ 
+ 
+ alphaXiv Toggle 
+ 
+ 
+ 
+ alphaXiv   ( What is alphaXiv? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Links to Code Toggle 
+ 
+ 
+ 
+ CatalyzeX Code Finder for Papers   ( What is CatalyzeX? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ DagsHub Toggle 
+ 
+ 
+ 
+ DagsHub   ( What is DagsHub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GotitPub Toggle 
+ 
+ 
+ 
+ Gotit.pub   ( What is GotitPub? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Huggingface Toggle 
+ 
+ 
+ 
+ Hugging Face   ( What is Huggingface? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ ScienceCast Toggle 
+ 
+ 
+ 
+ ScienceCast   ( What is ScienceCast? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Demos 
+ 
+ Demos 
+ 
+ 
+ 
+ 
+ 
+ 
+ Replicate Toggle 
+ 
+ 
+ 
+ Replicate   ( What is Replicate? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ Hugging Face Spaces   ( What is Spaces? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Spaces Toggle 
+ 
+ 
+ 
+ TXYZ.AI   ( What is TXYZ.AI? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Related Papers 
+ 
+ Recommenders and Search Tools 
+ 
+ 
+ 
+ 
+ 
+ 
+ Link to Influence Flower 
+ 
+ 
+ 
+ Influence Flower   ( What are Influence Flowers? ) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Core recommender toggle 
+ 
+ 
+ 
+ CORE Recommender   ( What is CORE? ) 
+ 
+ 
+ 
+ 
+ 
+ Author 
+ Venue 
+ Institution 
+ Topic 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        About arXivLabs
+       
+ 
+ 
+ 
+ arXivLabs: experimental projects with community collaborators 
+ arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website. 
+ Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them. 
+ Have an idea for a project that will add value for arXiv's community?  Learn more about arXivLabs . 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Which authors of this paper are endorsers?  |
+     Disable MathJax  ( What is MathJax? )
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        We gratefully acknowledge support from our  major funders ,
+         member institutions ,  ,
+        and all contributors.
+       
+ 
+ About   · 
+ Help   · 
+ Contact   · 
+ Subscribe   · 
+ Copyright   · 
+ Privacy   · 
+ Accessibility   · 
+ Operational Status  (opens in new tab) 
+ 
+ 
+ 
+   
+ 

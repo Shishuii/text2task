@@ -1,0 +1,49 @@
+{
+  "request": "Create a chart-reading dataset to evaluate vision-language models and grow the generator library for the charts use case. Cover common chart types (bar, grouped or stacked bar, line, scatter, pie) and skills used by chart benchmarks such as ChartQA, PlotQA, FigureQA, DVQA and CharXiv: value retrieval read off the axis (not printed labels), comparison, extrema, trends, and arithmetic over read values. Answers must be verifiable from the scene spec. Build a NEW generator; do not reuse log_bar_chart, which already covers log axes. If a benchmark's code has no licence, reuse its design but not its code. Models to test: Qwen3-VL-30B on our vLLM server, Claude later.",
+  "purpose": "evaluate",
+  "domain": "charts",
+  "skills": [
+    "value_retrieval_from_axis",
+    "comparison",
+    "extrema",
+    "trend",
+    "arithmetic_over_read_values",
+    "proportion_reading_pie"
+  ],
+  "chart_types": ["bar", "grouped_bar", "stacked_bar", "line", "scatter", "pie"],
+  "answer_types": [
+    {"type": "number", "tolerance": "relative or absolute, set per question from axis tick spacing"},
+    {"type": "choice", "note": "category or series name for comparison and extrema"},
+    {"type": "yes_no", "note": "comparison and trend questions"},
+    {"type": "percent", "note": "pie slice share, absolute tolerance in percentage points"}
+  ],
+  "realism": "synthetic 2D matplotlib-style plots with varied styles, fonts, palettes, gridlines and legends; no photoreal rendering",
+  "size": {"pilot": 50, "full": 1000},
+  "constraints": [
+    "New generator in src/vtf/generators (not log_bar_chart); linear axes only",
+    "No printed data value labels on marks when the question asks for a value read off the axis",
+    "Answers come only from Family.program(spec); never hand-written",
+    "Must pass a contract test modelled on tests/test_gauge_contract.py: determinism, domain-check pass rate >= 0.99, nuisance invariance, answer balance, negative test",
+    "Domain check compares the rendered image with the spec, not with values echoed in aux",
+    "Nuisance parameters (style, palette, font, jpeg, blur) never change an answer",
+    "Design ideas from ChartQA, PlotQA, FigureQA, DVQA, CharXiv may be reused; code from unlicensed repos is not copied",
+    "Prior-work claims carry verbatim quotes from sources saved with fetch_source",
+    "Comparison and extrema questions require a minimum gap between compared values so the answer is visually decidable",
+    "No em-dashes in prose"
+  ],
+  "models_to_test": [
+    {"name": "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8", "client": "openai", "where": "vLLM server on OpenShift (vtf-models)", "when": "now"},
+    {"name": "claude (sonnet)", "client": "claude_sdk", "when": "later"}
+  ],
+  "assumptions": [
+    "Purpose is evaluation, not training, since the request says to evaluate VLMs",
+    "Pilot of 50 items and full set of 1000 mirror existing build commands and generator sizes",
+    "One generator with a chart_type parameter covers all six chart types, with difficulty levels (1: single series bar/line, 2: grouped/stacked/scatter/pie, 3: dense data and arithmetic over several reads)",
+    "Numeric tolerance is a fraction of the minor tick spacing so a careful reader can succeed",
+    "Pie charts have no axis; value retrieval for pies means reading a slice share without printed percentages",
+    "Stacked bar retrieval asks for segment values, requiring subtraction of read boundaries",
+    "Trend questions use monotone or clearly sloped series so the answer is unambiguous",
+    "Data values are synthetic and drawn from the spec; category names come from a fixed neutral vocabulary",
+    "Qwen3-VL is evaluated through the existing calibrate/evaluate harness with the openai client"
+  ]
+}

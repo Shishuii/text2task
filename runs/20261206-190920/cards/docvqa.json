@@ -1,0 +1,29 @@
+{
+  "slug": "docvqa",
+  "title": "DocVQA: A Dataset for VQA on Document Images",
+  "url": "https://arxiv.org/abs/2007.00398",
+  "kind": "paper (arXiv abstract page only; full text not fetched)",
+  "licence": "unknown",
+  "summary": "DocVQA is a VQA dataset over real scanned document images with 50,000 questions on 12,000+ images. Baselines adapted from existing VQA and reading comprehension models trail humans (94.36% accuracy), mainly on questions needing document structure. The saved source is only the arXiv abstract page, so question types, answer conventions (exact match, ANLS) and the dataset licence are not verified here.",
+  "relevance_to_doc_3d": "DocVQA gives a size reference (50,000 questions, 12,000+ images) and shows that structure-dependent questions such as table cells are where models fail, which matches doc_3d's table and checkbox questions. Its images are real scans, so doc_3d's synthetic Blender photos with programmatic answers would complement it, but ANLS and question taxonomy details must be taken from the full PDF.",
+  "prior_work_quotes": [
+    {
+      "claim": "Dataset size",
+      "quote": "The dataset consists of 50,000 questions defined on 12,000+ document images."
+    },
+    {
+      "claim": "Human accuracy and the model gap",
+      "quote": "there is large performance gap compared to human performance (94.36% accuracy)"
+    },
+    {
+      "claim": "Weak spot is document structure",
+      "quote": "The models need to improve specifically on questions where understanding structure of the document is crucial."
+    }
+  ],
+  "open_questions": [
+    "Fetch the full text (arxiv.org/pdf/2007.00398) to verify the question type taxonomy (e.g. table, form, handwritten).",
+    "Verify the ANLS definition and threshold, and whether exact match is also reported.",
+    "Confirm the dataset licence and terms of use on the DocVQA site; none is stated on the abstract page.",
+    "Check how answers were produced (human annotation) versus doc_3d's program-derived answers."
+  ]
+}

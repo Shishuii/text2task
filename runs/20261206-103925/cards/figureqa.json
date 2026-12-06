@@ -1,0 +1,49 @@
+{
+  "slug": "figureqa",
+  "title": "FigureQA: An Annotated Figure Dataset for Visual Reasoning",
+  "url": "https://arxiv.org/abs/1710.07300",
+  "kind": "paper (arXiv abstract page only; full text not fetched) plus generation code repo",
+  "licence": {
+    "code": "unknown (repo has a LICENSE.txt file, but its type was not readable from the saved page)",
+    "data": "unknown",
+    "evidence_quote": "unknown"
+  },
+  "design_ideas": [
+    {
+      "idea": "Fully synthetic scientific-style figures in five classes, so every answer is known from the generating data",
+      "quote": "The images are synthetic, scientific-style figures from five classes: line plots, dot-line plots, vertical and horizontal bar graphs, and pie charts.",
+      "source_saved_as": "runs/20261206-103925/sources/figureqa.txt"
+    },
+    {
+      "idea": "Questions come from a small fixed set of templates",
+      "quote": "We formulate our reasoning task by generating questions from 15 templates",
+      "source_saved_as": "runs/20261206-103925/sources/figureqa.txt"
+    },
+    {
+      "idea": "Ship the source numbers and bounding boxes with each figure for auxiliary objectives and auditing",
+      "quote": "In particular, we provide the numerical data used to generate each figure as well as bounding-box annotations for all plot elements.",
+      "source_saved_as": "runs/20261206-103925/sources/figureqa.txt"
+    },
+    {
+      "idea": "Generation pipeline split into source data and QA, then rendering with boxes, then aggregation; a balancing utility exists in the question code",
+      "quote": "utils.py  for balancing and question encoding augmentation.",
+      "source_saved_as": "runs/20261206-103925/sources/figureqa_github.txt"
+    }
+  ],
+  "question_skills": [
+    {
+      "skill": "maximum and minimum",
+      "quote": "questions concern various relationships between plot elements and examine characteristics like the maximum, the minimum, area-under-the-curve, smoothness, and intersection."
+    },
+    {
+      "skill": "area-under-the-curve, smoothness, intersection",
+      "quote": "questions concern various relationships between plot elements and examine characteristics like the maximum, the minimum, area-under-the-curve, smoothness, and intersection."
+    },
+    {
+      "skill": "multi-element spatial synthesis",
+      "quote": "such questions often require reference to multiple plot elements and synthesis of information distributed spatially throughout a figure."
+    }
+  ],
+  "answer_tolerance_notes": "not stated on the saved abstract page. The code repo page only says a balancing utility exists (quote: \"utils.py  for balancing and question encoding augmentation.\", saved in runs/20261206-103925/sources/figureqa_github.txt). Yes/no balance and matching rules would need the full paper PDF.",
+  "reuse_constraints": "Reuse design ideas only (template-driven questions over synthetic charts, ship source data and boxes as side data, balancing step). The code repo shows a LICENSE.txt but its terms were not verified, so copy no code until the licence text is read. No full-paper claims are made here, since only the abstract page was saved."
+}

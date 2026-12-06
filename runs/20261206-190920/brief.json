@@ -1,0 +1,57 @@
+{
+  "request": "Create a document-reading dataset to evaluate vision-language models (and later fine-tune small ones) on photographed paper documents. Each scene is a business document (invoice, receipt or simple form) drawn exactly from a spec, then rendered in 3D with Blender 4.2 as a sheet of paper lying on a desk, flat or gently curved or folded, with varied lighting, shadows, camera angle and paper material, in the style of Sim2Real Docs (fidelity/sim2real-docs, Apache-2.0; adapt its design, write our own Blender 4.2 script following the gauge_3d pattern in src/vtf/generators/gauge3d). Skills: read a printed field (invoice number, date, total, vendor), look up a table cell (quantity or unit price of a named line item), arithmetic over line items (sum, difference, count of rows), and checkbox state on forms. Answers come only from the spec. Gates: Blender exports the projection of the page (texture coordinates to image pixels), so every queried text box and the page corners can be located in the photo; check that queried boxes are in frame, not occluded, large enough to read, and that the rendered text crop matches a clean render of the same box. Build a NEW generator named doc_3d with levels 0 to 2 (flat and frontal, then curved and angled, then folded, dim and glossy). Blender is available through the BLENDER environment variable locally and on the cluster worker. Models to test: Qwen3-VL-30B on our vLLM server.",
+  "purpose": "evaluate",
+  "domain": "photographed paper business documents (invoice, receipt, simple form) rendered in Blender 4.2",
+  "skills": [
+    "read_printed_field",
+    "table_cell_lookup",
+    "arithmetic_over_line_items",
+    "checkbox_state"
+  ],
+  "answer_types": [
+    {"type": "text", "note": "exact string for invoice number, vendor, date; normalised compare (case, whitespace)"},
+    {"type": "date", "note": "ISO form in the answer key; the document prints one fixed format per scene"},
+    {"type": "number", "note": "total, quantity, unit price, sum, difference, row count; tolerance 0 for integers and counts, 0.005 for currency"},
+    {"type": "choice", "note": "checked or unchecked, or the name of the checked option"}
+  ],
+  "realism": "photoreal 3D: document drawn exactly from a spec as a texture, then rendered in Blender 4.2 on a desk with paper bending, folds, lighting, shadows, camera angle and paper material; the page text is never drawn or altered by an image model; levels 0 to 2: flat and frontal, curved and angled, folded with dim light and glossy paper",
+  "size": {"pilot": 50, "full": 1000},
+  "constraints": [
+    "New generator named doc_3d in src/vtf/generators (levels 0 to 2); follow the gauge_3d pattern, needs BLENDER, only the cluster worker and local BLENDER env have it",
+    "Own Blender 4.2 script; Sim2Real Docs (Apache-2.0) is used for design ideas only, any reuse needs its licence respected and a verbatim quote from a source saved with fetch_source",
+    "Answers come only from Family.program(spec); never hand-written or model-generated",
+    "Must implement src/vtf/core/contract.py and pass a contract test modelled on tests/test_gauge_contract.py: determinism, domain-check pass rate >= 0.99, nuisance invariance, answer balance, negative test proving the gate rejects a wrong image",
+    "Gate rule: compare the photo with the SPEC (s.*), never with values the render echoes in aux; aux carries only fixed geometry",
+    "Blender exports the page projection (UV to image pixels); gates locate each queried text box and the four page corners in the photo",
+    "Gate checks per queried box: inside the frame, not occluded (by fold, shadow clipping, desk objects), large enough to read (minimum pixel height), and the rendered text crop matches a clean render of the same box (rectified crop similarity)",
+    "Nuisance parameters (lighting, shadow, blur, jpeg, paper material, camera angle) must never change an answer",
+    "Failed gates drop the task; thresholds are never loosened without a written reason",
+    "Questions only target fields that pass the gates; fold lines must not cross a queried box beyond a set fraction",
+    "Counting and sum questions require all involved rows to pass the gates",
+    "Document text is synthetic: fictional vendors, names and numbers, no real personal data",
+    "Do not ask an image model to draw the document (see photoreal charts lesson)",
+    "Fonts and desk textures must have redistributable licences, credited",
+    "GPU is shared with vLLM; Blender runs on CPU or the worker as in deploy/worker/pipeline_meters.sh style pipelines",
+    "No em-dashes in prose"
+  ],
+  "models_to_test": [
+    {"name": "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8", "client": "openai", "where": "vLLM server on OpenShift (vtf-models)", "when": "now"}
+  ],
+  "assumptions": [
+    "Purpose is evaluate now, with fine-tuning of small models later; so the generator must be scalable and its answers exact, but no training split is built in this run",
+    "Pilot 50 items and full 1000, mirroring existing build commands and sizes",
+    "Three document types: invoice (header fields, line-item table, totals), receipt (narrow, vendor, items, total), simple form (labelled fields and checkboxes)",
+    "Document content is rendered to a flat texture by our own 2D renderer (PIL or matplotlib style) which records every text box in texture coordinates; Blender maps it onto a deformed plane and exports UV to pixel projection",
+    "Level 0: flat, frontal, bright even light, matte paper. Level 1: gentle curl, angled camera, varied light and soft shadows. Level 2: fold creases, dim light, glossy paper, stronger angle",
+    "Questions: printed field (invoice number, date, total, vendor), table cell by named line item (quantity or unit price), arithmetic (sum of a column, difference of two totals, row count), checkbox state",
+    "Item names within a document are unique so lookups are unambiguous; tables have 3 to 8 rows at level 0 and up to 12 at level 2",
+    "Date printed in one format per scene; answer stored as normalised text so format nuisance cannot change it",
+    "Currency answers use a tolerance of 0.005, counts and quantities exact",
+    "Arithmetic questions are only emitted when every row involved passes the readability gates; otherwise the question is dropped",
+    "Sim2Real Docs is a design reference only (page deformation, lighting, camera sampling); the Blender 4.2 script is written fresh, so no licence obligations beyond quoted claims",
+    "Qwen3-VL is evaluated via the existing calibrate/evaluate harness with the openai client; Claude is not tested in this run",
+    "Rendering uses Cycles at low sample counts with denoising on the cluster worker, with the same sync and pipeline layout as gauge_3d",
+    "Checkbox answers are binary per named option for forms; balance is enforced by the spec sampler",
+    "Paper size is A4 or US Letter, chosen per scene, and the receipt is a long narrow strip"
+  ]
+}

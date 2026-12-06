@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "sim2real-docs-repo",
+    "title": "Sim2Real Docs (fidelity/sim2real-docs)",
+    "url": "https://github.com/fidelity/sim2real-docs",
+    "kind": "repo",
+    "licence": "Apache-2.0 (as stated in the brief; not confirmed by search, check the LICENSE file)",
+    "why": "Closest existing pipeline for ray-traced synthetic document images in natural scenes with page deformation, lighting and camera randomisation, so its design can be followed directly."
+  },
+  {
+    "slug": "sim2real-docs-paper",
+    "title": "Sim2Real Docs: Domain Randomization for Documents in Natural Scenes using Ray-traced Rendering",
+    "url": "https://arxiv.org/abs/2112.09220",
+    "kind": "paper",
+    "licence": "unknown (arXiv listing; paper licence not checked)",
+    "why": "Describes the design rationale behind Sim2Real Docs, including the domain randomisation choices that the brief's photoreal Blender pipeline would need to reproduce."
+  },
+  {
+    "slug": "cord-receipts",
+    "title": "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing (clovaai/cord)",
+    "url": "https://github.com/clovaai/cord",
+    "kind": "dataset",
+    "licence": "CC BY 4.0",
+    "why": "Receipt images with structured field annotations are a redistributable reference for receipt layouts and field schemas, though its receipts are scanned or phone photos of Indonesian shops rather than Blender renders."
+  },
+  {
+    "slug": "docvqa",
+    "title": "DocVQA: A Dataset for VQA on Document Images",
+    "url": "https://arxiv.org/abs/2007.00398",
+    "kind": "paper",
+    "licence": "unknown (official docvqa.org terms not confirmed; third-party Hugging Face mirror lists MIT)",
+    "why": "The standard document VQA benchmark with 50,000 questions on 12,000+ document images, giving the question style and answer-format conventions the synthetic tasks should match for evaluating VLMs."
+  },
+  {
+    "slug": "sroie-receipts",
+    "title": "ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction (SROIE)",
+    "url": "https://arxiv.org/abs/2103.10213",
+    "kind": "dataset",
+    "licence": "unknown from official source (Hugging Face mirror jsdnrs/ICDAR2019-SROIE lists cc-by-4.0)",
+    "why": "Provides 1,000 scanned receipt images with key-field annotations (company, date, address, total), a benchmark-style reference for the receipt field set and answer targets."
+  },
+  {
+    "slug": "marior-dewarping",
+    "title": "Marior: Margin Removal and Iterative Content Rectification for Document Dewarping in the Wild",
+    "url": "https://arxiv.org/abs/2207.11515",
+    "kind": "paper",
+    "licence": "unknown (paper licence not checked; check the authors' repository before reuse of code)",
+    "why": "Addresses rectification of camera-captured documents with perspective and geometric deformation, which is the distortion family the photographed-document renders need to model and evaluate."
+  },
+  {
+    "slug": "polyhaven-textures",
+    "title": "Poly Haven textures (paper and desk surface materials)",
+    "url": "https://polyhaven.com/license",
+    "kind": "texture",
+    "licence": "CC0",
+    "why": "Photoscanned seamless PBR materials under CC0 can supply desk and paper surface textures for the Blender scenes without attribution requirements, though no paper-specific asset was confirmed in search."
+  },
+  {
+    "slug": "google-fonts-ofl",
+    "title": "Google Fonts licensing (SIL Open Font License 1.1 families)",
+    "url": "https://fonts.google.com/knowledge/glossary/licensing",
+    "kind": "font",
+    "licence": "SIL OFL 1.1 (general; each family's OFL.txt governs its own terms)",
+    "why": "OFL fonts can be redistributed and embedded in generated images, so typefaces for invoice, receipt and form text can be chosen per family with their OFL.txt checked."
+  }
+]

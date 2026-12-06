@@ -1,0 +1,3 @@
+{"conversations": 27101, "questions": 111473,
+ "source": "counted on the cluster from /data/ft_data/train.jsonl (one line per image, len(turns) questions each), 2026-12-06",
+ "progress_source": "demo/assets/ft_progress.jsonl is a copy of /data/ft/qwen3vl-2b-vtf/progress.jsonl"}

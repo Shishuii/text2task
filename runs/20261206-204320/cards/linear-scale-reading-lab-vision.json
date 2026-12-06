@@ -1,0 +1,31 @@
+{
+  "slug": "linear-scale-reading-lab-vision",
+  "title": "Vision-based module for accurately reading linear scales in a laboratory",
+  "url": "https://arxiv.org/abs/2512.15327",
+  "task_summary": "A classical vision pipeline reads the liquid level from a syringe and a measuring cylinder. It corrects orientation, crops to the linear scale, extracts major markers, digits and the level indicator, and computes the reading. Only the abstract page was fetched, so details beyond the abstract are not covered by this card.",
+  "relevance_to_med_dosing": "Direct: a syringe is the test case, so it maps to oral syringes, and the linear-scale-plus-level-indicator design carries over to dosing cups and droppers. Randomly oriented syringes imply a rotation nuisance axis worth generating. The abstract gives no data on dosing cups or droppers.",
+  "answer_format": "A numeric level reading from the scale (continuous value), compared against human-read values of the same instances. Units and tolerance are not stated in the abstract.",
+  "nuisance_axes": ["instrument orientation (random rotation of the syringe)", "area of interest cropped to the scale part of the image"],
+  "quotes": [
+    {
+      "claim": "The test cases are reading level from a syringe and from a measuring cylinder.",
+      "verbatim_quote": "As a test case we have picked reading level from a syringe and a measuring cylinder."
+    },
+    {
+      "claim": "Orientation is a nuisance factor handled by a transformation step.",
+      "verbatim_quote": "For a randomly oriented syringe we carry out transformations to correct the orientation."
+    },
+    {
+      "claim": "The pipeline crops to the scale region, then extracts markers, digits and the level indicator to compute the reading.",
+      "verbatim_quote": "To make the system efficient and robust, the area of interest is reduced to just the linear scale containing part of the image. After that, a series of features were extracted like the major makers, the corresponding digits, and the level indicator location, from which the final reading was calculated."
+    },
+    {
+      "claim": "Verification was by comparison with human-read values.",
+      "verbatim_quote": "Readings obtained using this system were also compared against human read values of the same instances and an accurate correspondence was observed."
+    },
+    {
+      "claim": "Motivation: quantitative measurement from images is rare in vision models.",
+      "verbatim_quote": "But models which can take accurate quantitative measurements form an image, as a human can do by just looking at it, are rare."
+    }
+  ]
+}
