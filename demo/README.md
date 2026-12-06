@@ -1,7 +1,7 @@
 # Demo video
 
 `demo/Text_2_Task_demo.mp4` is a narrated walkthrough of the project (1920x1080, H.264 and
-AAC), with subtitles in `demo/narration.srt`, about four and a half minutes long. Every frame
+AAC), with subtitles in `demo/narration.srt`, 4 minutes 57 seconds long. Every frame
 comes from the real dashboard, the generated images in `deck/assets` or the deck diagrams. Every
 number in the narration is read from files in the repo by `facts()` in `build_video.py`.
 
@@ -22,7 +22,7 @@ number in the narration is read from files in the repo by `facts()` in `build_vi
 # 1. a dashboard instance for capture (any free port; 8602 is the default)
 .venv/bin/streamlit run ui/app.py --server.headless true --server.port 8602 &
 # 2. build: TTS, capture, encode, subtitles
-~/anaconda3/envs/py11/bin/python demo/build_video.py --check
+python demo/build_video.py --check
 ```
 
 - `--only <scene ids>` captures only those scenes again; the rest reuse `demo/build/<id>/clip.mp4`.
@@ -79,7 +79,7 @@ its computed answer. It renders only when `demo/assets/new_domains.json` exists:
 (the generator's `program(spec)` output); never type an answer. Then, with the dashboard running:
 
 ```bash
-~/anaconda3/envs/py11/bin/python demo/build_video.py --only new_domains --check
+python demo/build_video.py --only new_domains --check
 ```
 
 Only that scene is rendered; the others reuse their clips. It adds about 10 s. Delete the JSON
