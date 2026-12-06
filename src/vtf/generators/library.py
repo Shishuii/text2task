@@ -8,7 +8,7 @@
   python -m vtf.generators.library build-all --n 200 --levels 0 1 2 --out data/library --workers 8
 
 The catalogue is what the design agent reads to decide between reusing a generator and writing one.
-A generator enters REGISTRY only after `verify` passes for it (CLAUDE.md hard rule).
+A generator enters REGISTRY only after `verify` passes for it (project rule).
 """
 from __future__ import annotations
 

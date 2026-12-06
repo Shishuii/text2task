@@ -147,7 +147,7 @@ def page_overview() -> None:
         "- Runnable source code with contract tests for every generator (`tests/`)\n"
         "- Sample task packages: `data/server_samples/` (images, questions, answers, check results)\n"
         "- Validation logs: build reports per set and `data/server_samples/logs/`\n"
-        "- Technical documentation: `BUILD_GUIDE.md`, `DATASET_CARD.md`, `deploy/`\n"
+        "- Technical documentation: `README.md`, `DATASET_CARD.md`, `deploy/`\n"
         "- This dashboard, plus a command line for every step")
 
 

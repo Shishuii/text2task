@@ -267,9 +267,9 @@ deploy/               vLLM, worker, image generation and fine-tune manifests and
 deck/, demo/          sources for the submission deck and demo video
 deliverables/         the submission deck (pptx, odp, pdf) and the demo video
 samples/              6 images and their tasks per generator
-results/              fine-tune numbers, calibration records, deck numbers
+results/              fine-tune numbers and calibration records
 runs/                 example agent runs (full runs are in the release archive)
-docs/                 saved sources (for quoted claims) and research notes
+docs/                 saved source extracts that back every quoted claim (checked by a test)
 ```
 
 ## Licences and credits
