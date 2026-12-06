@@ -274,7 +274,7 @@ docs/                 saved sources (for quoted claims) and research notes
 
 ## Licences and credits
 
-- No licence has been chosen yet; see `LICENSE_TODO.md`.
+- The code, generated data and documents written for this project are under the MIT licence (`LICENSE`). Third-party material listed below keeps its own terms.
 - Reference photos for the photoreal charts come from Openverse under CC0, public domain, CC BY or
   CC BY-SA; their credits are in `docs/photo_refs_credits.json`. The photos themselves are not
   included here.
