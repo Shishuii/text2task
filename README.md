@@ -13,6 +13,7 @@ Team: txt2task.
 
 | What | Download |
 |---|---|
+| Prototype brief and tech stack | [deliverables/PROTOTYPE_BRIEF.md](deliverables/PROTOTYPE_BRIEF.md) |
 | Demo video (4:57, 1080p, narrated) | [Text_2_Task_demo.mp4](https://github.com/Shishuii/text2task/releases/download/v1.0/Text_2_Task_demo.mp4) |
 | Subtitles | [demo/narration.srt](demo/narration.srt) |
 | Deck, PowerPoint | [Text_2_Task_submission.pptx](https://github.com/Shishuii/text2task/releases/download/v1.0/Text_2_Task_submission.pptx) |
